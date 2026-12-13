@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../assets/garde.js" data-classe="7C2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz 2 ensembles de nombres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@600;800&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme et encourageant, comme une feuille de révision bien tenue.
+   IDEA: le carnet d'entraînement : questions en cartes, score en bas, atelier de chiffres romains.
+   PICTURE: la question elle-même, grandes cases cliquables ; l'atelier romain avec un grand nombre au centre.
+   COLOUR and TYPE: bleu 0070C0 du cours, vert juste, rouge faux ; Lexend pour les titres, Atkinson pour le texte, STIX pour les maths.
+   LAYOUT: une colonne de 760 px, barre de progression collante, sommaire de parties. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6fa,#0f1620);--card:light-dark(#fff,#17212d);--ink:light-dark(#17202b,#e8eef5);--muted:light-dark(#5b6878,#9aa8b8);--line:light-dark(#d7dfe8,#2b3a4b);--accent:light-dark(#0070c0,#4fa8ec);--soft:light-dark(#e3f0fa,#15314a);--good:light-dark(#1d7a45,#5fcf8f);--gsoft:light-dark(#e3f4ea,#143326);--bad:light-dark(#c62828,#ff7b72);--bsoft:light-dark(#fbe7e7,#3a1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:18px}
+h1,h2,.big{font-family:Lexend,"Segoe UI",sans-serif}
+.m,.set{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.12em;white-space:nowrap}
+button{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:flex;flex-direction:column;gap:8px}
+.kicker{font-size:14px;color:var(--muted)}
+h1{font-weight:800;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:0;text-wrap:balance}
+.intro{margin:0;color:var(--muted);max-width:62ch}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{color:var(--accent);background:var(--soft);border-radius:99px;padding:6px 12px;font-size:15px;text-decoration:none}
+.status{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.count{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;font-size:15px}
+</style>
+<header>
+  <div class="kicker">Mathématiques · 7C2 · Chapitre 1 · Révisions pour le devoir</div>
+  <h1>Quiz 2 : ensembles de nombres et chiffres romains</h1>
+  <p class="intro">De nouvelles questions pour t’entraîner. Clique sur la bonne réponse : tu vois tout de suite si c’est juste, avec une explication. Tout en bas, un atelier pour t’entraîner aux chiffres romains autant que tu veux.</p>
+  <nav id="nav"></nav>
+</header>
+<div class="status" aria-live="polite"><div class="bar" aria-hidden="true"><span id="bar"></span></div><div class="count" id="count">0 / 0 répondu</div></div>
+
+<style>
+h2{font-weight:600;font-size:22px;margin:18px 0 0;color:var(--accent);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:400;font-size:14px;color:var(--muted)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.q.ok{border-left:6px solid var(--good)}.q.ko{border-left:6px solid var(--bad)}
+.qhead{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:14px}
+.qtext{margin:2px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.two{grid-template-columns:1fr 1fr}}
+.opt{color:var(--ink);text-align:left;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--soft)}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt .l{flex:none;font-weight:700;color:var(--muted);width:18px}
+.opt.right{border-color:var(--good);background:var(--gsoft)}.opt.wrong{border-color:var(--bad);background:var(--bsoft)}
+.fb{border-radius:10px;padding:10px 12px;font-size:16px}
+.fb.ok{background:var(--gsoft)}.fb.ko{background:var(--bsoft)}
+.fb b.v{display:block}.fb.ok b.v{color:var(--good)}.fb.ko b.v{color:var(--bad)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.1;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.frac>span:last-child{padding:0 3px}
+.sqrt{display:inline-flex;align-items:stretch;vertical-align:middle}
+.sqrt>.rad{font-size:1.15em;line-height:1;align-self:flex-end;margin-right:-1px}
+.sqrt>.in{border-top:1.5px solid currentColor;padding:2px 2px 0 3px}
+.ol{text-decoration:overline;text-decoration-thickness:1.5px}
+.vinc{border-top:1.5px solid currentColor;padding-top:1px}
+.ss{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.62em;line-height:1;margin-left:1px}
+</style>
+<main id="quiz"></main>
+
+<style>
+.summary{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.summary h2{margin:0}
+.big{font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.parts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:99px;padding:4px 12px;background:var(--soft);font-size:15px}
+.msg{margin:0}
+.btn{font-weight:700;align-self:flex-start;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;min-height:44px}
+.btn.alt{background:var(--soft);color:var(--accent)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<section class="summary" id="summary" aria-live="polite"></section>
+
+<style>
+.atelier{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.atelier h2{margin:0}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.modes button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer;min-height:44px}
+.modes button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:700}
+.target{font-family:"STIX Two Text",Cambria,serif;font-size:clamp(40px,10vw,64px);line-height:1.1;text-align:center;padding:14px;border-radius:12px;background:var(--soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row input{flex:1 1 200px;font:inherit;font-size:20px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-transform:uppercase;min-height:48px}
+.row input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.res{border-radius:10px;padding:10px 12px}
+.res.ok{background:var(--gsoft)}.res.ko{background:var(--bsoft)}
+.res b{display:block}.res.ok b{color:var(--good)}.res.ko b{color:var(--bad)}
+.tally{color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center}
+</style>
+<section class="atelier" id="atelier" aria-labelledby="ath">
+  <h2 id="ath">Atelier : chiffres romains à volonté</h2>
+  <p class="msg" style="color:var(--muted)">Un nombre au hasard entre 1 et 3 999. Écris sa traduction puis appuie sur Entrée. Tu peux recommencer autant que tu veux.</p>
+  <div class="modes" role="group" aria-label="Sens de la traduction">
+    <button type="button" id="m1" aria-pressed="true">Nombre → romain</button>
+    <button type="button" id="m2" aria-pressed="false">Romain → nombre</button>
+  </div>
+  <div class="target" id="target" aria-live="polite"></div>
+  <form class="row" id="f"><label for="ans" class="visually" style="position:absolute;left:-9999px">Ta réponse</label><input id="ans" autocomplete="off" spellcheck="false" placeholder="Ta réponse"><button class="btn" type="submit">Vérifier</button><button class="btn alt" type="button" id="next">Nombre suivant</button></form>
+  <div class="res" id="res" hidden></div>
+  <div class="tally" id="tally"></div>
+</section>
+<footer>C. Coursimault · LGE · 2026-2027</footer>
+</div>
+
+<script>
+{
+const S=l=>`<span class="set">${{N:'ℕ',Z:'ℤ',D:'𝔻',Q:'ℚ',I:'𝕀',R:'ℝ'}[l]}</span>`;
+const f=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const sq=x=>`<span class="sqrt"><span class="rad">√</span><span class="in">${x}</span></span>`;
+const ol=x=>`<span class="ol">${x}</span>`;
+const m=x=>`<span class="m">${x}</span>`;
+const v=x=>`<span class="vinc">${x}</span>`;
+const sets=['N','Z','D','Q','I'].map(S);
+const VF=['Vrai','Faux'];
+const PARTS=[
+{id:'vocabulaire',title:'Vocabulaire et symboles',qs:[
+ [`Que signifie le symbole ${m('⊂')} ?`,['« appartient à »','« est inclus dans »','« n’appartient pas à »','« pour tout »'],1,`${m('⊂')} relie deux ensembles : ${S('N')} ⊂ ${S('Z')} se lit « ${S('N')} est inclus dans ${S('Z')} ». Entre un nombre et un ensemble, on utilise ${m('∈')}.`],
+ [`Comment s’appelle l’ensemble ${S('Q')} ?`,['L’ensemble des nombres décimaux','L’ensemble des nombres réels','L’ensemble des nombres rationnels','L’ensemble des entiers relatifs'],2,`${S('Q')} est l’ensemble des nombres rationnels : ceux qui s’écrivent sous la forme d’une fraction ${m(f('a','b'))} avec ${m('b ≠ 0')}.`],
+ [`Que désigne ${m('ℤ<sup>−</sup>')} ?`,['Les entiers relatifs négatifs, 0 compris','Les entiers relatifs strictement négatifs','Les entiers relatifs non nuls','Les entiers relatifs positifs'],0,`Le « − » veut dire négatifs. Il n’y a pas d’étoile, donc 0 en fait partie : 0 est à la fois positif et négatif.`],
+ [`Quelle écriture est correcte ?`,[m('ℕ ∈ ℤ'),m('3 ⊂ ℕ'),m('𝔻 ⊂ ℚ'),m('ℝ ⊂ ℚ')],2,`On écrit ${m('∈')} entre un nombre et un ensemble, et ${m('⊂')} entre deux ensembles. ${S('D')} est bien inclus dans ${S('Q')}, mais ${S('R')} est plus grand que ${S('Q')}.`],
+ [`Quelle chaîne d’inclusions est juste ?`,[m('ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ'),m('ℕ ⊂ 𝔻 ⊂ ℤ ⊂ ℚ ⊂ ℝ'),m('ℕ ⊂ ℤ ⊂ ℚ ⊂ 𝔻 ⊂ ℝ'),m('ℤ ⊂ ℕ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ')],0,`Les ensembles sont emboîtés du plus petit au plus grand : ${m('ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ')}.`],
+ [`Un nombre décimal est un nombre qui…`,[`s’écrit sous la forme ${m(f('a','10<sup>n</sup>'))}`,'a une partie décimale illimitée','s’écrit toujours sans virgule','est une racine carrée'],0,`Un nombre décimal s’écrit comme une fraction décimale ${m(f('a','10<sup>n</sup>'))} : sa partie décimale est finie. Exemple : ${m('4,07 = ' + f('407','10<sup>2</sup>'))}.`],
+]},
+{id:'ensembles',title:'Le plus petit ensemble',qs:[
+ [`Quel est le plus petit ensemble qui contient ${m('52')} ?`,sets,0,`52 est un entier positif : c’est un entier naturel.`],
+ [`Quel est le plus petit ensemble qui contient ${m('−13')} ?`,sets,1,`−13 est un entier négatif : entier relatif, mais pas entier naturel.`],
+ [`Quel est le plus petit ensemble qui contient ${m('4,07')} ?`,sets,2,`La partie décimale est finie (2 chiffres) : c’est un nombre décimal.`],
+ [`Quel est le plus petit ensemble qui contient ${m('−'+f(3,20))} ?`,sets,2,`${m('−'+f(3,20)+' = −0,15')} : la division s’arrête, c’est un nombre décimal.`],
+ [`Quel est le plus petit ensemble qui contient ${m(f(45,9))} ?`,sets,0,`${m(f(45,9)+' = 45 : 9 = 5')} : c’est un entier naturel. Il faut toujours calculer d’abord !`],
+ [`Quel est le plus petit ensemble qui contient ${m('−'+f(18,3))} ?`,sets,1,`${m('−'+f(18,3)+' = −6')} : c’est un entier relatif négatif.`],
+ [`Quel est le plus petit ensemble qui contient ${m(f(4,15))} ?`,sets,3,`${m(f(4,15)+' = 0,2666… = 0,2'+ol('6'))} : le 6 se répète, la partie décimale est illimitée périodique.`],
+ [`Quel est le plus petit ensemble qui contient ${m('2,'+ol('31'))} ?`,sets,3,`La barre montre que 31 se répète sans fin : rationnel, mais pas décimal.`],
+ [`Quel est le plus petit ensemble qui contient ${m('2,313113111…')} (les décimales continuent sans se répéter) ?`,sets,4,`On ajoute un 1 de plus à chaque fois : la partie décimale est illimitée et non périodique, c’est un irrationnel.`],
+ [`Quel est le plus petit ensemble qui contient ${m('−'+sq('9'))} ?`,sets,1,`${m('−'+sq('9')+' = −'+sq('3<sup>2</sup>')+' = −3')} : c’est un entier relatif négatif.`],
+ [`Quel est le plus petit ensemble qui contient ${m(sq('40'))} ?`,sets,4,`40 n’est pas un carré parfait (36 < 40 < 49), donc ${m(sq('40'))} est irrationnel.`],
+]},
+{id:'irrationnels',title:'Racines carrées et irrationnels',qs:[
+ [`Combien vaut ${m(sq('49'))} ?`,[m('24,5'),m('7'),m('14'),m('2 401')],1,`${m('7 · 7 = 49')} donc ${m(sq('49')+' = 7')}. Attention : la racine carrée n’est pas la moitié !`],
+ [`Lequel de ces nombres est irrationnel ?`,[m(sq('16')),m(sq('0')),m(sq('31')),m(sq('1'))],2,`31 est un nombre premier, donc ${m(sq('31'))} est irrationnel. Les autres : ${m(sq('16')+' = 4')}, ${m(sq('0')+' = 0')} et ${m(sq('1')+' = 1')}.`],
+ [`Pourquoi ${m(sq('26'))} est-il irrationnel ?`,['Parce que 26 n’est pas un carré parfait','Parce que 26 est un nombre premier','Parce que 26 est un nombre pair','Parce que 26 est plus grand que 25'],0,`26 n’est pas premier (26 = 2 · 13), mais ce n’est pas un carré parfait (25 < 26 < 36) : sa racine carrée est irrationnelle.`],
+ [`Lequel de ces nombres n’est PAS irrationnel ?`,[m(sq('2')),m(sq('11')),m(sq('64')),m(sq('30'))],2,`64 est un carré parfait : ${m(sq('64')+' = 8')}. Tous les radicaux ne sont pas irrationnels !`],
+ [`Comment est formée la partie décimale de ${m('0,481216202428…')} ?`,['La suite des nombres pairs','La suite des multiples de 4 non nuls','La suite des puissances de 2','La suite des carrés parfaits'],1,`On lit 4 ; 8 ; 12 ; 16 ; 20 ; 24 ; 28 ; … : on ajoute 4 à chaque fois. Les puissances de 2 seraient 1 ; 2 ; 4 ; 8 ; 16 ; 32 ; …`],
+ [`Lequel de ces nombres est rationnel ?`,[m('0,121121112…'),m('0,'+ol('121')),m('π'),m(sq('3'))],1,`Dans ${m('0,'+ol('121'))}, la séquence 121 se répète : partie décimale illimitée périodique, donc rationnel.`],
+ [`${m(f(3,11)+' = 0,272727…')} Quelle est l’écriture correcte ?`,[m('0,'+ol('27')),m('0,2'+ol('7')),m('0,'+ol('272')),m('0,27')],0,`C’est la séquence 27 qui se répète : on met la barre sur 27.`],
+ [`${m(f(1,6)+' = 0,1666…')} Quelle est l’écriture correcte ?`,[m('0,'+ol('16')),m('0,1'+ol('6')),m('0,'+ol('1')+'6'),m('0,16')],1,`Seul le 6 se répète, pas le 1 : on écrit ${m('0,1'+ol('6'))}.`],
+]},
+{id:'romains',title:'Les chiffres romains',qs:[
+ [`Combien vaut ${m('CCCLXXXVIII')} ?`,[m('338'),m('388'),m('3 388'),m('288')],1,`CCC = 300 ; L = 50 ; XXX = 30 ; VIII = 8. Total : 388.`],
+ [`Combien vaut ${m('MMCDXLIV')} ?`,[m('2 644'),m('2 464'),m('2 444'),m('1 444')],2,`MM = 2 000 ; CD = 400 ; XL = 40 ; IV = 4. Total : 2 444.`],
+ [`Combien vaut ${m('XCVI')} ?`,[m('94'),m('96'),m('106'),m('116')],1,`XC = 90 et VI = 6 : 96.`],
+ [`Comment écrit-on 74 en chiffres romains ?`,[m('LXXIIII'),m('LXIV'),m('LXXIV'),m('LXXVI')],2,`74 = 50 + 20 + 4 = L + XX + IV = LXXIV. On ne répète jamais un symbole 4 fois.`],
+ [`Comment écrit-on 990 en chiffres romains ?`,[m('XM'),m('CMXC'),m('DCCCCXC'),m('CMLXL')],1,`990 = 900 + 90 = CM + XC. XM est faux : X ne peut se placer que devant L ou C.`],
+ [`Quelle écriture est incorrecte ?`,[m('XL'),m('XC'),m('VX'),m('CM')],2,`Seuls I, X et C peuvent se placer devant un symbole plus grand. V ne peut jamais servir à soustraire : 5 s’écrit V.`],
+ [`Combien de symboles différents utilise la numération romaine ?`,[m('5'),m('6'),m('7'),m('10')],2,`7 symboles : I, V, X, L, C, D, M.`],
+ [`Comment écrit-on 5 300 en chiffres romains ?`,[m('MMMMMCCC'),m(v('V')+'CCC'),m('VCCC'),m(v('V')+v('CCC'))],1,`La barre multiplie par 1 000 : ${m(v('V'))} = 5 000. Puis 300 = CCC, sans barre.`],
+]},
+{id:'vrai-faux',title:'Vrai ou faux ?',qs:[
+ [`Tout entier relatif est aussi un nombre décimal.`,VF,0,`Vrai : par exemple ${m('−8 = '+f('−8','10<sup>0</sup>'))}. On a bien ${m('ℤ ⊂ 𝔻')}.`],
+ [`Tout nombre rationnel est un nombre décimal.`,VF,1,`Faux : ${m(f(1,3)+' = 0,'+ol('3'))} est rationnel mais pas décimal. C’est l’inverse qui est vrai : ${m('𝔻 ⊂ ℚ')}.`],
+ [`1 est un nombre premier.`,VF,1,`Faux ! Un nombre premier a exactement deux diviseurs. 1 n’en a qu’un seul.`],
+ [`${m('0 ∈ ℤ<sup>+</sup>')} et ${m('0 ∈ ℤ<sup>−</sup>')}.`,VF,0,`Vrai : 0 est à la fois positif et négatif. Il n’est exclu que des ensembles avec une étoile.`],
+ [`La racine carrée d’un nombre entier est toujours irrationnelle.`,VF,1,`Faux : ${m(sq('36')+' = 6')}. Elle n’est irrationnelle que si le nombre n’est pas un carré parfait.`],
+ [`On peut écrire 4 000 = MMMM.`,VF,1,`Faux : un symbole ne se répète pas plus de 3 fois. On écrit ${m(v('IV'))}.`],
+ [`${S('R')} est formé des nombres rationnels et des nombres irrationnels.`,VF,0,`Vrai : ${m('ℝ = ℚ ∪ 𝕀')}.`],
+]}];
+const quiz=document.getElementById('quiz'),LET=['A','B','C','D','E'];
+const total=PARTS.reduce((s,p)=>s+p.qs.length,0);
+let answered=0,score=0;
+const per=PARTS.map(p=>({title:p.title,ok:0,n:p.qs.length}));
+document.getElementById('nav').innerHTML=PARTS.map(p=>`<a href="#${p.id}">${p.title}</a>`).join('')+`<a href="#atelier">Atelier romain</a>`;
+function render(){
+  quiz.innerHTML='';answered=0;score=0;per.forEach(p=>p.ok=0);let n=0;
+  PARTS.forEach((part,pi)=>{
+    const h=document.createElement('h2');h.id=part.id;h.innerHTML=`${part.title} <small>${part.qs.length} questions</small>`;quiz.appendChild(h);
+    part.qs.forEach(([text,opts,good,expl])=>{
+      n++;const card=document.createElement('section');card.className='q';card.setAttribute('aria-label','Question '+n);
+      const cls=opts.length===5?' five':opts.length===2?' two':'';
+      card.innerHTML=`<div class="qhead"><div class="num">${n}</div><p class="qtext">${text}</p></div><div class="opts${cls}">${opts.map((o,i)=>`<button type="button" class="opt" data-i="${i}"><span class="l">${LET[i]}</span><span>${o}</span></button>`).join('')}</div><div class="fb" hidden></div>`;
+      card.querySelectorAll('.opt').forEach(btn=>btn.addEventListener('click',()=>{
+        const i=+btn.dataset.i;card.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+        card.querySelector(`[data-i="${good}"]`).classList.add('right');
+        const fb=card.querySelector('.fb');fb.hidden=false;
+        if(i===good){score++;per[pi].ok++;card.classList.add('ok');fb.className='fb ok';fb.innerHTML=`<b class="v">Bravo, c’est juste !</b>${expl}`}
+        else{btn.classList.add('wrong');card.classList.add('ko');fb.className='fb ko';fb.innerHTML=`<b class="v">Pas tout à fait : la bonne réponse est ${LET[good]}.</b>${expl}`}
+        answered++;update();
+      }));
+      quiz.appendChild(card);
+    });
+  });
+  update();
+}
+function update(){
+  document.getElementById('bar').style.width=(100*answered/total)+'%';
+  document.getElementById('count').textContent=`${answered} / ${total} répondu · ${score} point${score>1?'s':''}`;
+  const chips=per.map(p=>`<span class="chip">${p.title} : ${p.ok} / ${p.n}</span>`).join('');
+  let msg;
+  if(answered<total)msg=`Encore ${total-answered} question${total-answered>1?'s':''} à faire.`;
+  else if(score>=total-2)msg='Excellent ! Tu es prêt(e) pour le devoir.';
+  else if(score>=total*0.7)msg='Bon travail ! Relis les explications des questions en rouge, puis fais le devoir blanc.';
+  else msg='Courage ! Relis l’aide-mémoire, refais la fiche de révisions, puis recommence le quiz.';
+  const sum=document.getElementById('summary');
+  sum.innerHTML=`<h2>Ton score</h2><div class="big">${score} / ${total}</div><div class="parts">${chips}</div><p class="msg">${msg}</p><button type="button" class="btn" id="restart">Recommencer le quiz</button>`;
+  document.getElementById('restart').addEventListener('click',()=>{render();window.scrollTo({top:0})});
+}
+render();
+// ---------- atelier romain
+const TAB=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+const toR=n=>{let s='';for(const[k,r]of TAB)while(n>=k){s+=r;n-=k}return s};
+const decomp=n=>{const p=[];[1000,100,10,1].forEach(u=>{const c=Math.floor(n/u)%10*u;if(c)p.push(c)});return p};
+let mode=1,cur=0,ok=0,tries=0;
+const tg=document.getElementById('target'),ans=document.getElementById('ans'),res=document.getElementById('res');
+function nouveau(){
+  cur=1+Math.floor(Math.random()*3999);
+  tg.textContent=mode===1?cur.toLocaleString('fr-FR'):toR(cur);
+  ans.value='';res.hidden=true;ans.inputMode=mode===1?'text':'numeric';
+}
+function setMode(k){mode=k;document.getElementById('m1').setAttribute('aria-pressed',k===1);document.getElementById('m2').setAttribute('aria-pressed',k===2);nouveau();ans.focus()}
+document.getElementById('m1').addEventListener('click',()=>setMode(1));
+document.getElementById('m2').addEventListener('click',()=>setMode(2));
+document.getElementById('next').addEventListener('click',()=>{nouveau();ans.focus()});
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const a=ans.value.trim().toUpperCase().replace(/\s/g,'');if(!a)return;
+  const juste=mode===1?a===toR(cur):Number(a)===cur;tries++;if(juste)ok++;
+  const d=decomp(cur);
+  const expl=`${cur.toLocaleString('fr-FR')} = ${d.map(x=>x.toLocaleString('fr-FR')).join(' + ')} = ${d.map(toR).join(' ')} donc ${cur.toLocaleString('fr-FR')} = ${toR(cur)}.`;
+  res.hidden=false;res.className='res '+(juste?'ok':'ko');
+  res.innerHTML='';const b=document.createElement('b');b.textContent=juste?'Bravo, c’est juste !':(mode===1?`Pas tout à fait : c’est ${toR(cur)}.`:`Pas tout à fait : c’est ${cur.toLocaleString('fr-FR')}.`);
+  res.appendChild(b);res.appendChild(document.createTextNode(expl));
+  document.getElementById('tally').textContent=`Atelier : ${ok} juste${ok>1?'s':''} sur ${tries} essai${tries>1?'s':''}.`;
+});
+nouveau();
+}
+</script>
+</body>
+</html>

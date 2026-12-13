@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../assets/garde.js" data-classe="4C4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz chapitre 2 – Approche graphique d’une fonction</title>
+<meta name="claude:search" content="Quiz de répétition interactif pour élèves de 4e sur l’approche graphique d’une fonction. L’élève choisit des parties (images et antécédents, domaine, signe, variations, comparaison de fonctions…) et un nombre de questions, puis répond à des QCM générés au hasard avec des courbes. Feuille quadrillée bleue, correction en vert et rouge, bilan par partie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Même style que les quiz de 7C2 : cahier quadrillé, bleu #0070C0, correction rouge/vert, Lexend. */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0d1722);--paper:light-dark(#ffffff,#132131);--grid:light-dark(#dbe7f3,#1d3045);--ink:light-dark(#14202c,#e6eef6);--mute:light-dark(#566573,#9fb0c1);--blue:light-dark(#0070C0,#5ab4f5);--blue-soft:light-dark(#e3f0fa,#173553);--red:light-dark(#c62828,#ff7b72);--red-soft:light-dark(#fdecea,#3a1d1f);--green:light-dark(#1b7f3b,#5bd38a);--green-soft:light-dark(#e6f5ea,#173726);--line:light-dark(#c9d7e5,#2a4360);--orange:light-dark(#d9480f,#ffa94d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,14px) 60px}
+.sheet{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18.9px 18.9px;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,36px);box-shadow:0 10px 30px -18px #0070c066}
+.m{white-space:nowrap;font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* graphiques */
+.plot{display:block;margin:0 auto;background:var(--paper);border-radius:8px}
+.qx .plot{width:min(100%,500px)!important;height:auto}
+.plot .grid line{stroke:light-dark(#b8c8d8,#35506d);stroke-width:1;stroke-dasharray:1.5 2.5}
+.plot .axes line,.plot .tk{stroke:var(--ink);stroke-width:1.3}.plot .tip{fill:var(--ink)}
+.plot text{font:11px Lexend,system-ui,sans-serif;fill:var(--ink)}
+.plot .nm{font-style:italic;font-size:12.5px}
+.plot .crv{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plot .crv.dash{stroke:var(--orange)}
+.plot .pp{fill:var(--blue)}.plot .pv{fill:var(--paper);stroke:var(--blue);stroke-width:2}
+.plot .cl{font:italic 16px Cambria,Georgia,serif;fill:var(--ink)}
+/* tableaux */
+table.ts,table.tv,table.tval{border-collapse:collapse;margin:4px auto;font-size:16px;background:var(--paper)}
+.ts td,.tv td{padding:3px 9px;text-align:center;white-space:nowrap}
+.ts tr:first-child td,.tv tr:first-child td{border-bottom:1.5px solid var(--ink)}
+.ts td.h,.tv td.h{border-right:1.5px solid var(--ink);padding:3px 10px}
+.ts .dbar{font-weight:700}
+.tv tr:nth-child(2) td{height:72px}
+.tv td.t{vertical-align:top}.tv td.bt{vertical-align:bottom}
+.tv td.ar{font-size:24px;vertical-align:middle;color:var(--blue)}.tv td.ar.t{vertical-align:top}.tv td.ar.bt{vertical-align:bottom}
+.tv td.gp{padding:0}
+.tv td.gp>div{display:grid;grid-template-columns:1fr 1fr;height:72px}
+.tv td.gp span{display:flex;padding:3px 6px}
+.tv td.gp span.t{align-items:flex-start}.tv td.gp span.bt{align-items:flex-end}
+.tv td.gp span:first-child{border-right:4px double var(--ink);justify-content:flex-end}
+.tval td{border:1.5px solid var(--ink);padding:4px 12px;text-align:center;min-width:40px}
+.tval td.h{background:var(--blue-soft);font-weight:600}
+.opt table{margin:0;font-size:15px;background:transparent}
+.opt .tv tr:nth-child(2) td{height:60px}.opt .tv td.gp>div{height:60px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0;color:var(--blue);text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.tag{font-weight:600;font-size:14px;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header>
+  <div>
+    <h1>Quiz de répétition<br>Approche graphique d’une fonction</h1>
+    <p>Chapitre 2 – choisis les parties et le nombre de questions, puis lance le quiz.</p>
+  </div>
+  <span class="tag">4C4 · 2026-2027</span>
+</header>
+
+<style>
+#setup h2,#end h2{font-size:20px;margin:0 0 10px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:8px}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.chip .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff;margin-top:1px}
+.chip b{display:block;font-weight:600;font-size:16px}
+.chip small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.chip[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quick{background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 4px;font-size:15px}
+.nums button{min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:600;font-size:18px}
+.nums button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:600;font-size:18px;min-height:52px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:12px;padding:12px 22px;font-weight:600;min-height:48px}
+.hint{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.sep{height:22px}
+</style>
+<section id="setup" class="sheet">
+  <h2>1. Choisis les parties que tu souhaites tester</h2>
+  <div class="parts" id="parts"></div>
+  <div class="row"><button class="quick" id="all">Tout cocher</button><button class="quick" id="none">Tout décocher</button></div>
+  <div class="sep"></div>
+  <h2>2. Choisis le nombre de questions</h2>
+  <div class="row nums" id="nums"></div>
+  <p class="hint">Les questions sont réparties entre les parties choisies et posées dans l’ordre du chapitre, en commençant par le vocabulaire. Les courbes et les nombres changent à chaque partie : tu peux recommencer autant de fois que tu veux. Garde une feuille de brouillon à côté de toi pour les calculs. Attention aux points pleins (•) et aux points vides (o) !</p>
+  <div class="sep"></div>
+  <button class="go" id="start">Commencer le quiz</button>
+</section>
+
+<style>
+#quiz{display:none}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.part{font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 12px}
+.count{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q{font-size:clamp(18px,3.2vw,21px);font-weight:500;line-height:1.5;margin:0 0 8px}
+.qx{font-size:clamp(22px,4.6vw,30px);text-align:center;margin:14px 0 6px;color:var(--ink);overflow-x:auto}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;font-size:18px;overflow-x:auto}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .k{background:var(--green);color:#fff}
+.opt.ko{border-color:var(--red);background:var(--red-soft)}
+.opt.ko .k{background:var(--red);color:#fff}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;display:none;border-left:5px solid}
+.fb.ok{display:block;background:var(--green-soft);border-color:var(--green)}
+.fb.ko{display:block;background:var(--red-soft);border-color:var(--red)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--green)}.fb.ko strong{color:var(--red)}
+.fb table{margin:6px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="sheet" aria-live="polite">
+  <div class="top"><span class="part" id="qpart"></span><span class="count" id="qcount"></span></div>
+  <div class="bar"><i id="qbar"></i></div>
+  <div id="qbody"></div>
+  <div class="opts" id="qopts"></div>
+  <div class="fb" id="qfb"></div>
+  <div class="nav"><div class="row" style="gap:4px 14px"><button class="quick" id="quit">Arrêter et voir le bilan</button><button class="quick" id="menu">← Retour au menu</button></div><button class="go" id="next" style="display:none">Question suivante</button></div>
+</section>
+
+<style>
+#end{display:none}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.big{font-size:clamp(44px,10vw,68px);font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--mute)}
+.msg{font-size:19px;font-weight:500;max-width:420px}
+.pb{display:grid;gap:10px;font-size:15px;margin:8px 0 22px}.prow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center}
+.pb .t{height:12px;border-radius:999px;background:var(--blue-soft);overflow:hidden}
+.pb .t i{display:block;height:100%;background:var(--blue)}
+.pb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{border-top:1px solid var(--line);padding:12px 0}
+.err p{margin:0 0 4px}
+.err .ex{margin:6px 0;overflow-x:auto}.err .ex .plot{max-width:320px!important;margin:0}
+.err .you{color:var(--red)}.err .good{color:var(--green);font-weight:600}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 4.2em}.prow .t{grid-column:1/-1;order:3}}
+</style>
+<section id="end" class="sheet">
+  <div class="score"><div class="big" id="escore"></div><div class="msg" id="emsg"></div></div>
+  <h2>Par partie</h2>
+  <div class="pb" id="eparts"></div>
+  <div class="row"><button class="go" id="again">Nouveau quiz</button><button class="ghost" id="redo">Refaire mes erreurs</button><button class="ghost" id="back">Retour au menu</button></div>
+  <div class="sep"></div>
+  <h2 id="etitle">À revoir</h2>
+  <div id="eerr"></div>
+  <div class="row" id="erow2" style="display:none;margin-top:18px"><button class="go" id="again2">Nouveau quiz</button><button class="ghost" id="redo2">Refaire mes erreurs</button><button class="ghost" id="back2">Retour au menu</button></div>
+</section>
+
+</div>
+
+<script>
+{
+/* ---------- utilitaires ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=n=>(n<0?'−'+Math.abs(n):String(n)).replace('.',',');
+const P=(x,y)=>`(${N(x)} ; ${N(y)})`;
+const iv=(a,b,ca,cb)=>`${ca?'[':']'}${N(a)} ; ${N(b)}${cb?']':'['}`;
+const U=list=>list.length?list.join(' ∪ '):'∅';
+const S=arr=>arr.length?'{'+arr.map(N).join(' ; ')+'}':'∅';
+const fx=(f='f',x='<i>x</i>')=>`<i>${f}</i>(${x})`;
+const C=f=>`𝒞<sub><i>${f}</i></sub>`;
+const M=s=>`<span class="m">${s}</span>`;
+const strip=h=>String(h).replace(/<[^>]+>/g,'');
+const uniqBy=(a,k)=>a.filter((x,i)=>a.findIndex(y=>k(y)===k(x))===i);
+
+function mkq(part,q,good,bad,o={}){
+  const seen=new Set([strip(good)]);const b2=[];
+  for(const b of bad){if(b===null||b===undefined)continue;const k=strip(b);if(!seen.has(k)){seen.add(k);b2.push(b)}if(b2.length===3)break}
+  if(b2.length<3)return null;
+  const opts=shuffle([{h:good,ok:true},...b2.map(h=>({h,ok:false}))]);
+  return{part,q,x:o.x||'',opts,why:o.why||'',long:!!o.long,key:o.key||q+strip(o.x||'')+strip(good)}}
+function numOpts(good,cands,n=3){const s=new Set([good]);const out=[];
+  for(const c of cands){if(c!==null&&c!==undefined&&Number.isInteger(c)&&!s.has(c)){s.add(c);out.push(c)}if(out.length===n)break}
+  let k=1;while(out.length<n){for(const c of[good+k,good-k]){if(!s.has(c)&&out.length<n){s.add(c);out.push(c)}}k++}return out}
+
+/* ---------- interpolation monotone (Fritsch–Carlson) : extrema exactement aux nœuds ---------- */
+function hermite(xs,ys){
+  const n=xs.length,d=[],m=[];
+  for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));
+  for(let i=0;i<n;i++){
+    if(i===0)m.push(d[0]*.8);else if(i===n-1)m.push(d[n-2]*.8);
+    else m.push(d[i-1]*d[i]<=0?0:(d[i-1]+d[i])/2)}
+  for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0;continue}
+    const a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){const t=3/Math.sqrt(h);m[i]=t*a*d[i];m[i+1]=t*b*d[i]}}
+  return x=>{let i=Math.min(n-2,Math.max(0,Math.floor((x-xs[0])/(xs[1]-xs[0]))));const h=xs[i+1]-xs[i],t=(x-xs[i])/h;
+    const h00=2*t**3-3*t**2+1,h10=t**3-2*t**2+t,h01=-2*t**3+3*t**2,h11=t**3-t**2;
+    return h00*ys[i]+h10*h*m[i]+h01*ys[i+1]+h11*h*m[i+1]}}
+
+/* ---------- génération d'une fonction « lisible » (valeurs entières à chaque abscisse entière) ---------- */
+function walk(len,yMin,yMax,o={}){
+  for(let tries=0;tries<300;tries++){
+    const ys=[rnd(yMin+1,yMax-1)];let dir=pick([1,-1]);let plateau=0;let ok=true;
+    for(let i=1;i<len;i++){
+      if(i>1&&Math.random()<.3)dir=-dir;
+      let st;
+      if(o.plateau&&!plateau&&i>1&&Math.random()<.15){st=0;plateau=1}
+      else st=dir*pick(o.steps||[1,1,2,2,3]);
+      let y=ys[i-1]+st;
+      if(y>yMax||y<yMin){dir=-dir;y=ys[i-1]-st}
+      if(y>yMax||y<yMin){ok=false;break}
+      if(!o.pos&&ys[i-1]*y<0)y=0;
+      ys.push(y)}
+    if(!ok)continue;
+    let bad=false;for(let i=1;i<len;i++){if(ys[i]===ys[i-1]&&ys[i]===0)bad=true;if(i>1&&ys[i]===ys[i-1]&&ys[i-1]===ys[i-2])bad=true}
+    if(o.pos&&ys.some(y=>y<0))bad=true;
+    if(!bad)return ys}
+  return null}
+
+function genFunc(o={}){
+  const W=o.win||{x0:-7,x1:7,y0:-6,y1:6};
+  for(let tries=0;tries<400;tries++){
+    const a=rnd(W.x0+1,-3),b=rnd(3,W.x1-1);
+    let gap=null;
+    if(!o.noGap&&Math.random()<(o.gapP??.3)){const c=[];for(let x=a+2;x<=b-2;x++)if(x!==0)c.push(x);if(c.length)gap=pick(c)}
+    const mk=(x0,x1)=>{const ys=walk(x1-x0+1,W.y0+1,W.y1-1,{plateau:o.plateau!==false});if(!ys)return null;
+      return{xs:Array.from({length:x1-x0+1},(_,k)=>x0+k),ys,oL:false,oR:false}};
+    const br=[];
+    if(gap===null){const B=mk(a,b);if(!B)continue;br.push(B)}
+    else{const L=mk(a,gap),R=mk(gap,b);if(!L||!R)continue;L.oR=true;R.oL=true;br.push(L,R)}
+    if(Math.random()<(o.openEndP??.15))br[0].oL=true;
+    if(Math.random()<(o.openEndP??.15))br.at(-1).oR=true;
+    let bad=false;for(const B of br){if(B.oL&&B.ys[0]===0)bad=true;if(B.oR&&B.ys.at(-1)===0)bad=true}
+    if(br.length===2&&br[0].ys.at(-1)===br[1].ys[0])bad=true;
+    if(bad)continue;
+    const G=analyse(br);
+    if(G.turns<1||G.turns>4)continue;
+    if(o.needZero&&!G.zeros.length)continue;
+    if(G.zeros.length>4)continue;
+    if(o.check&&!o.check(G))continue;
+    return G}
+  return null}
+
+function analyse(br){
+  const hs=br.map(B=>hermite(B.xs,B.ys));
+  const G={br};
+  G.f=x=>{for(let i=br.length-1;i>=0;i--){const B=br[i];if(x>=B.xs[0]&&x<=B.xs.at(-1))return hs[i](x)}return NaN};
+  G.fb=(i,x)=>hs[i](x);
+  G.a=br[0].xs[0];G.b=br.at(-1).xs.at(-1);G.gap=br.length===2?br[0].xs.at(-1):null;
+  G.oa=br[0].oL;G.ob=br.at(-1).oR;
+  G.nodes=[];br.forEach((B,bi)=>B.xs.forEach((x,i)=>G.nodes.push({x,y:B.ys[i],bi,open:(i===0&&B.oL)||(i===B.xs.length-1&&B.oR)})));
+  G.val=x=>{const n=G.nodes.find(n=>n.x===x&&!n.open);return n?n.y:null};
+  G.zeros=[...new Set(G.nodes.filter(n=>!n.open&&n.y===0).map(n=>n.x))];
+  const parts=br.map(B=>{const lo=Math.min(...B.ys),hi=Math.max(...B.ys);
+    const closedAt=v=>B.ys.some((y,i)=>y===v&&!((i===0&&B.oL)||(i===B.ys.length-1&&B.oR)));
+    return{lo,hi,cl:closedAt(lo),ch:closedAt(hi)}});
+  G.im=mergeIv(parts);
+  G.dom=domIv(G);
+  let turns=0;G.var=[];
+  br.forEach(B=>{const pts=[{x:B.xs[0],y:B.ys[0]}];let dir=null;
+    for(let i=1;i<B.xs.length;i++){const d=Math.sign(B.ys[i]-B.ys[i-1]);
+      if(dir!==null&&d!==dir){pts.push({x:B.xs[i-1],y:B.ys[i-1]});turns++}
+      dir=d;pts.at(-1).dn=d}
+    pts.push({x:B.xs.at(-1),y:B.ys.at(-1)});
+    // dn sur chaque point : direction du morceau qui suit
+    for(let i=0;i<pts.length-1;i++)pts[i].dn=Math.sign(pts[i+1].y-pts[i].y);
+    G.var.push(pts)});
+  G.turns=turns;
+  const cl=G.nodes.filter(n=>!n.open),op=G.nodes.filter(n=>n.open);
+  const mx=Math.max(...cl.map(n=>n.y)),mn=Math.min(...cl.map(n=>n.y));
+  G.max={v:mx,ok:!op.some(n=>n.y>mx),at:atList(G,mx)};
+  G.min={v:mn,ok:!op.some(n=>n.y<mn),at:atList(G,mn)};
+  const cuts=[...new Set([G.a,...G.zeros,...(G.gap!==null?[G.gap]:[]),G.b])].sort((u,v)=>u-v);
+  G.cuts=cuts;G.signs=[];
+  for(let i=0;i<cuts.length-1;i++){const xm=(cuts[i]+cuts[i+1])/2;G.signs.push(Math.sign(G.f(xm)))}
+  return G}
+function atList(G,v){const xs=[...new Set(G.nodes.filter(n=>!n.open&&n.y===v).map(n=>n.x))].sort((a,b)=>a-b);const runs=[];
+  for(const x of xs){const r=runs.at(-1);if(r&&x===r[1]+1&&G.br.some(B=>B.xs.includes(x)&&B.xs.includes(r[1])))r[1]=x;else runs.push([x,x])}
+  return runs}
+function mergeIv(parts){parts=parts.slice().sort((p,q)=>p.lo-q.lo||(q.cl-p.cl));const out=[];
+  for(const p of parts){const L=out.at(-1);
+    if(L&&(p.lo<L.hi||(p.lo===L.hi&&(p.cl||L.ch)))){
+      if(p.lo===L.lo)L.cl=L.cl||p.cl;
+      if(p.hi>L.hi){L.hi=p.hi;L.ch=p.ch}else if(p.hi===L.hi)L.ch=L.ch||p.ch}
+    else out.push({...p})}
+  return out}
+function domIv(G){if(G.gap===null)return[{lo:G.a,hi:G.b,cl:!G.oa,ch:!G.ob}];
+  return[{lo:G.a,hi:G.gap,cl:!G.oa,ch:false},{lo:G.gap,hi:G.b,cl:false,ch:!G.ob}]}
+const ivs=L=>U(L.map(p=>p.lo===p.hi?`{${N(p.lo)}}`:iv(p.lo,p.hi,p.cl,p.ch)));
+
+// ensemble des x où f(x) a le signe s (1 ou -1), au sens strict
+function signSet(G,s){const out=[];
+  for(let i=0;i<G.cuts.length-1;i++){if(G.signs[i]!==s)continue;
+    const lo=G.cuts[i],hi=G.cuts[i+1];
+    const cl=lo===G.a&&!G.oa&&G.val(lo)!==0&&lo!==G.gap;
+    const ch=hi===G.b&&!G.ob&&G.val(hi)!==0&&hi!==G.gap;
+    const L=out.at(-1);
+    if(L&&L.hi===lo&&false){}else out.push({lo,hi,cl,ch})}
+  return out}
+// antécédents de k : seulement si toutes les intersections tombent sur des nœuds
+function antecedents(G,k){
+  for(const B of G.br)for(let i=1;i<B.ys.length;i++){const u=B.ys[i-1],v=B.ys[i];
+    if((u<k&&k<v)||(v<k&&k<u))return null;if(u===k&&v===k)return null}
+  return [...new Set(G.nodes.filter(n=>!n.open&&n.y===k).map(n=>n.x))].sort((a,b)=>a-b)}
+
+/* ---------- dessin SVG d'un repère ---------- */
+function svgPlot(o){
+  // o : {x0,x1,y0,y1,u, xs:1, ys:1, xlab:k=>txt, ylab, every:{x,y}, curves:[{f,a,b,dash}], pts:[{x,y,open}], labels:[{x,y,t}], xt, yt}
+  const u=o.u||24,pl=o.pl??30,pr=o.pr??18,pt=o.pt??18,pb=o.pb??26;
+  const W=(o.x1-o.x0)*u+pl+pr,H=(o.y1-o.y0)*u+pt+pb;
+  const X=x=>pl+(x-o.x0)*u,Y=y=>pt+(o.y1-y)*u;
+  let s=`<svg class="plot" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="${o.aria||'graphique'}">`;
+  s+=`<g class="grid">`;for(let x=o.x0;x<=o.x1;x++)s+=`<line x1="${X(x)}" y1="${Y(o.y0)}" x2="${X(x)}" y2="${Y(o.y1)}"/>`;
+  for(let y=o.y0;y<=o.y1;y++)s+=`<line x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}"/>`;s+='</g>';
+  const ax=Math.max(o.x0,Math.min(o.x1,0)),ay=Math.max(o.y0,Math.min(o.y1,0));
+  s+=`<g class="axes"><line x1="${X(o.x0)}" y1="${Y(ay)}" x2="${X(o.x1)+10}" y2="${Y(ay)}"/><line x1="${X(ax)}" y1="${Y(o.y0)}" x2="${X(ax)}" y2="${Y(o.y1)-10}"/>`;
+  s+=`<path d="M${X(o.x1)+12} ${Y(ay)} l-8 -4 v8z M${X(ax)} ${Y(o.y1)-12} l-4 8 h8z" class="tip"/></g>`;
+  s+=`<g class="lab">`;
+  const ex=o.every?.x||1,ey=o.every?.y||1;
+  for(let x=o.x0;x<=o.x1;x++){if((x-o.x0)%ex&&x!==0)continue;if(x===ax&&o.x0<0)continue;
+    s+=`<line class="tk" x1="${X(x)}" y1="${Y(ay)-3}" x2="${X(x)}" y2="${Y(ay)+3}"/><text x="${X(x)}" y="${Y(ay)+15}" text-anchor="middle">${o.xlab?o.xlab(x):N(x)}</text>`}
+  for(let y=o.y0;y<=o.y1;y++){if(y===ay)continue;if((y-o.y0)%ey)continue;
+    s+=`<line class="tk" x1="${X(ax)-3}" y1="${Y(y)}" x2="${X(ax)+3}" y2="${Y(y)}"/><text x="${X(ax)-6}" y="${Y(y)+4}" text-anchor="end">${o.ylab?o.ylab(y):N(y)}</text>`}
+  if(o.x0<0)s+=`<text x="${X(0)-5}" y="${Y(ay)+15}" text-anchor="end">0</text>`;
+  else s+=`<text x="${X(o.x0)}" y="${Y(ay)+15}" text-anchor="middle">0</text>`;
+  s+=`<text class="nm" x="${X(o.x1)+8}" y="${Y(ay)-7}" text-anchor="end">${o.xt||'x'}</text><text class="nm" x="${X(ax)+7}" y="${Y(o.y1)-2}">${o.yt||'y'}</text></g>`;
+  for(const c of o.curves||[]){let d='';const n=Math.max(40,Math.round((c.b-c.a)*24));
+    for(let i=0;i<=n;i++){const x=c.a+(c.b-c.a)*i/n,y=c.f(x);d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}
+    s+=`<path class="crv${c.dash?' dash':''}" d="${d}"/>`}
+  for(const p of o.pts||[])s+=`<circle class="${p.open?'pv':'pp'}" cx="${X(p.x)}" cy="${Y(p.y)}" r="4.2"/>`;
+  for(const l of o.labels||[])s+=`<text class="cl" x="${X(l.x)}" y="${Y(l.y)}">${l.t}</text>`;
+  return s+'</svg>'}
+function plotG(G,name='f',extra={}){
+  const curves=G.br.map((B,i)=>({f:x=>G.fb(i,x),a:B.xs[0],b:B.xs.at(-1)}));
+  const pts=[];G.br.forEach(B=>{pts.push({x:B.xs[0],y:B.ys[0],open:B.oL});pts.push({x:B.xs.at(-1),y:B.ys.at(-1),open:B.oR})});
+  // label près du sommet le plus haut
+  const top=G.nodes.reduce((p,n)=>n.y>p.y?n:p);const lx=top.x+(top.x<5?.4:-1.4),ly=Math.min(5.6,top.y+.9);
+  return svgPlot({x0:-7,x1:7,y0:-6,y1:6,u:22,curves,pts:uniqBy(pts,p=>p.x+','+p.y+','+p.open),labels:[{x:lx,y:ly,t:'𝒞'},{x:lx+.55,y:ly-.35,t:`<tspan font-size="10" font-style="italic">${name}</tspan>`}],aria:'courbe de la fonction '+name,...extra})}
+
+/* ---------- tableaux de signes et de variations (HTML) ---------- */
+function signTableHTML(G,signs=G.signs,opt={}){
+  const xs=G.cuts;let r1=`<td class="h"><i>x</i></td>`,r2=`<td class="h">${fx(opt.f||'f')}</td>`;
+  xs.forEach((x,i)=>{r1+=`<td>${N(x)}</td>`;
+    let under='';if(i>0&&i<xs.length-1)under=(x===G.gap&&!opt.zeroAtGap)?'<span class="dbar">‖</span>':'0';
+    if((i===0||i===xs.length-1)&&G.val(x)===0)under='0';
+    r2+=`<td>${under}</td>`;
+    if(i<xs.length-1){r1+='<td></td>';r2+=`<td>${signs[i]>0?'+':'−'}</td>`}});
+  return`<table class="ts"><tr>${r1}</tr><tr>${r2}</tr></table>`}
+function varSeq(G){ // suite d'éléments {t:'v',x,y} | {t:'a',d} | {t:'gap',x,yl,yr}
+  const out=[];G.var.forEach((pts,bi)=>{pts.forEach((p,i)=>{
+    if(bi===1&&i===0){out.at(-1).yr=p.y;}
+    else if(bi===0&&i===pts.length-1&&G.br.length===2){out.push({t:'gap',x:p.x,yl:p.y})}
+    else out.push({t:'v',x:p.x,y:p.y});
+    if(i<pts.length-1)out.push({t:'a',d:Math.sign(pts[i+1].y-p.y)})})});
+  return out}
+function varTableHTML(seq,opt={}){
+  // position haute/basse de chaque valeur selon les flèches voisines
+  const pos=(i)=>{const prev=seq[i-1],next=seq[i+1];
+    if(next&&next.t==='a'){if(next.d<0)return'h';if(next.d>0)return'b'}
+    if(prev&&prev.t==='a'){if(prev.d>0)return'h';if(prev.d<0)return'b'}
+    return'h'};
+  let r1=`<td class="h">${opt.x||'<i>x</i>'}</td>`,r2=`<td class="h">${opt.fx||fx()}</td>`;
+  seq.forEach((e,i)=>{
+    if(e.t==='a'){r1+='<td></td>';
+      const prevTop=(seq[i-1].t==='v'?pos(i-1):'h')==='h';
+      r2+=`<td class="ar ${e.d===0?(prevTop?'t':'bt'):''}">${e.d>0?'↗':e.d<0?'↘':'→'}</td>`;return}
+    if(e.t==='v'){r1+=`<td>${N(e.x)}</td>`;r2+=`<td class="${pos(i)==='h'?'t':'bt'}">${N(e.y)}</td>`;return}
+    // valeur interdite
+    const pl=seq[i-1].d>0?'t':'bt',pr=seq[i+1].d<0?'t':'bt';
+    r1+=`<td>${N(e.x)}</td>`;r2+=`<td class="gp"><div><span class="${pl}">${N(e.yl)}</span><span class="${pr}">${N(e.yr)}</span></div></td>`});
+  return`<table class="tv"><tr>${r1}</tr><tr>${r2}</tr></table>`}
+
+/* =====================================================================
+   PARTIES
+   ===================================================================== */
+
+/* ---------- 1. Vocabulaire et théorie ---------- */
+const TH=[
+ ['Une relation est une fonction lorsque…','chaque valeur de <i>x</i> a au maximum une image',['chaque valeur de <i>y</i> a au maximum un antécédent','chaque valeur de <i>x</i> a au moins deux images','la courbe est une droite'],'Une relation n’est pas une fonction dès qu’un antécédent possède plus d’une image.'],
+ ['Par une fonction, un nombre peut avoir…','au maximum une image',['plusieurs images','toujours exactement deux images','au moins une image'],'Par contre, un nombre peut avoir zéro, un ou plusieurs antécédents.'],
+ ['Par une fonction, un nombre peut avoir…','zéro, un ou plusieurs antécédents',['au maximum un antécédent','toujours un antécédent','exactement deux antécédents'],'Ce sont les images qui sont limitées à une seule.'],
+ ['Dans « la taille en fonction de l’âge », la variable dépendante est…','la taille',['l’âge','les deux','aucune des deux'],'Dans « A en fonction de B », A est la variable dépendante : elle dépend de B.'],
+ ['La variable indépendante se représente…','sur l’axe des abscisses (<i>Ox</i>)',['sur l’axe des ordonnées (<i>Oy</i>)','sur les deux axes','au milieu du repère'],'Variable indépendante → (<i>Ox</i>) ; variable dépendante → (<i>Oy</i>).'],
+ [`${fx('f','3')} = 5 signifie que…`,`l’image de 3 est 5`,['l’image de 5 est 3','3 est l’image de 5','5 est un antécédent de 3'],`Dans ${fx('f','<i>x</i>')} = <i>y</i> : <i>x</i> est l’antécédent, <i>y</i> est l’image.`],
+ [`${fx('f','−2')} = 7 signifie que le point… appartient à ${C('f')}.`,P(-2,7),[P(7,-2),P(-2,-7),P(2,7)],'Un point de la courbe a pour coordonnées (<i>x</i> ; <i>f</i>(<i>x</i>)).'],
+ ['L’image d’un nombre se lit…','sur l’axe des ordonnées (<i>Oy</i>)',['sur l’axe des abscisses (<i>Ox</i>)','sur la courbe','à l’intersection des deux axes'],'On part de l’axe (<i>Ox</i>), on rejoint la courbe verticalement, puis l’axe (<i>Oy</i>) horizontalement.'],
+ ['Les antécédents d’un nombre se lisent…','sur l’axe des abscisses (<i>Ox</i>)',['sur l’axe des ordonnées (<i>Oy</i>)','sur la courbe','à l’origine du repère'],'On part de l’axe (<i>Oy</i>) et on rejoint la courbe horizontalement.'],
+ ['Le domaine de définition se lit…','sur l’axe des abscisses (<i>Ox</i>)',['sur l’axe des ordonnées (<i>Oy</i>)','au point le plus haut','sur la diagonale'],'Le domaine est l’ensemble des <i>x</i> qui ont une image.'],
+ ['L’ensemble image se lit…','sur l’axe des ordonnées (<i>Oy</i>)',['sur l’axe des abscisses (<i>Ox</i>)','aux extrémités de la courbe seulement','sur la première ligne du tableau de signes'],'C’est l’ensemble de toutes les images : on projette la courbe sur (<i>Oy</i>).'],
+ ['Un point vide (o) sur la courbe signifie que…','ce point n’appartient pas à la courbe',['ce point appartient à la courbe','la fonction vaut 0 en ce point','c’est un maximum'],'Point plein : le point appartient à la courbe ; point vide : il n’y appartient pas.'],
+ ['Les zéros d’une fonction sont…','les abscisses des points où la courbe coupe l’axe (<i>Ox</i>)',['les ordonnées des points où la courbe coupe l’axe (<i>Oy</i>)','les images de 0','les valeurs où la courbe est la plus basse'],'<i>a</i> est un zéro de <i>f</i> si <i>f</i>(<i>a</i>) = 0.'],
+ ['L’ordonnée à l’origine de 𝒞<sub><i>f</i></sub> est…',fx('f','0'),['les zéros de <i>f</i>','l’antécédent de 0','toujours 0'],'C’est l’ordonnée du point d’intersection de la courbe avec l’axe (<i>Oy</i>).'],
+ ['Une fonction peut avoir…','plusieurs zéros mais au maximum une ordonnée à l’origine',['un seul zéro et plusieurs ordonnées à l’origine','au maximum un zéro','toujours au moins un zéro'],'0 a au maximum une image, mais 0 peut avoir plusieurs antécédents.'],
+ ['Dans un tableau de signes, le symbole « ‖ » signifie…','la fonction n’est pas définie en cette valeur',['la fonction s’annule en cette valeur','la fonction change de sens de variation','c’est le maximum'],'On place 0 sous un zéro et ‖ sous une valeur qui n’a pas d’image.'],
+ ['<i>f</i> est strictement croissante sur un intervalle lorsque…','si <i>x</i> augmente, <i>f</i>(<i>x</i>) augmente',['si <i>x</i> augmente, <i>f</i>(<i>x</i>) diminue','<i>f</i>(<i>x</i>) est toujours positif','<i>f</i>(<i>x</i>) reste constant'],'Croissante : la courbe « monte » quand on la parcourt de gauche à droite.'],
+ ['Le maximum d’une fonction est…','une valeur de <i>y</i> : la plus grande image',['une valeur de <i>x</i> : le plus grand antécédent','la borne droite du domaine','le plus grand zéro'],'Le maximum est <i>f</i>(<i>a</i>) ; on dit qu’il est atteint en <i>x</i> = <i>a</i>.'],
+ ['Résoudre graphiquement <i>f</i>(<i>x</i>) = <i>g</i>(<i>x</i>), c’est trouver…','les abscisses des points d’intersection de 𝒞<sub><i>f</i></sub> et 𝒞<sub><i>g</i></sub>',['les ordonnées des points d’intersection','les coordonnées des points d’intersection','les zéros de <i>f</i> et de <i>g</i>'],'Les solutions se lisent sur l’axe (<i>Ox</i>).'],
+ ['Résoudre graphiquement <i>f</i>(<i>x</i>) > <i>g</i>(<i>x</i>), c’est trouver les <i>x</i> pour lesquels…','𝒞<sub><i>f</i></sub> est strictement au-dessus de 𝒞<sub><i>g</i></sub>',['𝒞<sub><i>f</i></sub> est en dessous de 𝒞<sub><i>g</i></sub>','𝒞<sub><i>f</i></sub> est au-dessus de l’axe (<i>Ox</i>)','𝒞<sub><i>f</i></sub> et 𝒞<sub><i>g</i></sub> se coupent'],'« Plus grand » = « au-dessus ».'],
+ ['Résoudre graphiquement <i>f</i>(<i>x</i>) ≥ 0, c’est trouver les <i>x</i> pour lesquels…','𝒞<sub><i>f</i></sub> est au-dessus de l’axe (<i>Ox</i>) ou sur cet axe',['𝒞<sub><i>f</i></sub> est strictement au-dessus de l’axe (<i>Ox</i>)','𝒞<sub><i>f</i></sub> est à droite de l’axe (<i>Oy</i>)','𝒞<sub><i>f</i></sub> monte'],'« ≥ » : on garde les zéros (crochets fermés).'],
+ ['Que vaut (−3)² ?','9',['−9','6','−6'],'(−3)² = (−3) · (−3) = 9.'],
+ ['Que vaut −3² ?','−9',['9','6','−6'],'−3² = −(3 · 3) = −9 : c’est l’opposé du carré de 3.'],
+ ['Quelle est la bonne écriture de l’ensemble des nombres compris entre −2 (inclus) et 5 (exclu) ?','[−2 ; 5[',[']−2 ; 5]','[−2 ; 5]',']−2 ; 5['],'Crochet tourné vers le nombre : il est inclus ; tourné vers l’extérieur : il est exclu.'],
+ ['Un minimum peut-il être atteint pour plusieurs valeurs de <i>x</i> ?','Oui, par exemple si la courbe a un segment horizontal tout en bas',['Non, jamais','Oui, mais seulement pour deux valeurs','Non, sauf si la fonction est croissante'],'Une même valeur de <i>y</i> peut avoir plusieurs antécédents.']];
+function genVoc(){const[q,g,b,w]=pick(TH);return mkq('voc',q,g,b,{why:w,long:g.length>24||b.some(x=>strip(x).length>24),key:q})}
+
+/* ---------- 2. Fonction ou non ? ---------- */
+const NOTF=[
+ {n:'cercle',d:()=>({curves:[{f:x=>Math.sqrt(Math.max(0,16-x*x)),a:-4,b:4},{f:x=>-Math.sqrt(Math.max(0,16-x*x)),a:-4,b:4}]})},
+ {n:'parabole couchée',d:()=>({curves:[{f:x=>Math.sqrt(Math.max(0,x+3)),a:-3,b:6},{f:x=>-Math.sqrt(Math.max(0,x+3)),a:-3,b:6}]})},
+ {n:'segment vertical',d:()=>{const c=rnd(-4,4);return{curves:[{f:x=>x+1,a:-5,b:c}],vert:{x:c,y0:-4,y1:c+1}}}},
+ {n:'boucle',d:()=>({curves:[{f:x=>.25*x*x-3,a:-5,b:5},{f:x=>.12*x*x+1,a:-5,b:5}]})}];
+function genFo(){
+  const t=rnd(1,3);
+  if(t===1){ // tableau de valeurs
+    const xs=shuffle([-3,-2,-1,0,1,2,3,4,5]).slice(0,5).sort((a,b)=>a-b);const ys=xs.map(()=>rnd(-5,6));
+    const kind=rnd(0,2);
+    if(kind===0){ // une même valeur de x avec deux images → pas une fonction
+      const i=rnd(1,3);xs[i]=xs[i-1];while(ys[i]===ys[i-1])ys[i]=rnd(-5,6)}
+    else if(kind===1){ // deux x différents ont la même image → fonction
+      const i=rnd(1,4);ys[i]=ys[i-1]}
+    const isF=kind!==0;
+    const tab=`<table class="tval"><tr><td class="h"><i>x</i></td>${xs.map(v=>`<td>${N(v)}</td>`).join('')}</tr><tr><td class="h"><i>y</i></td>${ys.map(v=>`<td>${N(v)}</td>`).join('')}</tr></table>`;
+    const dup=xs.findIndex((v,i)=>i&&v===xs[i-1]);
+    const good=isF?'Oui : chaque valeur de <i>x</i> a une seule image':`Non : ${N(xs[dup])} a deux images`;
+    const bad=isF?['Non : deux valeurs de <i>x</i> ont la même image','Non : il y a des images négatives','Non : les valeurs de <i>y</i> ne sont pas rangées dans l’ordre','Oui : chaque valeur de <i>y</i> a un seul antécédent']
+      :[`Oui : chaque valeur de <i>y</i> a un seul antécédent`,'Oui : on peut placer tous les points dans un repère',`Non : ${N(ys[dup])} a deux antécédents`];
+    return mkq('fo','Ce tableau de valeurs définit-il une fonction de <i>x</i> vers <i>y</i> ?',good,shuffle(bad),{x:tab,long:true,why:'Une relation n’est pas une fonction dès qu’une valeur de <i>x</i> a plus d’une image. Deux valeurs de <i>x</i> peuvent avoir la même image.',key:'t'+xs+ys})}
+  // courbe
+  let o,isF;
+  if(t===2&&Math.random()<.55){const c=pick(NOTF);o=c.d();isF=false}
+  else{const G=genFunc({gapP:.4,openEndP:.2});if(!G)return null;o={G};isF=true}
+  let svg;
+  if(o.G)svg=plotG(o.G,'f');
+  else{svg=svgPlot({x0:-7,x1:7,y0:-6,y1:6,u:22,curves:o.curves});
+    if(o.vert){const u=22,X=x=>30+(x+7)*u,Y=y=>18+(6-y)*u;svg=svg.replace('</svg>',`<path class="crv" d="M${X(o.vert.x)} ${Y(o.vert.y0)}L${X(o.vert.x)} ${Y(o.vert.y1)}"/></svg>`)}}
+  const good=isF?'Oui : toute droite verticale coupe la courbe au plus une fois':'Non : une droite verticale coupe la courbe en plus d’un point';
+  const bad=isF?['Non : une droite horizontale coupe la courbe en plusieurs points','Non : la courbe change de sens','Non : il y a des points vides']
+    :['Oui : toute droite horizontale coupe la courbe au plus une fois','Oui : c’est une courbe continue','Oui : la courbe passe par l’origine'];
+  return mkq('fo','Cette courbe est-elle la courbe représentative d’une fonction ?',good,shuffle(bad),{x:svg,long:true,why:'Test de la droite verticale : c’est une fonction si chaque droite verticale coupe la courbe en au plus un point. Une droite horizontale peut la couper plusieurs fois (plusieurs antécédents).',key:'c'+Math.random()})}
+
+/* ---------- 3. Variables ---------- */
+const SIT=[['le prix à payer','le nombre de kilos de pommes achetés','Le prix à payer en fonction du nombre de kilos de pommes achetés'],
+ ['la distance parcourue','la durée du trajet','La distance parcourue selon la durée du trajet'],
+ ['la taille d’un enfant','son âge','La taille d’un enfant en fonction de son âge'],
+ ['la facture d’eau','le volume d’eau consommé','Le montant de la facture d’eau selon le volume consommé'],
+ ['la température de l’eau','le temps de chauffage','La température de l’eau en fonction du temps de chauffage'],
+ ['l’aire d’un carré','la longueur de son côté','L’aire d’un carré en fonction de la longueur de son côté'],
+ ['le périmètre d’un cercle','son rayon','Le périmètre d’un cercle selon son rayon'],
+ ['la hauteur de la neige','l’heure de la journée','La hauteur de la neige au cours de la journée'],
+ ['la tension','l’intensité du courant','La tension dans une résistance en fonction de l’intensité du courant'],
+ ['le nombre de spectateurs','le prix du billet','Le nombre de spectateurs selon le prix du billet'],
+ ['la quantité d’essence restant dans le réservoir','le nombre de kilomètres parcourus','La quantité d’essence restant dans le réservoir en fonction du nombre de kilomètres parcourus'],
+ ['la puissance produite par une éolienne','la vitesse du vent','La puissance produite par une éolienne selon la vitesse du vent'],
+ ['le temps de cuisson','la masse du rôti','Le temps de cuisson d’un rôti en fonction de sa masse'],
+ ['le nombre de bactéries','le temps écoulé','Le nombre de bactéries au cours du temps']];
+function genVa(){const[dep,ind,phr]=pick(SIT);const askDep=Math.random()<.5;
+  const good=askDep?dep:ind;const bad=[askDep?ind:dep,'les deux','on ne peut pas savoir'];
+  return mkq('va',`Dans la situation suivante, quelle est la variable ${askDep?'<b>dépendante</b>':'<b>indépendante</b>'} ?`,good.charAt(0).toUpperCase()+good.slice(1),bad.map(b=>b.charAt(0).toUpperCase()+b.slice(1)),
+   {x:`<span style="font-size:.72em">« ${phr}. »</span>`,long:true,why:'On se demande « qu’est-ce qui dépend de quoi ? ». Dans « A en fonction de B » (ou « A selon B »), A est la variable dépendante et B la variable indépendante.',key:phr+askDep})}
+
+/* ---------- 4. Calculer des images (formules) ---------- */
+const FORM=[
+ {t:(a,b)=>`${a}<i>x</i> ${b<0?'−':'+'} ${Math.abs(b)}`,f:(a,b,x)=>a*x+b,err:(a,b,x)=>[a*x-b,a+x+b,-a*x+b,a*Math.abs(x)+b],p:()=>[rnd(2,6),rnd(-9,9)||3]},
+ {t:(a,b)=>`<i>x</i>² ${b<0?'−':'+'} ${Math.abs(b)}`,f:(a,b,x)=>x*x+b,err:(a,b,x)=>[-x*x+b,2*x+b,x*x-b,x+b]  ,p:()=>[1,rnd(-9,9)||4]},
+ {t:(a,b)=>`−<i>x</i>² ${b<0?'−':'+'} ${Math.abs(b)}`,f:(a,b,x)=>-x*x+b,err:(a,b,x)=>[x*x+b,-2*x+b,-x*x-b,(-x)*(-x)*-1-b]  ,p:()=>[1,rnd(-9,9)||5]},
+ {t:(a,b)=>`${a}<i>x</i>² ${b<0?'−':'+'} ${Math.abs(b)}`,f:(a,b,x)=>a*x*x+b,err:(a,b,x)=>[(a*x)**2+b,-a*x*x+b,2*a*x+b,a*x*x-b],p:()=>[rnd(2,4),rnd(-9,9)||2]},
+ {t:(a,b)=>`(<i>x</i> ${b<0?'−':'+'} ${Math.abs(b)})²`,f:(a,b,x)=>(x+b)**2,err:(a,b,x)=>[x*x+b*b,x*x+b,-((x+b)**2),2*(x+b)],p:()=>[1,rnd(-5,5)||2]},
+ {t:(a,b)=>`${b} − ${a}<i>x</i>`,f:(a,b,x)=>b-a*x,err:(a,b,x)=>[b+a*x,a*x-b,(b-a)*x,b-a+x],p:()=>[rnd(2,7),rnd(1,12)]},
+ {t:(a,b)=>`<i>x</i>² − ${a}<i>x</i>`,f:(a,b,x)=>x*x-a*x,err:(a,b,x)=>[-x*x-a*x,x*x+a*x,2*x-a*x,(x-a)*x*-1],p:()=>[rnd(2,6),0]}];
+function genCalc(){
+  const F0=pick(FORM);const[a,b]=F0.p();const x=pick([-5,-4,-3,-2,-1,2,3,4,5,6]);const r=F0.f(a,b,x);if(Math.abs(r)>200)return null;
+  const t=rnd(1,3);const def=`${fx()} = ${F0.t(a,b)}`;
+  if(t<=2){const bad=numOpts(r,shuffle(F0.err(a,b,x)));
+    return mkq('calc',`On donne la fonction <i>f</i> définie par ${M(def)}. Calcule l’image de ${N(x)}.`,M(`${fx('f',N(x))} = ${N(r)}`),bad.map(v=>M(`${fx('f',N(x))} = ${N(v)}`)),
+      {why:`On remplace <i>x</i> par ${x<0?'('+N(x)+')':N(x)} : ${F0.t(a,b).replace(/<i>x<\/i>/g,x<0?'('+N(x)+')':N(x))} = ${N(r)}.${x<0?' Attention : ('+N(x)+')² = '+N(x*x)+'.':''}`,key:def+x})}
+  // le point appartient-il à la courbe ?
+  const e=pick(F0.err(a,b,x).filter(v=>v!==r&&Number.isInteger(v)));const yes=Math.random()<.5;const y=yes?r:e;if(y===undefined)return null;
+  return mkq('calc',`On donne la fonction <i>f</i> définie par ${M(def)}. Le point ${P(x,y)} appartient-il à ${C('f')} ?`,
+    yes?`Oui, car ${fx('f',N(x))} = ${N(r)}`:`Non, car ${fx('f',N(x))} = ${N(r)} ≠ ${N(y)}`,
+    yes?[`Non, car ${fx('f',N(y))} ≠ ${N(x)}`,`Non, car ${fx('f',N(x))} = ${N(e===undefined?r+1:e)}`,`On ne peut pas savoir sans graphique`]:[`Oui, car ${fx('f',N(x))} = ${N(y)}`,`Oui, car ${fx('f',N(y))} = ${N(x)}`,`On ne peut pas savoir sans graphique`],
+    {long:true,why:`Un point (<i>a</i> ; <i>b</i>) appartient à ${C('f')} si et seulement si <i>f</i>(<i>a</i>) = <i>b</i>. Ici ${fx('f',N(x))} = ${N(r)}.`,key:'pt'+def+x+y})}
+
+/* ---------- 5. Images et antécédents (lecture graphique) ---------- */
+function genIa(){
+  const G=genFunc({gapP:.35,openEndP:.2});if(!G)return null;const svg=plotG(G);
+  const t=rnd(1,3);
+  if(t===1){ // image d'un nombre
+    let x;const r=Math.random();
+    if(r<.15&&G.gap!==null)x=G.gap;
+    else if(r<.25&&(G.oa||G.ob))x=G.oa?G.a:G.b;
+    else x=pick(G.nodes.filter(n=>!n.open).map(n=>n.x));
+    const v=G.val(x);
+    const ant=antecedents(G,x);
+    if(v===null){const near=G.nodes.filter(n=>n.x===x).map(n=>n.y);
+      return mkq('ia',`Détermine l’image de ${N(x)} par la fonction <i>f</i>.`,`${fx('f',N(x))} n’existe pas`,[...near.map(y=>`${fx('f',N(x))} = ${N(y)}`),`${fx('f',N(x))} = 0`,`${fx('f',N(x))} = ${N(x)}`],
+        {x:svg,why:`En <i>x</i> = ${N(x)}, il n’y a que des points vides : ${N(x)} n’a pas d’image.`})}
+    const cands=[ant&&ant.length?ant[0]:null,G.val(-x),x,-v,G.val(x+1),G.val(x-1)];
+    const bad=numOpts(v,cands);
+    return mkq('ia',`Détermine l’image de ${N(x)} par la fonction <i>f</i>.`,`${fx('f',N(x))} = ${N(v)}`,[...bad.map(y=>`${fx('f',N(x))} = ${N(y)}`),`${fx('f',N(x))} n’existe pas`],
+      {x:svg,why:`On part de ${N(x)} sur l’axe (<i>Ox</i>), on rejoint la courbe verticalement, puis on lit l’ordonnée : ${N(v)}. Le point ${P(x,v)} appartient à ${C('f')}.`})}
+  // antécédents
+  const ks=[];for(let k=-5;k<=5;k++){const A=antecedents(G,k);if(A!==null)ks.push([k,A])}
+  if(!ks.length)return null;
+  // préférer les valeurs avec plusieurs antécédents ou un piège (point vide)
+  const good=ks.filter(([k,A])=>A.length>=2||G.nodes.some(n=>n.open&&n.y===k));
+  const[k,A]=pick(good.length&&Math.random()<.75?good:ks);
+  const opens=G.nodes.filter(n=>n.open&&n.y===k).map(n=>n.x);
+  const g=A.length?(A.length===1?`${N(A[0])}`:A.slice(0,-1).map(N).join(' ; ')+' et '+N(A.at(-1))):`${N(k)} n’a pas d’antécédent`;
+  const fmt=L=>L.length?(L.length===1?N(L[0]):L.slice(0,-1).map(N).join(' ; ')+' et '+N(L.at(-1))):`${N(k)} n’a pas d’antécédent`;
+  const bad=[];
+  if(opens.length)bad.push(fmt([...A,...opens].sort((a,b)=>a-b)));
+  if(A.length>1)bad.push(fmt(A.slice(0,-1)),fmt(A.slice(1)));
+  const fk=G.val(k);if(fk!==null)bad.push(fmt([fk]));
+  bad.push(fmt(A.map(x=>-x)));
+  if(A.length)bad.push(`${N(k)} n’a pas d’antécédent`);
+  bad.push(fmt([...A,k].sort((a,b)=>a-b)),fmt(A.map(x=>x+1)));
+  return mkq('ia',`Détermine le(s) antécédent(s) de ${N(k)} par la fonction <i>f</i>.`,g,bad,
+    {x:svg,why:`On part de ${N(k)} sur l’axe (<i>Oy</i>), on trace la droite horizontale <i>y</i> = ${N(k)} et on lit les abscisses de <b>tous</b> les points pleins d’intersection.${opens.length?` Le point d’abscisse ${opens.map(N).join(' et ')} est vide : il ne compte pas.`:''}`})}
+
+/* ---------- 6. Éléments caractéristiques ---------- */
+function genEl(){
+  const G=genFunc({gapP:.4,openEndP:.25});if(!G)return null;const svg=plotG(G);const t=rnd(1,4);
+  const allClosed=L=>L.map(p=>({...p,cl:true,ch:true}));
+  if(t===1){ // domaine
+    const good=ivs(G.dom);
+    const bad=[ivs(allClosed(G.dom)),G.gap!==null?iv(G.a,G.b,!G.oa,!G.ob):ivs(G.dom.map(p=>({...p,cl:!p.cl}))),ivs(G.im),iv(G.a,G.b,true,true)];
+    return mkq('el','Détermine le domaine de définition de <i>f</i>.',`Dom <i>f</i> = ${good}`,bad.map(b=>`Dom <i>f</i> = ${b}`),{x:svg,why:'Le domaine se lit sur l’axe (<i>Ox</i>) : ce sont les abscisses de tous les points de la courbe. Point vide → crochet ouvert ; valeur sans image → on l’exclut.'})}
+  if(t===2){ // ensemble image
+    const good=ivs(G.im);
+    const bad=[ivs(G.dom),ivs(allClosed(G.im)),iv(G.im[0].lo,G.im.at(-1).hi,!G.im[0].cl,!G.im.at(-1).ch),`[${N(G.br[0].ys[0])} ; ${N(G.br.at(-1).ys.at(-1))}]`,iv(G.min.v-1,G.max.v,true,true)];
+    return mkq('el','Détermine l’ensemble image de <i>f</i>.',`Im <i>f</i> = ${good}`,bad.map(b=>`Im <i>f</i> = ${b}`),{x:svg,why:`L’ensemble image se lit sur l’axe (<i>Oy</i>) : de la plus petite à la plus grande ordonnée atteinte (ici de ${N(G.im[0].lo)} à ${N(G.im.at(-1).hi)}). Une valeur atteinte seulement en un point vide est exclue.`})}
+  if(t===3){ // zéros
+    const Z=G.zeros.slice().sort((a,b)=>a-b);const o0=G.val(0);
+    const fmt=L=>L.length?L.map(N).join(' ; '):'<i>f</i> n’a pas de zéro';
+    const bad=[fmt([...Z,...(o0!==null&&o0!==0?[o0]:[])].sort((a,b)=>a-b)),fmt(Z.slice(1)),fmt(Z.map(x=>-x).sort((a,b)=>a-b)),fmt([0]),G.gap!==null?fmt([...Z,G.gap].sort((a,b)=>a-b)):null,fmt(Z.slice(0,-1))];
+    return mkq('el','Détermine le(s) zéro(s) de <i>f</i>.',fmt(Z),bad,{x:svg,why:`Les zéros sont les abscisses des points (pleins) où la courbe coupe l’axe (<i>Ox</i>).${G.gap!==null&&Math.sign(G.br[0].ys.at(-1))!==Math.sign(G.br[1].ys[0])?` En ${N(G.gap)}, la courbe « saute » l’axe sans le couper : ce n’est pas un zéro.`:''}`})}
+  const o0=G.val(0);if(o0===null)return null;
+  const Z=G.zeros;
+  return mkq('el',`Détermine l’ordonnée à l’origine de ${C('f')}.`,N(o0),[...Z.map(N),N(-o0),'0',N(o0+1),N(G.max.v)],{x:svg,why:`L’ordonnée à l’origine est ${fx('f','0')} : l’ordonnée du point où la courbe coupe l’axe (<i>Oy</i>). Ici ${fx('f','0')} = ${N(o0)}.`})}
+
+/* ---------- 7. Signe ---------- */
+function genSi(){
+  const G=genFunc({gapP:.4,openEndP:.2,needZero:true});if(!G)return null;const svg=plotG(G);const t=rnd(1,3);
+  if(t===1){
+    const good=signTableHTML(G);
+    const bad=[signTableHTML(G,G.signs.map(s=>-s))];
+    if(G.signs.length>=3){const s2=G.signs.slice();s2[1]=-s2[1];bad.push(signTableHTML(G,s2))}
+    if(G.gap!==null)bad.push(signTableHTML(G,G.signs,{zeroAtGap:true}));
+    {const s3=G.signs.slice();s3[0]=-s3[0];bad.push(signTableHTML(G,s3))}
+    {const s4=G.signs.slice();s4[s4.length-1]=-s4[s4.length-1];bad.push(signTableHTML(G,s4))}
+    return mkq('si','Quel est le tableau de signes de la fonction <i>f</i> ?',good,shuffle(bad),{x:svg,long:true,why:'« + » quand la courbe est au-dessus de l’axe (<i>Ox</i>), « − » quand elle est en dessous ; 0 sous chaque zéro et ‖ sous une valeur qui n’a pas d’image.'})}
+  const s=t===2?1:-1;const word=s>0?'strictement positive':'strictement négative';
+  const good=signSet(G,s);if(!good.length)return null;
+  const other=signSet(G,-s);
+  const closeAll=L=>L.map(p=>({...p,cl:p.lo===G.gap?false:p.lo===G.a?!G.oa:true,ch:p.hi===G.gap?false:p.hi===G.b?!G.ob:true}));
+  const bad=[ivs(closeAll(good)),other.length?ivs(other):null,ivs(good.map(p=>({...p,cl:false,ch:false}))),good.length>1?ivs(good.slice(1)):ivs(good.map(p=>({lo:p.lo,hi:p.hi+1,cl:p.cl,ch:p.ch})))];
+  return mkq('si',`Sur quel(s) intervalle(s) <i>f</i> est-elle ${word} ?`,ivs(good),bad,{x:svg,why:`On regarde où la courbe est ${s>0?'strictement au-dessus':'strictement en dessous'} de l’axe (<i>Ox</i>). « Strictement » : les zéros sont exclus (crochets ouverts).`})}
+
+/* ---------- 8. Variations et extrema ---------- */
+function genVx(){
+  const G=genFunc({gapP:.3,openEndP:.15});if(!G)return null;const svg=plotG(G);const t=rnd(1,4);
+  const seq=varSeq(G);
+  if(t===1){
+    const good=varTableHTML(seq);
+    const flip=varTableHTML(seq.map(e=>e.t==='a'?{...e,d:-e.d}:e));
+    const swap=varTableHTML(seq.map(e=>e.t==='v'?{...e,x:e.y,y:e.x}:e.t==='gap'?{...e}:e));
+    const vi=seq.map((e,i)=>e.t==='v'?i:-1).filter(i=>i>0&&i<seq.length-1);
+    let shifted=null;if(vi.length){const i=pick(vi);shifted=varTableHTML(seq.map((e,j)=>j===i?{...e,x:e.x+pick([-1,1])}:e))}
+    const wrongY=varTableHTML(seq.map((e,j)=>e.t==='v'&&j===(vi[0]??0)?{...e,y:e.y+pick([-1,1])}:e));
+    return mkq('vx','Quel est le tableau de variations de la fonction <i>f</i> ?',good,shuffle([flip,swap,shifted,wrongY]),{x:svg,long:true,why:'Première ligne : les bornes du domaine et les abscisses où le sens change. Deuxième ligne : les valeurs correspondantes (en haut pour un maximum, en bas pour un minimum) reliées par des flèches.'})}
+  if(t===2||t===3){ // maximum / minimum
+    const E=t===2?G.max:G.min;const w=t===2?'maximum':'minimum';
+    const at=E.at.map(([u,v])=>u===v?`<i>x</i> = ${N(u)}`:`tout <i>x</i> de [${N(u)} ; ${N(v)}]`).join(' et en ');
+    const good=E.ok?`Le ${w} vaut ${N(E.v)} ; il est atteint en ${at}`:`<i>f</i> n’a pas de ${w}`;
+    const x0=E.at[0][0];
+    const other=t===2?G.min:G.max;
+    const bad=[E.ok?`Le ${w} vaut ${N(x0)} ; il est atteint en <i>x</i> = ${N(E.v)}`:`Le ${w} vaut ${N(t===2?Math.max(...G.nodes.map(n=>n.y)):Math.min(...G.nodes.map(n=>n.y)))}`,
+      `Le ${w} vaut ${N(other.v)} ; il est atteint en <i>x</i> = ${N(other.at[0][0])}`,
+      E.ok?`<i>f</i> n’a pas de ${w}`:`Le ${w} vaut ${N(E.v)} ; il est atteint en <i>x</i> = ${N(x0)}`,
+      `Le ${w} vaut ${N(t===2?G.b:G.a)}`];
+    return mkq('vx',`Détermine le ${w} de <i>f</i>.`,good,bad,{x:svg,long:true,why:`Le ${w} est une valeur de <i>y</i> (${t===2?'le point le plus haut':'le point le plus bas'} de la courbe). On précise pour quelle(s) valeur(s) de <i>x</i> il est atteint. Une valeur atteinte seulement en un point vide n’est pas atteinte : il n’y a alors pas de ${w}.`})}
+  // sens de variation sur un intervalle
+  const pcs=[];G.var.forEach(pts=>{for(let i=0;i<pts.length-1;i++)pcs.push([pts[i].x,pts[i+1].x,Math.sign(pts[i+1].y-pts[i].y)])});
+  const[u,v,d]=pick(pcs);if(u===v)return null;
+  const word={1:'strictement croissante','-1':'strictement décroissante',0:'constante'}[d];
+  const opts=['strictement croissante','strictement décroissante','constante','ni croissante ni décroissante'];
+  return mkq('vx',`Sur l’intervalle [${N(u)} ; ${N(v)}], la fonction <i>f</i> est…`,word.charAt(0).toUpperCase()+word.slice(1),opts.filter(o=>o!==word).map(o=>o.charAt(0).toUpperCase()+o.slice(1)),{x:svg,why:'On parcourt la courbe de gauche à droite : elle monte (croissante), descend (décroissante) ou reste horizontale (constante).'})}
+
+/* ---------- 9. Comparaison de fonctions ---------- */
+function genCf(){
+  for(let tries=0;tries<200;tries++){
+    const x1=rnd(-4,2),x2=x1+rnd(2,5);const s=pick([1,-1]);const m=pick([1,-1,2,-2,0]);const p=rnd(-3,3);
+    const g=x=>m*x+p,f=x=>s*(x-x1)*(x-x2)+g(x);
+    let a=-6,b=6;while(a<x1&&Math.abs(f(a))>5.5)a++;while(b>x2&&Math.abs(f(b))>5.5)b--;
+    a=Math.max(a,-6);b=Math.min(b,6);
+    if(x1-a<1||b-x2<1||b-a<6)continue;
+    let ok=true;for(let x=a;x<=b;x+=.1)if(Math.abs(f(x))>5.8||Math.abs(g(x))>5.8)ok=false;
+    if(!ok)continue;
+    if(m!==0&&(-p/m)%1!==0&&Math.random()<.7)continue;
+    const svg=svgPlot({x0:-7,x1:7,y0:-6,y1:6,u:22,curves:[{f,a,b},{f:g,a,b,dash:true}],pts:[{x:a,y:f(a)},{x:b,y:f(b)},{x:a,y:g(a)},{x:b,y:g(b)}],
+      labels:(()=>{const fb=f(b),gb=g(b);const fUp=fb>=gb;const yf=fb+(fUp?.45:-1.1),yg=gb+(fUp?-1.1:.45);
+      const L=(y,n)=>[{x:b+.25,y:Math.max(-5.7,Math.min(5.6,y)),t:'𝒞'},{x:b+.8,y:Math.max(-6,Math.min(5.25,y-.35)),t:`<tspan font-size="10" font-style="italic">${n}</tspan>`}];
+      return[...L(yf,'f'),...L(yg,'g')]})(),aria:'courbes de f et g'});
+    const intro=`<span style="font-size:.6em;display:block;margin-bottom:6px">Les fonctions <i>f</i> (en bleu) et <i>g</i> (en orange) sont définies sur [${N(a)} ; ${N(b)}].</span>`;
+    const X=intro+svg;
+    const t=rnd(1,4);
+    const sol={
+      eq:S([x1,x2]),
+      lt:s>0?iv(x1,x2,false,false):U([iv(a,x1,true,false),iv(x2,b,false,true)]),
+      gt:s>0?U([iv(a,x1,true,false),iv(x2,b,false,true)]):iv(x1,x2,false,false),
+      le:s>0?iv(x1,x2,true,true):U([iv(a,x1,true,true),iv(x2,b,true,true)]),
+      ge:s>0?U([iv(a,x1,true,true),iv(x2,b,true,true)]):iv(x1,x2,true,true)};
+    if(t===1)return mkq('cf',`Résous graphiquement l’équation ${fx()} = ${fx('g')}.`,`<i>S</i> = ${sol.eq}`,[`<i>S</i> = ${S([g(x1),g(x2)].sort((u,v)=>u-v))}`,`<i>S</i> = {${P(x1,g(x1))} ; ${P(x2,g(x2))}}`,`<i>S</i> = ${iv(x1,x2,true,true)}`,`<i>S</i> = ${S([x1])}`],
+      {x:X,why:`On lit les <b>abscisses</b> des points d’intersection ${P(x1,g(x1))} et ${P(x2,g(x2))} : ${N(x1)} et ${N(x2)}.`,key:'cf1'+x1+x2+s+m+p});
+    if(t===2){const k=pick(['lt','gt','le','ge']);const sym={lt:'<',gt:'>',le:'≤',ge:'≥'}[k];const opp={lt:'gt',gt:'lt',le:'ge',ge:'le'}[k];const cl={lt:'le',gt:'ge',le:'lt',ge:'gt'}[k];
+      return mkq('cf',`Résous graphiquement l’inéquation ${fx()} ${sym} ${fx('g')}.`,`<i>S</i> = ${sol[k]}`,[`<i>S</i> = ${sol[opp]}`,`<i>S</i> = ${sol[cl]}`,`<i>S</i> = ${sol.eq}`],
+        {x:X,why:`${fx()} ${sym} ${fx('g')} : on cherche où ${C('f')} est ${'<>'.includes(sym)?'strictement ':''}${'<≤'.includes(sym)?'en dessous de':'au-dessus de'} ${C('g')}${'≤≥'.includes(sym)?' (ou la coupe)':''}. ${'<>'.includes(sym)?'Inégalité stricte : crochets ouverts aux points d’intersection.':'Inégalité large : crochets fermés aux points d’intersection.'}`,key:'cf2'+k+x1+x2+s+m+p})}
+    if(t===3){if(m===0)continue;const z=-p/m;if(z%1)continue;if(z<a||z>b)continue;const k=pick(['>','≥','<','≤']);
+      const pos=m>0;const above=(k==='>'||k==='≥');const strict=(k==='>'||k==='<');
+      const good=(above===pos)?iv(z,b,!strict,true):iv(a,z,true,!strict);
+      const bad=[(above===pos)?iv(a,z,true,!strict):iv(z,b,!strict,true),(above===pos)?iv(z,b,strict,true):iv(a,z,true,strict),iv(g(a)<g(b)?g(a):g(b),Math.max(g(a),g(b)),true,true)];
+      return mkq('cf',`Résous graphiquement l’inéquation ${fx('g')} ${k} 0.`,`<i>S</i> = ${good}`,bad.map(x=>`<i>S</i> = ${x}`),{x:X,why:`On regarde où ${C('g')} (en orange) est ${above?'au-dessus':'en dessous'} de l’axe (<i>Ox</i>) ; ${N(z)} est le zéro de <i>g</i>.`,key:'cf3'+k+m+p+a+b})}
+    // coordonnées des points d'intersection
+    return mkq('cf',`Détermine les coordonnées des points d’intersection de ${C('f')} et ${C('g')}.`,`${P(x1,g(x1))} et ${P(x2,g(x2))}`,[`${P(g(x1),x1)} et ${P(g(x2),x2)}`,`${P(x1,0)} et ${P(x2,0)}`,`${P(x1,g(x2))} et ${P(x2,g(x1))}`,`${P(x1,f(x1)+1)} et ${P(x2,g(x2))}`],{x:X,why:'On lit l’abscisse puis l’ordonnée de chaque point commun aux deux courbes.',key:'cf4'+x1+x2+m+p})}
+  return null}
+
+/* ---------- 10. Graphique en contexte ---------- */
+const CTX=[
+ {t:'La température (en °C) relevée dans un jardin au cours d’une journée.',x:'Heure (h)',y:'Température (°C)',sx:2,sy:pick([1,2]),q:(x,y)=>`À ${x} h, la température est de ${y} °C.`,qi:(x,y)=>`À ${y} h, la température est de ${x} °C.`,vx:'l’heure',vy:'la température',ux:'h',uy:'°C',ask:y=>`À quelle(s) heure(s) la température est-elle de ${y} °C ?`,fmtx:x=>x+' h'},
+ {t:'La hauteur d’eau (en cm) dans une baignoire en fonction du temps (en min).',x:'Temps (min)',y:'Hauteur (cm)',sx:5,sy:5,q:(x,y)=>`Après ${x} min, la hauteur d’eau est de ${y} cm.`,qi:(x,y)=>`Après ${y} min, la hauteur d’eau est de ${x} cm.`,vx:'le temps',vy:'la hauteur d’eau',ux:'min',uy:'cm',ask:y=>`À quel(s) moment(s) la hauteur d’eau est-elle de ${y} cm ?`,fmtx:x=>x+' min'},
+ {t:'La vitesse (en km/h) d’un cycliste en fonction du temps (en min).',x:'Temps (min)',y:'Vitesse (km/h)',sx:10,sy:5,q:(x,y)=>`Après ${x} min, le cycliste roule à ${y} km/h.`,qi:(x,y)=>`Après ${y} min, le cycliste roule à ${x} km/h.`,vx:'le temps',vy:'la vitesse',ux:'min',uy:'km/h',ask:y=>`À quel(s) moment(s) la vitesse est-elle de ${y} km/h ?`,fmtx:x=>x+' min'},
+ {t:'La puissance (en W) produite par des panneaux solaires au cours d’une journée.',x:'Heure (h)',y:'Puissance (W)',sx:2,sy:100,q:(x,y)=>`À ${x} h, la puissance produite est de ${y} W.`,qi:(x,y)=>`À ${y} h, la puissance produite est de ${x} W.`,vx:'l’heure',vy:'la puissance produite',ux:'h',uy:'W',zero:true,ask:y=>`À quelle(s) heure(s) la puissance est-elle de ${y} W ?`,fmtx:x=>x+' h'},
+ {t:'L’altitude (en m) d’un randonneur en fonction de la distance parcourue (en km).',x:'Distance (km)',y:'Altitude (m)',sx:1,sy:100,q:(x,y)=>`Après ${x} km, le randonneur est à ${y} m d’altitude.`,qi:(x,y)=>`Après ${y} km, le randonneur est à ${x} m d’altitude.`,vx:'la distance parcourue',vy:'l’altitude',ux:'km',uy:'m',ask:y=>`Après combien de kilomètres l’altitude est-elle de ${y} m ?`,fmtx:x=>x+' km'}];
+function genCt(){
+  const c0=pick(CTX);const c={...c0,sy:c0.sy};
+  const n=12,h=8;
+  const ys=walk(n+1,0,h,{pos:true,plateau:true,steps:[1,1,2]});if(!ys)return null;
+  if(c.zero){ys[0]=0;ys[n]=0;if(ys[1]===0||ys[n-1]===0)return null}
+  const xs=Array.from({length:n+1},(_,k)=>k);const f=hermite(xs,ys);
+  const base=c.base||0;const X=k=>k*c.sx,Y=k=>base+k*c.sy;
+  const svg=svgPlot({x0:0,x1:n,y0:0,y1:h,u:28,pl:44,pb:30,curves:[{f,a:0,b:n}],pts:[{x:0,y:ys[0]},{x:n,y:ys[n]}],every:{x:2,y:2},xlab:k=>String(X(k)),ylab:k=>String(Y(k)).replace(/\B(?=(\d{3})+(?!\d))/g,' '),xt:c.x,yt:c.y,aria:c.t});
+  const X2=`<span style="font-size:.6em;display:block;margin-bottom:6px">${c.t}</span>`+svg;
+  const t=rnd(1,4);
+  if(t===1){const ax=Math.random()<.5;const good=ax?`1 carreau = ${c.sx} ${c.ux}`:`1 carreau = ${c.sy} ${c.uy}`;
+    const alt=ax?[1,2*c.sx,c.sx/2,c.sy].filter(v=>v!==c.sx&&v>0&&Number.isInteger(v)).map(v=>`1 carreau = ${v} ${c.ux}`):[1,2*c.sy,c.sy/2,c.sx,c.sy*5].filter(v=>v!==c.sy&&v>0&&Number.isInteger(v)).map(v=>`1 carreau = ${v} ${c.uy}`);
+    return mkq('ct',`Sur l’axe ${ax?'horizontal':'vertical'}, combien vaut un carreau ?`,good,alt,{x:X2,why:'On regarde deux graduations écrites et on compte les carreaux entre elles.'})}
+  if(t===2){const k=rnd(1,n-1);if(ys[k]===undefined)return null;const xv=X(k),yv=Y(ys[k]);
+    return mkq('ct','Quelle phrase traduit correctement une lecture du graphique ?',c.q(xv,yv),[c.qi(xv,yv),c.q(xv,Y(ys[k]+1)),c.q(X(k+1),yv),c.q(yv,xv)],{x:X2,long:true,why:'On part de l’axe horizontal (variable indépendante), on rejoint la courbe, puis on lit sur l’axe vertical (variable dépendante) en tenant compte de la graduation.'})}
+  if(t===3){ // antécédents
+    const G={br:[{xs,ys}]};const opts=[];for(let k=1;k<h;k++){const A=antecedents({br:[{xs,ys,oL:false,oR:false}],nodes:xs.map((x,i)=>({x,y:ys[i],open:false}))},k);if(A&&A.length&&!(A.length===1&&ys.filter(v=>v===k).length>1))opts.push([k,A])}
+    if(!opts.length)return null;const[k,A]=pick(opts);
+    const fmt=L=>L.map(x=>c.fmtx(X(x))).join(' et ');
+    const bad=[fmt(A.map(x=>x+1)),A.length>1?fmt(A.slice(0,1)):fmt([...A,A[0]+2].sort((a,b)=>a-b)),fmt(A.map(x=>x*2).filter(x=>x<=n))||c.fmtx(Y(k)),c.fmtx(Y(k))];
+    return mkq('ct',c.ask(Y(k)),fmt(A),bad,{x:X2,long:true,why:'On part de la valeur sur l’axe vertical, on trace une droite horizontale et on lit l’abscisse de chaque point d’intersection (attention à la graduation de l’axe horizontal).'})}
+  // maximum
+  const mx=Math.max(...ys);const at=xs.filter(i=>ys[i]===mx);if(at.length>1)return null;
+  return mkq('ct',`Quelle est la valeur maximale de ${c.vy} ?`,`${Y(mx)} ${c.uy}, atteinte pour ${c.fmtx(X(at[0]))}`,[`${X(at[0])} ${c.uy}, atteinte pour ${c.fmtx(Y(mx))}`,`${Y(mx-1)} ${c.uy}, atteinte pour ${c.fmtx(X(at[0]))}`,`${Y(mx)} ${c.uy}, atteinte pour ${c.fmtx(X(at[0]+1))}`,`${mx} ${c.uy}, atteinte pour ${c.fmtx(at[0])}`],{x:X2,long:true,why:'Le maximum est la plus grande valeur lue sur l’axe vertical ; on précise pour quelle valeur de la variable indépendante il est atteint.'})}
+
+/* ---------- parties ---------- */
+const PARTS=[
+ {id:'voc',name:'Vocabulaire et théorie',d:'image, antécédent, domaine, zéros, extrema…',g:genVoc},
+ {id:'fo',name:'Fonction ou non ?',d:'tableaux de valeurs, test de la droite verticale',g:genFo},
+ {id:'va',name:'Variables',d:'variable dépendante ou indépendante ?',g:genVa},
+ {id:'calc',name:'Calculer des images',d:'remplacer x dans une formule (brouillon)',g:genCalc},
+ {id:'ia',name:'Images et antécédents',d:'lecture graphique, points pleins et vides',g:genIa},
+ {id:'el',name:'Éléments caractéristiques',d:'domaine, ensemble image, zéros, ordonnée à l’origine',g:genEl},
+ {id:'si',name:'Signe',d:'tableau de signes, f(x) > 0, f(x) < 0',g:genSi},
+ {id:'vx',name:'Variations et extrema',d:'tableau de variations, maximum, minimum',g:genVx},
+ {id:'cf',name:'Comparaison de fonctions',d:'f(x) = g(x), f(x) < g(x), g(x) ≥ 0…',g:genCf},
+ {id:'ct',name:'Graphique en contexte',d:'graduations, phrases avec unités',g:genCt}];
+
+const $=id=>document.getElementById(id);
+const NAME=Object.fromEntries(PARTS.map(p=>[p.id,p.name]));
+let sel=new Set(PARTS.map(p=>p.id)),NQ=20;
+try{const s=JSON.parse(localStorage.getItem('q4c4ch2')||'null');if(s){sel=new Set(s.sel.filter(x=>NAME[x]));NQ=s.N||20}}catch(e){}
+const save=()=>{try{localStorage.setItem('q4c4ch2',JSON.stringify({sel:[...sel],N:NQ}))}catch(e){}};
+
+function drawSetup(){
+  $('parts').innerHTML=PARTS.map(p=>`<button class="chip" data-p="${p.id}" aria-pressed="${sel.has(p.id)}"><span class="box">✓</span><span><b>${p.name}</b><small>${p.d}</small></span></button>`).join('');
+  $('nums').innerHTML=[10,20,30,40].map(n=>`<button data-n="${n}" aria-pressed="${n===NQ}">${n}</button>`).join('');
+  $('start').disabled=!sel.size}
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);save();drawSetup()});
+$('nums').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;NQ=+b.dataset.n;save();drawSetup()});
+$('all').onclick=()=>{sel=new Set(PARTS.map(p=>p.id));save();drawSetup()};
+$('none').onclick=()=>{sel.clear();save();drawSetup()};
+
+let Q=[],cur=0,ans=[];
+function make(parts,n){
+  const ps=PARTS.filter(p=>parts.has(p.id));const per=ps.map((p,i)=>Math.floor(n/ps.length)+(i<n%ps.length?1:0));
+  const out=[];const keys=new Set();
+  ps.forEach((p,i)=>{let got=0,tries=0;while(got<per[i]&&tries<400){tries++;let q=null;try{q=p.g()}catch(e){q=null}
+    if(!q||keys.has(q.key))continue;keys.add(q.key);out.push(q);got++}});
+  return out}
+function start(list){Q=list;cur=0;ans=[];$('setup').style.display='none';$('end').style.display='none';$('quiz').style.display='block';show();window.scrollTo({top:0,behavior:'smooth'})}
+function show(){
+  const q=Q[cur];$('qpart').textContent=NAME[q.part];$('qcount').textContent=`Question ${cur+1} / ${Q.length}`;
+  $('qbar').style.width=(cur/Q.length*100)+'%';
+  $('qbody').innerHTML=`<p class="q">${q.q}</p>`+(q.x?`<div class="qx">${q.x}</div>`:'');
+  const long=q.long||q.opts.some(o=>strip(o.h).length>30);
+  $('qopts').className='opts'+(long?' long':'');
+  $('qopts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.h}</span></button>`).join('');
+  $('qfb').className='fb';$('qfb').innerHTML='';$('next').style.display='none'}
+function choose(i){
+  const q=Q[cur];if(ans[cur]!==undefined)return;ans[cur]=i;const ok=q.opts[i].ok;
+  [...$('qopts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('ko')});
+  const good=q.opts.find(o=>o.ok).h;
+  let h=ok?`<strong>Bravo, c’est juste !</strong>`:`<strong>Pas tout à fait…</strong>La bonne réponse est : ${/<table/.test(good)?'la réponse '+'ABCD'[q.opts.findIndex(o=>o.ok)]+'.':good}`;
+  if(q.why)h+=`<div style="margin-top:6px">${q.why}</div>`;
+  $('qfb').className='fb '+(ok?'ok':'ko');$('qfb').innerHTML=h;
+  $('next').textContent=cur+1<Q.length?'Question suivante':'Voir mon bilan';$('next').style.display='inline-block';$('next').focus({preventScroll:true})}
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choose(+b.dataset.i)});
+$('next').onclick=()=>{cur++;cur<Q.length?show():end()};
+$('quit').onclick=()=>end();
+document.addEventListener('keydown',e=>{if($('quiz').style.display!=='block')return;const k='1234abcd'.indexOf(e.key.toLowerCase());
+  if(k>=0&&ans[cur]===undefined){choose(k%4);e.preventDefault()}else if(e.key==='Enter'&&ans[cur]!==undefined&&document.activeElement!==$('next')){$('next').click()}});
+function end(){
+  $('quiz').style.display='none';$('end').style.display='block';
+  const done=Q.map((q,i)=>({q,a:ans[i]})).filter(x=>x.a!==undefined);const good=done.filter(x=>x.q.opts[x.a].ok).length;const tot=done.length;
+  $('escore').innerHTML=`${good}<small> / ${tot}</small>`;
+  const r=tot?good/tot:0;
+  $('emsg').textContent=!tot?'Aucune question répondue.':r===1?'Parfait ! Tu maîtrises ces parties.':r>=.8?'Très bien ! Revois les quelques erreurs ci-dessous.':r>=.6?'C’est un bon début. Relis la théorie des parties les plus faibles et recommence.':'Courage ! Reprends la théorie et les exercices, puis refais le quiz.';
+  const by={};for(const x of done){const p=x.q.part;by[p]=by[p]||[0,0];by[p][1]++;if(x.q.opts[x.a].ok)by[p][0]++}
+  $('eparts').innerHTML=PARTS.filter(p=>by[p.id]).map(p=>{const[g,t]=by[p.id];return`<div class="prow"><span>${p.name}</span><span class="t"><i style="width:${g/t*100}%"></i></span><span class="v">${g} / ${t}</span></div>`}).join('');
+  const errs=done.filter(x=>!x.q.opts[x.a].ok);
+  $('etitle').textContent=errs.length?'À revoir':'Aucune erreur !';
+  $('eerr').innerHTML=errs.map(x=>`<div class="err"><p><b>${NAME[x.q.part]}</b> – ${x.q.q}</p>${x.q.x?`<div class="ex">${x.q.x}</div>`:''}<p class="you">Ta réponse :</p><div class="you">${x.q.opts[x.a].h}</div><p class="good" style="margin-top:6px">Bonne réponse :</p><div class="good">${x.q.opts.find(o=>o.ok).h}</div></div>`).join('');
+  const redo=()=>start(errs.map(x=>({...x.q,opts:shuffle(x.q.opts)})));
+  for(const id of['redo','redo2']){$(id).style.display=errs.length?'inline-block':'none';$(id).onclick=redo}
+  $('erow2').style.display=errs.length>2?'flex':'none';
+  window.scrollTo({top:0,behavior:'smooth'})}
+$('start').onclick=()=>{if(sel.size)start(make(sel,NQ))};
+const toMenu=()=>{$('quiz').style.display='none';$('end').style.display='none';$('setup').style.display='block';drawSetup();window.scrollTo({top:0,behavior:'smooth'})};
+for(const id of['again','again2'])$(id).onclick=()=>start(make(sel,NQ));
+for(const id of['back','back2','menu'])$(id).onclick=toMenu;
+drawSetup();
+}
+</script>
+</body>
+</html>

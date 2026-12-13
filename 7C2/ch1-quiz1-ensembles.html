@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../assets/garde.js" data-classe="7C2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz ensembles de nombres 7C2</title>
+<style>
+:root {
+  /* Layout : une colonne de cartes-questions, regroupées en 3 parties, bilan en bas */
+  --bg: #f3f6fa;
+  --card: #ffffff;
+  --ink: #17202b;
+  --muted: #5b6878;
+  --line: #d7dfe8;
+  --accent: #0070c0;
+  --accent-soft: #e3f0fa;
+  --good: #1d7a45;
+  --good-soft: #e3f4ea;
+  --bad: #c62828;
+  --bad-soft: #fbe7e7;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --math: "STIX Two Text", "Cambria Math", "Cambria", "Times New Roman", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1620; --card: #17212d; --ink: #e8eef5; --muted: #9aa8b8; --line: #2b3a4b;
+    --accent: #4fa8ec; --accent-soft: #15314a; --good: #5fcf8f; --good-soft: #143326;
+    --bad: #ff7b72; --bad-soft: #3a1c1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1620; --card: #17212d; --ink: #e8eef5; --muted: #9aa8b8; --line: #2b3a4b;
+  --accent: #4fa8ec; --accent-soft: #15314a; --good: #5fcf8f; --good-soft: #143326;
+  --bad: #ff7b72; --bad-soft: #3a1c1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 18px; }
+
+header.top { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 4px; }
+.kicker { font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.intro { margin: 0; color: var(--muted); max-width: 62ch; }
+
+.status { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); }
+.bar { flex: 1; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.count { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; font-size: 15px; }
+
+h2 { font-family: var(--display); font-weight: 600; font-size: 22px; margin: 18px 0 0; color: var(--accent); display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--muted); }
+
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+.q.ok { border-left: 6px solid var(--good); }
+.q.ko { border-left: 6px solid var(--bad); }
+.qhead { display: flex; gap: 12px; align-items: flex-start; }
+.num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.qtext { margin: 2px 0 0; font-size: 17px; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+.opt { font: inherit; color: var(--ink); text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: center; min-height: 52px; }
+.opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.opt:disabled { cursor: default; }
+.opts.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 520px) { .opts.five { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ss { display: inline-flex; flex-direction: column; vertical-align: middle; font-size: .62em; line-height: 1; margin-left: 1px; }
+.opt .l { flex: none; font-weight: 700; color: var(--muted); width: 18px; }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.fb { border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+.fb.ok { background: var(--good-soft); }
+.fb.ko { background: var(--bad-soft); }
+.fb b.v { display: block; }
+.fb.ok b.v { color: var(--good); }
+.fb.ko b.v { color: var(--bad); }
+
+/* écriture mathématique */
+.m { font-family: var(--math); font-size: 1.12em; white-space: nowrap; }
+.set { font-family: var(--math); font-size: 1.15em; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .9em; line-height: 1.1; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+.sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; }
+.sqrt > .rad { font-size: 1.15em; line-height: 1; align-self: flex-end; margin-right: -1px; }
+.sqrt > .in { border-top: 1.5px solid currentColor; padding: 2px 2px 0 3px; display: inline-flex; align-items: center; }
+.ol { text-decoration: overline; text-decoration-thickness: 1.5px; }
+.vinc { border-top: 1.5px solid currentColor; padding-top: 1px; }
+
+.summary { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.summary h2 { margin: 0; }
+.big { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
+.parts { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border-radius: 99px; padding: 4px 12px; background: var(--accent-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.msg { margin: 0; }
+.btn { font: inherit; font-weight: 700; align-self: flex-start; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+footer { color: var(--muted); font-size: 14px; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Mathématiques · 7C2 · Chapitre 1</div>
+    <h1>Quiz : ensembles de nombres et chiffres romains</h1>
+    <p class="intro">Clique sur la bonne réponse. Tu sais tout de suite si c’est juste, avec une explication. Ton score s’affiche en bas de la page.</p>
+  </header>
+  <div class="status" aria-live="polite">
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <div class="count" id="count">0 / 0 répondu · 0 point</div>
+  </div>
+  <main id="quiz"></main>
+  <section class="summary" id="summary" aria-live="polite"></section>
+  <footer>C. Coursimault · LGE · 2026-2027</footer>
+</div>
+
+<script>
+// ---------- petites aides pour écrire les maths
+const S = (l) => `<span class="set">${{N:'ℕ',Z:'ℤ',D:'𝔻',Q:'ℚ',I:'𝕀',R:'ℝ'}[l]}</span>`;
+const f = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const sq = (x) => `<span class="sqrt"><span class="rad">√</span><span class="in">${x}</span></span>`;
+const ol = (x) => `<span class="ol">${x}</span>`;
+const m = (x) => `<span class="m">${x}</span>`;
+const v = (x) => `<span class="vinc">${x}</span>`;
+const sets = ['N', 'Z', 'D', 'Q', 'I'].map(S);
+
+// ---------- les questions : [énoncé, propositions, indice de la bonne réponse, explication]
+const PARTS = [
+ { title: 'Les ensembles de nombres', qs: [
+  [`Comment s’appelle l’ensemble ${S('D')} ?`,
+   ['L’ensemble des entiers relatifs', 'L’ensemble des nombres décimaux', 'L’ensemble des nombres rationnels', 'L’ensemble des nombres réels'], 1,
+   `${S('D')} est l’ensemble des nombres décimaux : les nombres qui s’écrivent avec une partie décimale finie.`],
+  [`Que désigne ${S('I')} ?`,
+   ['L’ensemble des entiers naturels', 'L’ensemble des nombres réels', 'L’ensemble des nombres irrationnels', 'L’ensemble des nombres décimaux'], 2,
+   `${S('I')} est l’ensemble des nombres irrationnels. ${S('R')} est formé de ${S('Q')} et de ${S('I')}.`],
+  [`Que désigne ${m('ℤ<span class="ss"><span>+</span><span>∗</span></span>')} ?`,
+   ['Les entiers relatifs positifs', 'Les entiers relatifs strictement positifs', 'Les entiers relatifs non nuls', 'Les entiers relatifs strictement négatifs'], 1,
+   `Le « + » veut dire positifs et l’étoile enlève 0 : ce sont les entiers relatifs strictement positifs, c’est-à-dire ${S('N')}* .`],
+  [`Quelle affirmation est vraie ?`,
+   [m(`0 ∈ ℤ*`), m(`ℚ ⊂ 𝔻`), m(`π ∈ 𝕀`), m(`−3 ∈ ℕ`)], 2,
+   `π a une partie décimale illimitée non périodique : il est irrationnel. 0 ∉ ℤ* (l’étoile enlève 0), ${S('D')} ⊂ ${S('Q')} et pas l’inverse, et −3 ∉ ${S('N')}.`],
+  [`Quel est le plus petit ensemble qui contient ${m('1,255075')} ?`,
+   sets.slice(0, 5), 2,
+   `La partie décimale est finie (6 chiffres) : c’est un nombre décimal.`],
+  [`Quel est le plus petit ensemble qui contient ${m('1,' + ol('255075'))} ?`,
+   sets.slice(0, 5), 3,
+   `La barre indique que 255075 se répète sans fin : développement décimal illimité périodique, donc rationnel mais pas décimal.`],
+  [`Quel est le plus petit ensemble qui contient ${m('1,255075…')} (les décimales continuent sans se répéter) ?`,
+   sets.slice(0, 5), 4,
+   `Partie décimale illimitée et non périodique : c’est un nombre irrationnel.`],
+  [`Quel est le plus petit ensemble qui contient ${m('−' + f(24, 6))} ?`,
+   sets.slice(0, 5), 1,
+   `${m('−' + f(24, 6) + ' = −4')} : c’est un entier relatif négatif.`],
+  [`Quel est le plus petit ensemble qui contient ${m(f(2, 3))} ?`,
+   sets.slice(0, 5), 3,
+   `${m(f(2, 3) + ' = 0,' + ol('6'))} : le 6 se répète, la partie décimale est illimitée périodique.`],
+  [`Combien vaut ${m(sq('144'))} ?`,
+   [m('72'), m('12'), m('14'), m('1,44')], 1,
+   `${m('12 · 12 = 144')} donc ${m(sq('144') + ' = ' + sq('12<sup>2</sup>') + ' = 12')}.`],
+  [`Quel est le plus petit ensemble qui contient ${m('−' + sq(f(64, 9)))} ?`,
+   sets.slice(0, 5), 3,
+   `${m('−' + sq(f(64, 9)) + ' = −' + f(8, 3) + ' = −2,' + ol('6'))} : rationnel non décimal.`],
+  [`Quel est le plus petit ensemble qui contient ${m(sq(f(169, 100)))} ?`,
+   sets.slice(0, 5), 2,
+   `${m(sq(f(169, 100)) + ' = ' + f(13, 10) + ' = 1,3')} : c’est un nombre décimal.`],
+  [`Lequel de ces nombres est irrationnel ?`,
+   [m(sq('9')), m(sq(f(16, 49))), m(sq('29')), m(sq(f(36, 9)))], 2,
+   `29 est un nombre premier, donc ${m(sq('29'))} est irrationnel. Les autres : ${m(sq('9') + ' = 3')}, ${m(sq(f(16, 49)) + ' = ' + f(4, 7))} et ${m(sq(f(36, 9)) + ' = ' + sq('4') + ' = 2')}.`],
+  [`Pourquoi ${m(sq('50'))} est-il irrationnel ?`,
+   ['Parce que 50 est un nombre pair', 'Parce que 50 n’est pas un carré parfait', 'Parce que 50 est un nombre premier', 'Parce que 50 est divisible par 10'], 1,
+   `La racine carrée d’un entier naturel est irrationnelle dès que cet entier n’est pas un carré parfait (0 ; 1 ; 4 ; 9 ; 16 ; 25 ; 36 ; 49 ; 64 ; …). 50 n’est pas premier (50 = 2 · 25).`],
+  [`${m(f(9, 7) + ' = 1,285714285714…')} Quelle est l’écriture correcte ?`,
+   [m('1,' + ol('28')), m('1,' + ol('285714')), m('1,2' + ol('857142')), m('1,' + ol('2857')) ], 1,
+   `La séquence 285714 se répète : on la surligne d’une barre. ${m('1,' + ol('285714'))} est le développement décimal illimité périodique de ${m(f(9, 7))}.`],
+  [`Comment s’appelle l’écriture ${m('0,58' + ol('3'))} du nombre ${m(f(7, 12))} ?`,
+   ['Son écriture fractionnaire', 'Son développement décimal illimité périodique', 'Sa partie entière', 'Son développement décimal limité'], 1,
+   `${m(f(7, 12) + ' = 0,58333…')} : les décimales ne s’arrêtent pas et le 3 se répète.`],
+ ]},
+ { title: 'Les nombres irrationnels', qs: [
+  [`Comment est formée la partie décimale de ${m('7,1248163264128…')} ?`,
+   ['La suite des nombres pairs', 'La suite des multiples de 2', 'La suite des puissances de 2', 'La suite des carrés parfaits'], 2,
+   `On lit 1 ; 2 ; 4 ; 8 ; 16 ; 32 ; 64 ; 128 ; … : chaque nombre est le double du précédent, ce sont les puissances de 2.`],
+  [`Comment est formée la partie décimale de ${m('6,1827641252163…')} ?`,
+   ['La suite des cubes : 1 ; 8 ; 27 ; 64 ; …', 'La suite des carrés : 1 ; 4 ; 9 ; 16 ; …', 'La suite des nombres premiers', 'Elle se répète : c’est un nombre rationnel'], 0,
+   `On lit 1 ; 8 ; 27 ; 64 ; 125 ; 216 ; … c’est-à-dire 1<sup>3</sup> ; 2<sup>3</sup> ; 3<sup>3</sup> ; 4<sup>3</sup> ; …`],
+  [`Quel nombre a une partie décimale formée de la suite des nombres premiers ?`,
+   [m('0,1235711131719…'), m('0,2468101214…'), m('0,235711131719…'), m('0,13579111315…')], 2,
+   `Les nombres premiers sont 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; … Attention : 1 n’est pas un nombre premier !`],
+  [`Quel nombre est irrationnel ?`,
+   [m('3,' + ol('707')), m('3,707'), m('3,707007000700007…'), m(f(37, 10))], 2,
+   `Dans 3,707007000700007…, on ajoute un zéro de plus à chaque fois : la partie décimale est illimitée et ne se répète jamais.`],
+ ]},
+ { title: 'Les chiffres romains', qs: [
+  [`Combien vaut ${m('MCMXCIV')} ?`,
+   [m('2194'), m('1996'), m('1994'), m('1904')], 2,
+   `M = 1000 ; CM = 900 ; XC = 90 ; IV = 4. Total : 1000 + 900 + 90 + 4 = 1994.`],
+  [`Combien vaut ${m('CDXCIV')} ?`,
+   [m('494'), m('694'), m('496'), m('614')], 0,
+   `CD = 400 ; XC = 90 ; IV = 4. Total : 494.`],
+  [`Comment écrit-on 49 en chiffres romains ?`,
+   [m('IL'), m('XXXXVIIII'), m('XLVIIII'), m('XLIX')], 3,
+   `49 = 40 + 9 = (50 − 10) + (10 − 1) donc 49 = XLIX. IL est faux : I ne peut se placer que devant V ou X.`],
+  [`Comment écrit-on 1 999 en chiffres romains ?`,
+   [m('MIM'), m('MCMXCIX'), m('MCMIC'), m('MDCCCCLXXXXVIIII')], 1,
+   `1999 = 1000 + 900 + 90 + 9 = M + CM + XC + IX. I ne peut se placer que devant V ou X : MIM et MCMIC sont faux.`],
+  [`Quelle écriture de 45 est correcte ?`,
+   [m('VL'), m('XLV'), m('XXXXV'), m('LV')], 1,
+   `45 = 40 + 5 = (50 − 10) + 5 = XLV. On ne peut pas écrire VL : seuls I, X et C peuvent se placer devant un symbole plus grand.`],
+  [`Quelle écriture de 1 990 est correcte ?`,
+   [m('MXM'), m('MCMLXXXX'), m('MCMXC'), m('MXC')], 2,
+   `1990 = 1000 + 900 + 90 = M + CM + XC. MXM est faux : X ne peut se placer que devant L ou C.`],
+  [`Quel est le plus grand nombre que l’on peut écrire sans la barre au-dessus des symboles ?`,
+   [m('3 999 = MMMCMXCIX'), m('4 999 = MMMMCMXCIX'), m('3 000 = MMM'), m('9 999')], 0,
+   `On ne peut pas répéter un symbole plus de 3 fois, donc pas de MMMM. Le maximum est 3 999 = MMMCMXCIX.`],
+  [`Comment écrit-on 6 218 en chiffres romains ?`,
+   [m('MMMMMMCCXVIII'), m(v('VI') + 'CCXVIII'), m('VICCXVIII'), m(v('VI') + 'CCXIIX')], 1,
+   `La barre multiplie par 1 000 : ${m(v('VI'))} = 6 000. Puis 218 = 200 + 10 + 8 = CCXVIII.`],
+ ]},
+];
+
+// ---------- affichage
+const quiz = document.getElementById('quiz');
+const total = PARTS.reduce((s, p) => s + p.qs.length, 0);
+let answered = 0, score = 0, n = 0;
+const perPart = PARTS.map(p => ({ title: p.title, ok: 0, n: p.qs.length }));
+const LET = ['A', 'B', 'C', 'D', 'E'];
+
+function render() {
+  quiz.innerHTML = ''; answered = 0; score = 0; n = 0;
+  perPart.forEach(p => p.ok = 0);
+  PARTS.forEach((part, pi) => {
+    const h = document.createElement('h2');
+    h.innerHTML = `${part.title} <small>${part.qs.length} questions</small>`;
+    quiz.appendChild(h);
+    part.qs.forEach(([text, opts, good, expl]) => {
+      n++;
+      const card = document.createElement('section');
+      card.className = 'q';
+      card.setAttribute('aria-label', 'Question ' + n);
+      card.innerHTML = `<div class="qhead"><div class="num">${n}</div><p class="qtext">${text}</p></div>
+        <div class="opts${opts.length === 5 ? ' five' : ''}">${opts.map((o, i) => `<button type="button" class="opt" id="q${n}o${i}" data-i="${i}"><span class="l">${LET[i]}</span><span>${o}</span></button>`).join('')}</div>
+        <div class="fb" hidden></div>`;
+      card.querySelectorAll('.opt').forEach(btn => btn.addEventListener('click', () => {
+        const i = +btn.dataset.i;
+        card.querySelectorAll('.opt').forEach(b => { b.disabled = true; });
+        card.querySelector(`[data-i="${good}"]`).classList.add('right');
+        const fb = card.querySelector('.fb');
+        fb.hidden = false;
+        if (i === good) {
+          score++; perPart[pi].ok++;
+          card.classList.add('ok'); fb.className = 'fb ok';
+          fb.innerHTML = `<b class="v">Bravo, c’est juste !</b>${expl}`;
+        } else {
+          btn.classList.add('wrong'); card.classList.add('ko'); fb.className = 'fb ko';
+          fb.innerHTML = `<b class="v">Pas tout à fait : la bonne réponse est ${LET[good]}.</b>${expl}`;
+        }
+        answered++; update();
+      }));
+      quiz.appendChild(card);
+    });
+  });
+  update();
+}
+
+function update() {
+  document.getElementById('bar').style.width = (100 * answered / total) + '%';
+  document.getElementById('count').textContent = `${answered} / ${total} répondu · ${score} point${score > 1 ? 's' : ''}`;
+  const sum = document.getElementById('summary');
+  const chips = perPart.map(p => `<span class="chip">${p.title} : ${p.ok} / ${p.n}</span>`).join('');
+  let msg;
+  if (answered < total) msg = `Encore ${total - answered} question${total - answered > 1 ? 's' : ''} à faire.`;
+  else if (score >= total - 2) msg = 'Excellent ! Tu es prêt(e) pour le devoir.';
+  else if (score >= total * 0.7) msg = 'Bon travail ! Relis les explications des questions en rouge.';
+  else msg = 'Courage ! Revois le cours et la fiche de révisions, puis recommence le quiz.';
+  sum.innerHTML = `<h2>Ton score</h2><div class="big">${score} / ${total}</div><div class="parts">${chips}</div>
+    <p class="msg">${msg}</p><button type="button" class="btn" id="restart">Recommencer le quiz</button>`;
+  document.getElementById('restart').addEventListener('click', () => { render(); window.scrollTo({ top: 0 }); });
+}
+render();
+</script>
+</body>
+</html>

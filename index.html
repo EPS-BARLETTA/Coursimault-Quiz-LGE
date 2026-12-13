@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de mathématiques – C. Coursimault – LGE</title>
+<meta name="description" content="Classeurs de quiz de répétition en mathématiques, par classe – C. Coursimault, LGE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/classeur.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <div class="kicker" id="k">Mathématiques · LGE</div>
+      <h1>Quiz de <em>mathématiques</em></h1>
+      <p class="sub">Choisis ta classe pour ouvrir ton classeur de quiz de répétition. Le code d’accès t’est donné en classe.</p>
+    </div>
+  </header>
+  <div class="sheet"><div class="classes" id="cl"></div></div>
+  <footer id="ft"></footer>
+</main>
+<script src="assets/catalogue.js"></script>
+<script>
+(function(){
+  var C=window.CATALOGUE;
+  document.getElementById('k').textContent='Mathématiques · '+C.ecole+' · '+C.annee;
+  document.getElementById('ft').textContent=C.prof+' · '+C.ecole+' · '+C.annee;
+  document.getElementById('cl').innerHTML=C.classes.map(function(c){
+    var nq=c.chapitres.reduce(function(s,ch){return s+ch.quiz.length},0);
+    var nc=c.chapitres.length;
+    return '<a class="classe" href="'+c.id+'/"><span class="nv">Niveau '+c.niveau+'</span><span class="nm">'+c.id+'</span>'+
+      '<span class="ct">'+nc+' chapitre'+(nc>1?'s':'')+' · '+nq+' quiz</span><span class="go">Ouvrir le classeur →</span></a>';
+  }).join('');
+})();
+</script>
+</body>
+</html>

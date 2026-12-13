@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../assets/garde.js" data-classe="7C2"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz chapitre 3 – Opérations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, encourageant, scolaire – une feuille d'exercices bien tenue.
+   IDEA: le cahier quadrillé de maths, stylo bleu de l'enseignante, correction au stylo rouge et vert.
+   PICTURE: le quiz lui-même, sur une feuille quadrillée.
+   COLOUR and TYPE: bleu #0070C0 dominant, papier blanc quadrillé, rouge/vert de correction ; Lexend (lisible pour des élèves de 12 ans).
+   LAYOUT: une colonne de 760 px max : réglages → question → bilan. */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0d1722);--paper:light-dark(#ffffff,#132131);--grid:light-dark(#dbe7f3,#1d3045);--ink:light-dark(#14202c,#e6eef6);--mute:light-dark(#566573,#9fb0c1);--blue:light-dark(#0070C0,#5ab4f5);--blue-soft:light-dark(#e3f0fa,#173553);--red:light-dark(#c62828,#ff7b72);--red-soft:light-dark(#fdecea,#3a1d1f);--green:light-dark(#1b7f3b,#5bd38a);--green-soft:light-dark(#e6f5ea,#173726);--line:light-dark(#c9d7e5,#2a4360)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,14px) 60px}
+.sheet{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18.9px 18.9px;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,36px);box-shadow:0 10px 30px -18px #0070c066}
+.m{white-space:nowrap;font-variant-numeric:lining-nums}
+.m sup{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.95em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em;line-height:1.25}
+u.hl{text-decoration:none;background:light-dark(#fff3a6,#5c5212);border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0;color:var(--blue);text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.tag{font-weight:600;font-size:14px;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header>
+  <div>
+    <h1>Quiz de répétition<br>Opérations sur les entiers</h1>
+    <p>Chapitre 3 – choisis les parties et le nombre de questions, puis lance le quiz.</p>
+  </div>
+  <span class="tag">7C2 · 2026-2027</span>
+</header>
+
+<style>
+#setup h2,#end h2{font-size:20px;margin:0 0 10px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:8px}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.chip .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff;margin-top:1px}
+.chip b{display:block;font-weight:600;font-size:16px}
+.chip small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.chip[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quick{background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 4px;font-size:15px}
+.nums button{min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:600;font-size:18px}
+.nums button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:600;font-size:18px;min-height:52px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:12px;padding:12px 22px;font-weight:600;min-height:48px}
+.hint{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.sep{height:22px}
+</style>
+<section id="setup" class="sheet">
+  <h2>1. Choisis les parties que tu souhaites tester</h2>
+  <div class="parts" id="parts"></div>
+  <div class="row"><button class="quick" id="all">Tout cocher</button><button class="quick" id="none">Tout décocher</button></div>
+  <div class="sep"></div>
+  <h2>2. Choisis le nombre de questions</h2>
+  <div class="row nums" id="nums"></div>
+  <p class="hint">Les questions sont réparties entre les parties choisies et posées dans l’ordre du chapitre, en commençant par le vocabulaire. Les nombres changent à chaque partie : tu peux recommencer autant de fois que tu veux. Garde une feuille de brouillon à côté de toi pour les calculs.</p>
+  <div class="sep"></div>
+  <button class="go" id="start">Commencer le quiz</button>
+</section>
+
+<style>
+#quiz{display:none}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.part{font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 12px}
+.count{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q{font-size:clamp(18px,3.2vw,21px);font-weight:500;line-height:1.5;margin:0 0 8px}
+.qx{font-size:clamp(22px,4.6vw,30px);text-align:center;margin:14px 0 6px;color:var(--ink)}
+.brou{font-size:14px;color:var(--mute);text-align:center;margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;font-size:18px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .k{background:var(--green);color:#fff}
+.opt.ko{border-color:var(--red);background:var(--red-soft)}
+.opt.ko .k{background:var(--red);color:#fff}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;display:none;border-left:5px solid}
+.fb.ok{display:block;background:var(--green-soft);border-color:var(--green)}
+.fb.ko{display:block;background:var(--red-soft);border-color:var(--red)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--green)}.fb.ko strong{color:var(--red)}
+.steps{margin:6px 0 0;padding:0;list-style:none;font-size:18px}
+.steps li{padding:2px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="sheet" aria-live="polite">
+  <div class="top"><span class="part" id="qpart"></span><span class="count" id="qcount"></span></div>
+  <div class="bar"><i id="qbar"></i></div>
+  <div id="qbody"></div>
+  <div class="opts" id="qopts"></div>
+  <div class="fb" id="qfb"></div>
+  <div class="nav"><button class="quick" id="quit">Arrêter et voir le bilan</button><button class="go" id="next" style="display:none">Question suivante</button></div>
+</section>
+
+<style>
+#end{display:none}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.big{font-size:clamp(44px,10vw,68px);font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--mute)}
+.msg{font-size:19px;font-weight:500;max-width:420px}
+.pb{display:grid;gap:10px;font-size:15px;margin:8px 0 22px}.prow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center}
+.pb .t{height:12px;border-radius:999px;background:var(--blue-soft);overflow:hidden}
+.pb .t i{display:block;height:100%;background:var(--blue)}
+.pb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{border-top:1px solid var(--line);padding:12px 0}
+.err p{margin:0 0 4px}
+.err .you{color:var(--red)}.err .good{color:var(--green);font-weight:600}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 4.2em}.prow .t{grid-column:1/-1;order:3}}
+</style>
+<section id="end" class="sheet">
+  <div class="score"><div class="big" id="escore"></div><div class="msg" id="emsg"></div></div>
+  <h2>Par partie</h2>
+  <div class="pb" id="eparts"></div>
+  <div class="row"><button class="go" id="again">Nouveau quiz</button><button class="ghost" id="redo">Refaire mes erreurs</button><button class="quick" id="back">Changer les réglages</button></div>
+  <div class="sep"></div>
+  <h2 id="etitle">À revoir</h2>
+  <div id="eerr"></div>
+</section>
+
+</div>
+
+<script>
+{
+/* ---------- utilitaires ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const $=id=>document.getElementById(id);
+
+/* ---------- moteur d'expressions : + - * : ^ ( ) [ ] \f{..}{..} ---------- */
+function tok(s){const t=[];let i=0;while(i<s.length){const c=s[i];if(c===' '){i++;continue}
+  if(/\d/.test(c)){let j=i;while(j<s.length&&/\d/.test(s[j]))j++;t.push({n:+s.slice(i,j)});i=j;continue}
+  if(c==='\\'&&s[i+1]==='f'){t.push({c:'F'});i+=2;continue}
+  t.push({c});i++}return t}
+function parse(s,mode={}){const t=tok(s);let p=0;const peek=()=>t[p],eat=c=>{if(!t[p]||t[p].c!==c)throw new Error('attendu '+c+' dans '+s);p++};
+  const lvl=o=>mode.flat?1:(o==='+'||o==='-'?1:2);
+  function atom(){const k=t[p++];if(!k)throw new Error('fin');
+    if(k.n!==undefined)return{t:'n',v:k.n};
+    if(k.c==='('||k.c==='['){const e=ex(0);eat(k.c==='('?')':']');return mode.nopar?e:{t:'p',b:k.c,e}}
+    if(k.c==='{'){const e=ex(0);eat('}');return e}
+    if(k.c==='F'){eat('{');const a=ex(0);eat('}');eat('{');const b=ex(0);eat('}');return{t:'f',a,b}}
+    throw new Error('jeton '+k.c)}
+  function pw(){let b=atom();while(peek()&&peek().c==='^'){p++;const e=atom();b=mode.pwmul?{t:'o',o:'*',l:b,r:e}:{t:'o',o:'^',l:b,r:e}}return b}
+  function ex(min){let l=pw();while(peek()&&'+-*:'.includes(peek().c)&&lvl(peek().c)>=min){const o=t[p++].c;const L=lvl(o);const r=mode.flat?pw():ex(L+1);l={t:'o',o,l,r}}return l}
+  const e=ex(0);if(p<t.length)throw new Error('reste dans '+s);return e}
+function val(n){if(n.t==='n')return n.v;if(n.t==='p')return val(n.e);
+  if(n.t==='f'){const a=val(n.a),b=val(n.b);if(a===null||b===null||b===0||a%b)return null;return a/b}
+  const a=val(n.l),b=val(n.r);if(a===null||b===null)return null;
+  switch(n.o){case'+':return a+b;case'-':return a-b<0?null:a-b;case'*':return a*b;case':':return b===0||a%b?null:a/b;
+    case'^':return a===0&&b===0?null:a**b}}
+const V=(s,m)=>{try{return val(parse(s,m))}catch(e){return null}};
+const SYM={'+':'+','-':'−','*':'⋅',':':':'};
+function html(n,hl){let h;
+  if(n.t==='n')h=nf(n.v);
+  else if(n.t==='p')h=(n.b==='('?'(':'[')+html(n.e,hl)+(n.b==='('?')':']');
+  else if(n.t==='f')h=`<span class="fr"><span>${html(n.a,hl)}</span><span>${html(n.b,hl)}</span></span>`;
+  else if(n.o==='^')h=html(n.l,hl)+'<sup>'+html(n.r,hl)+'</sup>';
+  else h=html(n.l,hl)+' '+SYM[n.o]+' '+html(n.r,hl);
+  return n===hl?'<u class="hl">'+h+'</u>':h}
+const M=(s,hl)=>'<span class="m">'+(typeof s==='string'?s.split('=').map(p=>p.trim()?html(parse(p)):'').join(' = ').trim():html(s,hl))+'</span>';
+const isNum=n=>n.t==='n'||(n.t==='p'&&isNum(n.e));
+const unwrap=n=>n.t==='p'&&n.e.t==='n'?n.e:n;
+// une étape : les calculs situés dans des termes (ou facteurs) différents sont faits en même temps
+function step(n){
+  if(n.t==='n')return null;
+  if(n.t==='p'){const r=step(n.e);if(!r)return null;return unwrap({t:'p',b:n.b,e:r})}
+  if(n.t==='f'){const a=step(n.a),b=step(n.b);if(a||b)return{t:'f',a:a||n.a,b:b||n.b};return{t:'n',v:val(n)}}
+  if(n.o==='^'){const a=step(n.l);if(a)return{...n,l:a};return{t:'n',v:val(n)}}
+  const sameChain=c=>c.t==='o'&&c.o!=='^'&&((('+-'.includes(n.o))&&'+-'.includes(c.o))||(('*:'.includes(n.o))&&'*:'.includes(c.o)));
+  let l=n.l,r=n.r;
+  if(!isNum(l)){const s=step(l);l=s}else l=null;
+  if(!isNum(r)){const s=step(r);r=s}else r=null;
+  if(l&&sameChain(n.l)){return{...n,l:unwrap(l)}}            // de gauche à droite dans une chaîne de même niveau
+  if(l||r)return{...n,l:l?unwrap(l):n.l,r:r?unwrap(r):n.r};
+  return{t:'n',v:val(n)}}
+function steps(s){let n=parse(s);const out=[];let g=0;while(n.t!=='n'&&g++<30){n=step(n);out.push(html(n))}return out}
+// premier calcul (ordre strict)
+function first(n){if(n.t==='n')return null;if(n.t==='p')return first(n.e);
+  if(n.t==='f')return first(n.a)||first(n.b)||n;
+  return first(n.l)||first(n.r)||n}
+function allOps(n,a=[]){if(n.t==='p')allOps(n.e,a);else if(n.t==='f'){allOps(n.a,a);allOps(n.b,a)}else if(n.t==='o'){a.push(n);allOps(n.l,a);allOps(n.r,a)}return a}
+function okChain(s,max=3000){try{let n=parse(s);if(val(n)===null)return false;let g=0;while(n.t!=='n'&&g++<40){n=step(n);if(n.t==='n'&&n.v>max)return false}return val(parse(s))<=max}catch(e){return false}}
+
+/* ---------- interdits : nombres et calculs du devoir I,3 ---------- */
+const BAN=['75-38','9*13','108:9','2^5','\\f{56}{7}','2^8','3^3','5^4','1^47','0^12','9^0','13^1','10^7','14^2','4^3','11^2',
+  '3^4','13^2','10^6','7^3','7^0','2^9','12:4','52-4*9','6+2^4','72:8*3','44-16+5','3*(12-7)','5^2-3*4','47+26+53+74'];
+const banned=s=>BAN.includes(s.replace(/\s/g,''));
+
+/* ---------- options ---------- */
+function mkq(part,q,good,bad,o={}){const opts=shuffle([{h:good,ok:true},...bad.slice(0,3).map(h=>({h,ok:false}))]);
+  return{part,q,x:o.x||'',opts,why:o.why||'',steps:o.steps||null,st0:o.st0||'',brou:!!o.brou,long:!!o.long,key:o.key||q+(o.x||'')}}
+function numOpts(good,cands,n=3){const s=new Set([good]);const out=[];for(const c of cands){if(c!==null&&c>=0&&Number.isInteger(c)&&!s.has(c)){s.add(c);out.push(c)}if(out.length===n)break}
+  let k=1;while(out.length<n){for(const c of[good+k,good-k,good+10*k]){if(c>=0&&!s.has(c)&&out.length<n){s.add(c);out.push(c)}}k++}return out}
+
+/* ---------- 1. Vocabulaire ---------- */
+const RES={'+':'la somme','-':'la différence','*':'le produit',':':'le quotient'};
+function genVoc(){
+  const t=rnd(1,7);
+  if(t<=2){ // nom du résultat ou des nombres
+    const o=pick(['+','-','*',':']);let a,b;
+    if(o==='+'){a=rnd(12,95);b=rnd(6,80)}else if(o==='-'){a=rnd(40,99);b=rnd(6,a-5)}else if(o==='*'){a=rnd(3,12);b=rnd(6,15)}else{b=rnd(3,12);a=b*rnd(4,15)}
+    const e=`${a}${o}${b}`;if(banned(e))return null;const r=V(e);if(a===b||r===a||r===b)return null;const eq=M(`${e}=${r}`);
+    if(t===1)return mkq('voc',`Dans l’égalité ${eq}, comment s’appelle ${M(String(r))} ?`,RES[o],['la somme','la différence','le produit','le quotient'].filter(x=>x!==RES[o]),{why:o==='-'?`${r} est la différence entre ${a} et ${b}.`:o==='+'?`${r} est la somme de ${a} et de ${b}.`:`${r} est ${RES[o]} de ${a} par ${b}.`});
+    const second=Math.random()<.5,nb=second?b:a;
+    const good=o===':'?(second?'le diviseur':'le dividende'):o==='*'?(second?'le 2<sup>e</sup> facteur':'le 1<sup>er</sup> facteur'):(second?'le 2<sup>e</sup> terme':'le 1<sup>er</sup> terme');
+    const pool=o===':'?['le dividende','le diviseur','le quotient','le 1<sup>er</sup> facteur']:o==='*'?['le 1<sup>er</sup> facteur','le 2<sup>e</sup> facteur','le produit','le 1<sup>er</sup> terme','le 2<sup>e</sup> terme']:['le 1<sup>er</sup> terme','le 2<sup>e</sup> terme',RES[o],'le 1<sup>er</sup> facteur','le 2<sup>e</sup> facteur','le dividende'];
+    return mkq('voc',`Dans l’égalité ${eq}, comment s’appelle ${M(String(nb))} ?`,good,shuffle(pool.filter(x=>x!==good)),{why:o===':'?'Dans a : b, a est le dividende (à gauche du « : ») et b est le diviseur (à droite).':o==='*'?'Les nombres que l’on multiplie sont des facteurs.':'Les nombres que l’on additionne ou soustrait sont des termes.'})}
+  if(t===3){ // fraction
+    const b=rnd(3,12),a=b*rnd(3,12);const top=Math.random()<.5;const e=`\\f{${a}}{${b}}`;if(banned(e))return null;
+    const good=top?'le numérateur':'le dénominateur';
+    return mkq('voc',`Dans l’égalité ${M(`${e}=${a/b}`)}, comment s’appelle ${M(String(top?a:b))} ?`,good,[top?'le dénominateur':'le numérateur','le quotient',top?'le dividende':'le diviseur'],{why:'Au-dessus de la barre de fraction : le numérateur ; en dessous : le dénominateur.'})}
+  if(t===4){ // puissance
+    const b=rnd(2,9),n=rnd(2,5);const e=`${b}^${n}`;if(banned(e)||b**n>5000)return null;const r=b**n;const w=pick([0,1,2]);
+    const names=['la base','l’exposant','la puissance'];const nb=[b,n,r][w];
+    if(b===n)return null;
+    return mkq('voc',`Dans l’égalité ${M(`${e}=${r}`)}, comment s’appelle ${M(String(nb))} ?`,names[w],[...names.filter((_,i)=>i!==w),'le facteur'],{why:`${b} est la base, ${n} est l’exposant (le nombre de facteurs égaux) et ${r} est la puissance.`})}
+  if(t===5){ // lecture d'une puissance
+    const n=pick([2,3,4,5,6]);let b=rnd(2,12);if(b===n)b=n+rnd(1,5);
+    const lect=n===2?`${b} au carré`:n===3?`${b} au cube`:`${b} exposant ${n}`;
+    const bad=n===2?[`${b} fois 2`,`2 au carré`,`${b} au cube`]:n===3?[`${b} fois 3`,`3 au cube`,`${b} au carré`]:[`${b} fois ${n}`,`${n} exposant ${b}`,`${b} plus ${n}`];
+    return mkq('voc',`Comment se lit ${M(`${b}^${n}`)} ?`,lect,bad,{why:`${b}² se lit « ${b} au carré », ${b}³ « ${b} au cube », et à partir de 4 : « ${b} exposant n ».`})}
+  if(t===6){ // mots → opérations
+    const W=[['le double','*',2],['le triple','*',3],['le quadruple','*',4],['le quintuple','*',5],['le sextuple','*',6],['la moitié',':',2],['le tiers',':',3],['le quart',':',4],['le cinquième',':',5],['le sixième',':',6]];
+    const [w,o,k]=pick(W);const lab=x=>`« ${x} »`;
+    const good=(o==='*'?'⋅ ':': ')+k;const bad=[(o==='*'?': ':'⋅ ')+k,'+ '+k,'exposant '+k];
+    return mkq('voc',`Par quoi se traduit ${lab(w)} ?`,good,bad,{why:'le double, le triple, le quadruple… : ⋅ 2, ⋅ 3, ⋅ 4… ; la moitié, le tiers, le quart… : : 2, : 3, : 4…'})}
+  // définitions
+  const D=[['Le résultat d’une soustraction s’appelle…','une différence',['une somme','un terme','un quotient']],
+    ['Le résultat d’une multiplication s’appelle…','un produit',['un facteur','une somme','un quotient']],
+    ['Le résultat d’une division s’appelle…','un quotient',['un diviseur','un dividende','un produit']],
+    ['Le résultat d’une addition s’appelle…','une somme',['un terme','un produit','une différence']],
+    ['Chacun des nombres que l’on multiplie s’appelle…','un facteur',['un terme','un produit','un diviseur']],
+    ['Chacun des nombres que l’on additionne s’appelle…','un terme',['un facteur','une somme','un dividende']],
+    ['Dans une puissance, le nombre de facteurs égaux s’appelle…','l’exposant',['la base','la puissance','le produit']],
+    ['Dans une division écrite en ligne, le nombre à droite du « : » s’appelle…','le diviseur',['le dividende','le quotient','le dénominateur']],
+    ['Dans une fraction, le nombre au-dessous de la barre s’appelle…','le dénominateur',['le numérateur','le diviseur','le quotient']],
+    ['« La différence entre 63 et 24 » : 63 et 24 sont…','les termes',['les facteurs','les différences','le dividende et le diviseur']]];
+  const [q,g,b]=pick(D);return mkq('voc',q,g,b,{why:'Revois le récapitulatif du I- 4) de la théorie.',key:q})}
+
+/* ---------- 2. Théorie : propriétés et règles ---------- */
+const TH=[
+ ['Quel est l’élément neutre de l’addition ?','0',['1','10','Il n’y en a pas'],'a + 0 = 0 + a = a.'],
+ ['Quel est l’élément neutre de la multiplication ?','1',['0','10','Il n’y en a pas'],'a ⋅ 1 = 1 ⋅ a = a.'],
+ ['Quel est l’élément absorbant de la multiplication ?','0',['1','10','Il n’y en a pas'],'a ⋅ 0 = 0 ⋅ a = 0.'],
+ ['L’addition a-t-elle un élément absorbant ?','Non',['Oui : 0','Oui : 1','Oui : 10'],'L’addition n’a pas d’élément absorbant.'],
+ ['Laquelle de ces opérations est commutative ?','la multiplication',['la soustraction','la division','aucune des trois'],'L’addition et la multiplication sont commutatives ; la soustraction et la division ne le sont pas.'],
+ ['Laquelle de ces opérations n’est pas associative ?','la division',['l’addition','la multiplication','elles sont toutes associatives'],'La soustraction et la division ne sont pas associatives.'],
+ ['L’associativité permet de…','regrouper les termes ou les facteurs',['changer l’ordre des termes ou des facteurs','supprimer les 0 et les 1','calculer de droite à gauche'],'Associer = regrouper (zesumme setzen).'],
+ ['La commutativité permet de…','changer l’ordre des termes ou des facteurs',['regrouper les termes ou les facteurs','supprimer les parenthèses','remplacer une multiplication par une addition'],'Commuter = échanger (ëmdréinen).'],
+ ['« La division est commutative. » Cette affirmation est…','fausse : 15 : 3 = 5 mais 3 : 15 n’est pas un nombre entier',['vraie : 15 : 3 = 3 : 15','vraie, comme pour la multiplication','fausse, car 0 est l’élément absorbant de la division'],'Un seul contre-exemple suffit pour montrer qu’une propriété est fausse.'],
+ ['« 0 est l’élément neutre de la soustraction. » Cette affirmation est…','fausse : 9 − 0 = 9 mais 0 − 9 n’est pas un nombre entier positif',['vraie : 9 − 0 = 9','vraie, comme pour l’addition','fausse, car l’élément neutre de la soustraction est 1'],'La soustraction n’a pas d’élément neutre.'],
+ ['« La soustraction est associative. » Cette affirmation est…','fausse : (10 − 6) − 3 = 1 mais 10 − (6 − 3) = 7',['vraie : (10 − 6) − 3 = 10 − (6 − 3)','vraie, comme pour l’addition','fausse, car la soustraction n’a pas d’élément absorbant'],'Calcule les deux côtés : 1 ≠ 7.'],
+ ['Quel « mot » aide à retenir l’ordre des priorités ?','PEMDAS',['PADEMS','MDPEAS','SAMDEP'],'Parenthèses, Exposants, Multiplications et Divisions, Additions et Soustractions.'],
+ ['Dans une expression sans parenthèses, on effectue d’abord…','les puissances',['les additions','les multiplications','les calculs de gauche à droite'],'Après les parenthèses viennent les exposants (puissances).'],
+ ['Sans parenthèses, s’il n’y a que des additions et des soustractions, on calcule…','de gauche à droite',['d’abord les additions','d’abord les soustractions','de droite à gauche'],'Addition et soustraction sont de même niveau.'],
+ ['Sans parenthèses, s’il n’y a que des multiplications et des divisions, on calcule…','de gauche à droite',['d’abord les multiplications','d’abord les divisions','de droite à gauche'],'Multiplication et division sont de même niveau.'],
+ ['Dans une fraction, …','on calcule séparément le numérateur et le dénominateur, la barre de fraction en dernier',['on divise d’abord, puis on calcule le reste','on ne calcule que le numérateur','la barre de fraction est l’opération effectuée en premier'],'La barre de fraction est l’opération effectuée en dernier.'],
+ ['On appelle « opération principale »…','la dernière opération à effectuer',['la première opération à effectuer','toujours la multiplication','l’opération entre parenthèses'],'Dans une traduction, c’est la première opération citée.'],
+ ['Quand il y a des parenthèses dans des crochets, on calcule d’abord…','ce qui est dans les petites parenthèses',['ce qui est dans les crochets','de gauche à droite sans tenir compte des parenthèses','les puissances'],'On part de l’intérieur vers l’extérieur.'],
+ ['Que vaut 0⁰ ?','0⁰ n’existe pas',['0','1','10'],'ATTENTION : 0⁰ n’existe pas !'],
+ ['Que vaut a⁰ (avec a ≠ 0) ?','1',['0','a','a n’existe pas'],'Tout nombre non nul exposant 0 vaut 1.'],
+ ['Que vaut a¹ ?','a',['1','0','a²'],'Tout nombre exposant 1 est égal à lui-même.'],
+ ['Que vaut 1ⁿ ?','1',['n','0','10'],'1 ⋅ 1 ⋅ … ⋅ 1 = 1.'],
+ ['Que vaut 0ⁿ (avec n ≠ 0) ?','0',['1','n','n’existe pas'],'0 ⋅ 0 ⋅ … ⋅ 0 = 0.'],
+ ['Dans 10ⁿ, l’exposant n donne…','le nombre de zéros du résultat',['le nombre par lequel on multiplie 10','le nombre de chiffres avant la virgule','la base'],'10⁴ = 10 000 : 4 zéros.'],
+ ['« La différence entre les carrés de 9 et de 4 » se traduit par…','9² − 4²',['9² − 4','(9 − 4)²','9 − 4²'],'Pluriel « les carrés » : 9 et 4 sont tous les deux au carré.'],
+ ['Dans une phrase à traduire, la première opération citée est…','l’opération principale (effectuée en dernier)',['l’opération à effectuer en premier','toujours entre parenthèses','toujours une addition'],'Exemple : « le produit de la somme… » → (… + …) ⋅ …']];
+const PROPS=[['commutativité de l’addition',()=>{const a=rnd(11,99),b=rnd(11,99);return`${a}+${b}=${b}+${a}`}],
+ ['commutativité de la multiplication',()=>{const a=rnd(3,30),b=rnd(3,30);return`${a}*${b}=${b}*${a}`}],
+ ['associativité de l’addition',()=>{const a=rnd(5,60),b=rnd(5,60),c=rnd(5,60);return`(${a}+${b})+${c}=${a}+(${b}+${c})`}],
+ ['associativité de la multiplication',()=>{const a=rnd(2,9),b=rnd(2,25),c=rnd(2,9);return`(${a}*${b})*${c}=${a}*(${b}*${c})`}],
+ ['0 est l’élément neutre de l’addition',()=>{const a=rnd(12,999);return Math.random()<.5?`${a}+0=${a}`:`0+${a}=${a}`}],
+ ['1 est l’élément neutre de la multiplication',()=>{const a=rnd(12,999);return Math.random()<.5?`${a}*1=${a}`:`1*${a}=${a}`}],
+ ['0 est l’élément absorbant de la multiplication',()=>{const a=rnd(12,999);return Math.random()<.5?`${a}*0=0`:`0*${a}=0`}]];
+function genTh(){
+  if(Math.random()<.42){const k=rnd(0,PROPS.length-1);const [name,f]=PROPS[k];const e=f();
+    const bad=shuffle(PROPS.map(p=>p[0]).filter(n=>n!==name));
+    // garder un distracteur « proche » (même opération ou même propriété)
+    bad.sort((x,y)=>(near(y,name)-near(x,name)));
+    return mkq('th',`Quelle propriété est illustrée par cette égalité ?`,name,bad,{x:M(e),why:'Commutativité : on échange l’ordre. Associativité : on regroupe autrement. Élément neutre : il ne change rien. Élément absorbant : le résultat devient cet élément.',long:true,key:e})}
+  const [q,g,b,w]=pick(TH);return mkq('th',q,g,b,{why:w,long:g.length>28||b.some(x=>x.length>28),key:q})}
+const near=(x,y)=>(x.split(' ').slice(-1)[0]===y.split(' ').slice(-1)[0]?1:0)+(x.split(' ')[0]===y.split(' ')[0]?1:0);
+
+/* ---------- 3. Puissances ---------- */
+const KNOWN=[];for(let n=1;n<=10;n++)KNOWN.push([2,n]);for(const b of[3,4,5])for(let n=1;n<=5;n++)KNOWN.push([b,n]);
+for(let a=1;a<=25;a++)KNOWN.push([a,2]);for(let a=1;a<=10;a++)KNOWN.push([a,3]);
+function genPw(){
+  const t=rnd(1,6);
+  if(t<=2){ // calculer une puissance à connaître
+    const [b,n]=pick(KNOWN);const e=`${b}^${n}`;if(banned(e))return null;const r=b**n;
+    const bad=numOpts(r,shuffle([b*n,b+n,n**b<=99999?n**b:null,b**(n+1)<=99999?b**(n+1):null,n>1?b**(n-1):null]));
+    return mkq('pw','Calcule cette puissance.',M(String(r)),bad.map(v=>M(String(v))),{x:M(e+'='),why:`${M(e)} = ${Array(n).fill(b).join(' ⋅ ')} = ${nf(r)}${n===2?` (et non ${b} ⋅ 2)`:n===3?` (et non ${b} ⋅ 3)`:''}.`,key:e})}
+  if(t===3){ // cas particuliers
+    const c=rnd(1,5);let e,r,bad,why;
+    if(c===1){const n=rnd(15,2026);e=`1^${n}`;r=1;bad=[n,0,10];why='1 exposant n vaut toujours 1.'}
+    else if(c===2){const n=rnd(3,2026);e=`0^${n}`;r=0;bad=[1,n,10];why='0 exposant n (n ≠ 0) vaut toujours 0.'}
+    else if(c===3){const a=rnd(12,2026);e=`${a}^0`;r=1;bad=[0,a,10];why='Tout nombre non nul exposant 0 vaut 1.'}
+    else if(c===4){const a=rnd(14,999);e=`${a}^1`;r=a;bad=[1,0,a*10];why='Tout nombre exposant 1 est égal à lui-même.'}
+    else{const n=rnd(2,9);e=`10^${n}`;r=10**n;bad=[10*n,10**(n-1),10**(n+1)];why=`L’exposant donne le nombre de zéros : ${n} zéros.`}
+    if(banned(e))return null;
+    return mkq('pw','Calcule cette puissance.',M(String(r)),bad.map(v=>M(String(v))),{x:M(e+'='),why,key:e})}
+  if(t===4){ // exposant ou base manquant
+    const [b,n]=pick(KNOWN.filter(([b,n])=>b>1&&n>1));const r=b**n;const e=`${b}^${n}`;if(banned(e))return null;
+    if(Math.random()<.5){const bad=numOpts(n,[n+1,n-1,r/b,b]);return mkq('pw','Quel exposant manque-t-il ?',M(String(n)),bad.map(v=>M(String(v))),{x:'<span class="m">'+b+'<sup>…</sup> = '+nf(r)+'</span>',why:`${M(e)} = ${nf(r)}.`,key:'e'+e})}
+    const bad=numOpts(b,[b+1,b-1,r/n,n]);return mkq('pw','Quelle base manque-t-il ?',M(String(b)),bad.map(v=>M(String(v))),{x:'<span class="m">…<sup>'+n+'</sup> = '+nf(r)+'</span>',why:`${M(e)} = ${nf(r)}.`,key:'b'+e})}
+  if(t===5){ // écrire sous forme de puissance
+    const b=rnd(2,13),k=rnd(3,6);if(b===k)return null;const prod=Array(k).fill(b).join(' ⋅ ');
+    return mkq('pw','Écris ce produit sous forme de puissance.',M(`${b}^${k}`),[M(`${k}^${b}`),M(`${b}*${k}`),M(`${b}^${k+1}`)],{x:'<span class="m">'+prod+'</span>',why:`Il y a ${k} facteurs égaux à ${b} : la base est ${b}, l’exposant est ${k}.`,key:'p'+b+k})}
+  // pièges
+  const n=pick([2,3]);const b=rnd(4,12);
+  const good=M(`${b}^${n}=`+Array(n).fill(b).join('*'));
+  return mkq('pw','Quelle égalité est correcte ?',good,[M(`${b}^${n}=${b}*${n}`),M(`${b}^${n}=`+Array(n).fill(b).join('+')),M(`${b}^${n}=`+Array(b).fill(n).join('*'))],{why:`${b}${n===2?'²':'³'} est le produit de ${n} facteurs égaux à ${b}.`,long:b>6,key:'t'+b+n})}
+
+/* ---------- 4. Calcul prioritaire et 5. Calculs ---------- */
+const T1=[()=>`${rnd(5,40)}+${rnd(2,12)}*${rnd(2,9)}`,
+ ()=>{const b=rnd(2,9),c=rnd(2,9);return`${b*c+rnd(3,40)}-${b}*${c}`},
+ ()=>{const b=rnd(2,9);return`${b*rnd(2,12)}:${b}+${rnd(2,30)}`},
+ ()=>`${rnd(2,9)}*${rnd(3,12)}-${rnd(2,5)}*${rnd(2,6)}`,
+ ()=>{const b=rnd(2,6),c=rnd(2,6);return`${b*rnd(2,8)*1}:${b}*${c}`},
+ ()=>{const a=rnd(20,90),b=rnd(5,a-3);return`${a}-${b}+${rnd(2,20)}`},
+ ()=>`(${rnd(2,15)}+${rnd(2,15)})*${rnd(2,9)}`,
+ ()=>{const c=rnd(2,9);return`${rnd(2,9)}*(${c+rnd(2,12)}-${c})`},
+ ()=>`${rnd(5,50)}+${rnd(2,12)}^2`,
+ ()=>`${rnd(2,6)}*${rnd(2,9)}^2`,
+ ()=>{const b=rnd(2,10);return`(${b+rnd(2,8)}-${b})^2`},
+ ()=>{const a=rnd(5,12);return`${a}^2-${rnd(2,6)}*${rnd(2,9)}`},
+ ()=>{const q=rnd(2,9),d=rnd(2,6),c=d+rnd(2,6);const s=q*(c-d);const a=rnd(1,s-1);return`(${a}+${s-a}):(${c}-${d})`},
+ ()=>`${rnd(30,90)}-${rnd(2,9)}*${rnd(2,6)}+${rnd(2,20)}`,
+ ()=>`${rnd(2,99)}^0+${rnd(2,9)}^1*${rnd(2,12)}`];
+const T2=[()=>{const c=rnd(2,9),d=rnd(2,9);return`${rnd(2,6)}*[${c+d+rnd(2,20)}-(${c}+${d})]`},
+ ()=>{const b=rnd(2,5),c=rnd(2,5),k=rnd(2,6);return`${(b+c)*k}:(${b}+${c})+${rnd(2,9)}^2`},
+ ()=>{const c=rnd(2,9),k=rnd(2,9);const s=c*k;const a=rnd(1,s-1);return`\\f{${a}+${s-a}}{${c}}+${rnd(2,30)}`},
+ ()=>`${rnd(2,5)}^3-${rnd(2,4)}*(${rnd(2,6)}+${rnd(2,6)})`,
+ ()=>{const a=rnd(2,6),b=rnd(2,5);return`(${a}+${b})^2-${a}^2-${b}^2`},
+ ()=>{const d=rnd(2,5);return`${rnd(2,9)}*${rnd(2,9)}-${d*rnd(2,9)}:${d}+${rnd(2,9)}^2`},
+ ()=>{const b=rnd(2,4);return`\\f{${b}^3+${rnd(1,4)*2}}{2}`}];
+function genCalc(){
+  const tpl=Math.random()<.6?pick(T1):pick(T2);const e=tpl();if(banned(e)||!okChain(e,2500))return null;
+  const r=V(e);const st=steps(e);
+  const bad=numOpts(r,shuffle([V(e,{flat:true}),V(e,{pwmul:true}),V(e.replace(/[()\[\]]/g,'')),V(e.replace(/[()\[\]]/g,''),{flat:true}),V(e.replace(/\^0/g,'^1'))]));
+  return mkq('ca','Calcule en respectant les règles de priorité.',M(String(r)),bad.map(v=>M(String(v))),{x:M(e),st0:M(e),steps:st,brou:true,key:e})}
+function genFirst(){
+  const e=pick(T1.concat(T2.slice(0,4)))();if(banned(e)||!okChain(e,2500))return null;
+  const n=parse(e);const f=first(n);
+  // calculs que l'on peut faire en même temps (termes différents) = aussi corrects : on les écarte des distracteurs
+  const once=step(parse(e));const valid=new Set();for(const o of allOps(n)){const t=html(o);if(isNum(o.l)&&isNum(o.r))valid.add(t)}
+  const good=html(f);const cands=new Set();
+  for(const o of allOps(n)){const t=html(o);if(!valid.has(t)&&t!==good&&t!==html(n))cands.add(t)}
+  // faux calculs « de gauche à droite »
+  const tk=tok(e).filter(x=>!'()[]F{}'.includes(x.c||'.'));for(let i=0;i+2<tk.length;i++){if(tk[i].n!==undefined&&tk[i+1].c&&'+-*:'.includes(tk[i+1].c)&&tk[i+2].n!==undefined){const t=nf(tk[i].n)+' '+SYM[tk[i+1].c]+' '+nf(tk[i+2].n);if(!valid.has(t)&&t!==good)cands.add(t)}}
+  for(const o of allOps(n))if(o.o==='^'&&o.l.t==='n'){const t=nf(o.l.v)+' ⋅ '+nf(o.r.v);if(t!==good)cands.add(t)}
+  if(n.t==='o'&&html(n)!==good)cands.add(html(n));
+  let bad=shuffle([...cands]).filter(t=>!valid.has(t));
+  for(const v of valid){/* plusieurs calculs possibles en même temps → question ambiguë */}
+  if(valid.size>1)return null;
+  if(bad.length<3)return null;
+  return mkq('pr','Quel calcul faut-il effectuer en premier ?','<span class="m">'+good+'</span>',bad.slice(0,3).map(t=>'<span class="m">'+t+'</span>'),{x:M(e),why:'Ordre : Parenthèses, Exposants, Multiplications et Divisions, Additions et Soustractions (de gauche à droite à niveau égal).<br>'+M(n,f),key:'f'+e})}
+
+/* ---------- 6. Placer des parenthèses ---------- */
+function genPar(){
+  const k=rnd(3,4);const nums=[];for(let i=0;i<k;i++)nums.push(rnd(2,12));
+  const ops=[];for(let i=1;i<k;i++)ops.push(pick(['+','+','-','*','*',':']));
+  const sq=Math.random()<.25?rnd(0,k-1):-1;
+  const tokAt=(i)=>String(nums[i]);
+  function build(spans){let s='';for(let i=0;i<k;i++){for(const[a]of spans.filter(x=>x[0]===i))s+='(';s+=tokAt(i);for(const[,b]of spans.filter(x=>x[1]===i))s+=')';if(i===sq)s+='^2';if(i<k-1)s+=ops[i]}
+    return s}
+  const plain=build([]);const pv=V(plain);
+  const P=[];for(let a=0;a<k;a++)for(let b=a+1;b<k;b++)if(!(a===0&&b===k-1))P.push([[a,b]]);
+  if(k===4)P.push([[0,1],[2,3]]);
+  const cand=[];const seen=new Map();
+  for(const sp of P){const s=build(sp);const v=V(s);if(v===null||v>999)continue;if(!seen.has(v))seen.set(v,[]);seen.get(v).push(s);cand.push([s,v])}
+  const targets=cand.filter(([s,v])=>v!==pv&&seen.get(v).length===1);if(!targets.length)return null;
+  const [gs,gv]=pick(targets);
+  const others=shuffle(cand.filter(([s,v])=>v!==gv)).filter((x,i,a)=>a.findIndex(y=>y[1]===x[1])===i).map(x=>x[0]);
+  if(pv!==null&&pv!==gv)others.push(plain);
+  const uniq=[...new Set(others)];if(uniq.length<3)return null;
+  return mkq('pa','Où faut-il placer les parenthèses pour que l’égalité soit vraie ?',M(`${gs}=${gv}`),shuffle(uniq).slice(0,3).map(s=>M(`${s}=${gv}`)),{x:M(`${plain}=${gv}`),st0:M(gs),steps:steps(gs),brou:true,key:'p'+gs,long:true})}
+
+/* ---------- 7. et 8. Traductions ---------- */
+const FAM=[
+ [['a+b*c','la somme de A et du produit de B par C'],['(a+b)*c','le produit de la somme de A et de B par C'],['a*b+c','la somme du produit de A par B et de C'],['a*(b+c)','le produit de A par la somme de B et de C']],
+ [['a-b:c','la différence entre A et le quotient de B par C'],['(a-b):c','le quotient de la différence entre A et B par C'],['a:b-c','la différence entre le quotient de A par B et C'],['a:(b-c)','le quotient de A par la différence entre B et C']],
+ [['(a+b)^2','le carré de la somme de A et de B'],['a^2+b^2','la somme des carrés de A et de B'],['a^2+b','la somme du carré de A et de B'],['a+b^2','la somme de A et du carré de B']],
+ [['a^3-b^3','la différence entre les cubes de A et de B'],['a^3-b','la différence entre le cube de A et B'],['(a-b)^3','le cube de la différence entre A et B'],['a-b^3','la différence entre A et le cube de B']],
+ [['(a+b)*2','le double de la somme de A et de B'],['a+b*2','la somme de A et du double de B'],['(a+b):2','la moitié de la somme de A et de B'],['a:2+b','la somme de la moitié de A et de B']],
+ [['(a-b)*3','le triple de la différence entre A et B'],['a*3-b','la différence entre le triple de A et B'],['(a-b):3','le tiers de la différence entre A et B'],['a-b:3','la différence entre A et le tiers de B']],
+ [['(a+b)*(c-d)','le produit de la somme de A et de B par la différence entre C et D'],['(a+b):(c-d)','le quotient de la somme de A et de B par la différence entre C et D'],['a+b*(c-d)','la somme de A et du produit de B par la différence entre C et D'],['(a+b)*c-d','la différence entre le produit de la somme de A et de B par C et D']],
+ [['(a*b)^2','le carré du produit de A par B'],['a*b^2','le produit de A par le carré de B'],['a^2*b','le produit du carré de A par B'],['a^2*b^2','le produit des carrés de A et de B']],
+ [['(a^2+b)*4','le quadruple de la somme du carré de A et de B'],['(a^2+b):4','le quart de la somme du carré de A et de B'],['a^2+b*4','la somme du carré de A et du quadruple de B'],['(a+b)^2*4','le quadruple du carré de la somme de A et de B']],
+ [['a-(b+c)','la différence entre A et la somme de B et de C'],['a-b+c','la somme de la différence entre A et B et de C'],['(a-b)*c','le produit de la différence entre A et B par C'],['a-b*c','la différence entre A et le produit de B par C']]];
+const fillE=(s,v)=>s.replace(/[abcd]/g,ch=>v[ch]),fillP=(s,v)=>s.replace(/\b[ABCD]\b/g,ch=>v[ch.toLowerCase()]);
+function genTr(dir){
+  const fam=pick(FAM);const v={a:rnd(13,40),b:rnd(2,12),c:rnd(4,12),d:0};v.d=rnd(2,v.c-1);
+  if(new Set(Object.values(v)).size<4)return null;
+  const items=fam.map(([e,p])=>[fillE(e,v),fillP(p,v)]);const g=rnd(0,3);const [ge,gp]=items[g];const others=items.filter((_,i)=>i!==g);
+  const main=gp.split(' ').slice(0,2).join(' ');
+  const why=`L’opération principale (effectuée en dernier) est la première citée : « ${main} ».`;
+  if(dir==='fm')return mkq('fm','Traduis cette phrase en langage mathématique.',M(ge),others.map(x=>M(x[0])),{x:'<span style="font-size:.78em;white-space:normal">« '+gp.charAt(0).toUpperCase()+gp.slice(1)+'. »</span>',why,key:'fm'+ge});
+  return mkq('mf','Quelle phrase traduit cette expression ?',gp.charAt(0).toUpperCase()+gp.slice(1)+'.',others.map(x=>x[1].charAt(0).toUpperCase()+x[1].slice(1)+'.'),{x:M(ge),why,long:true,key:'mf'+ge})}
+
+/* ---------- parties ---------- */
+const PARTS=[
+ {id:'voc',name:'Vocabulaire',d:'somme, produit, dividende, base, exposant…',g:genVoc},
+ {id:'th',name:'Théorie',d:'propriétés des opérations, règles de priorité, cas particuliers',g:genTh},
+ {id:'pw',name:'Puissances',d:'calculer, compléter, écrire sous forme de puissance',g:genPw},
+ {id:'pr',name:'Calcul prioritaire',d:'quel calcul faut-il faire en premier ?',g:genFirst},
+ {id:'ca',name:'Calculer',d:'expressions avec et sans parenthèses (brouillon)',g:genCalc},
+ {id:'pa',name:'Placer des parenthèses',d:'pour que l’égalité soit vraie',g:genPar},
+ {id:'fm',name:'Phrase → maths',d:'traduire en langage mathématique',g:()=>genTr('fm')},
+ {id:'mf',name:'Maths → phrase',d:'traduire en français',g:()=>genTr('mf')}];
+const NAME=Object.fromEntries(PARTS.map(p=>[p.id,p.name]));
+let sel=new Set(PARTS.map(p=>p.id)),N=20;
+try{const s=JSON.parse(localStorage.getItem('q7c2ch3')||'null');if(s){sel=new Set(s.sel.filter(x=>NAME[x]));N=s.N||20}}catch(e){}
+const save=()=>{try{localStorage.setItem('q7c2ch3',JSON.stringify({sel:[...sel],N}))}catch(e){}};
+
+function drawSetup(){
+  $('parts').innerHTML=PARTS.map(p=>`<button class="chip" data-p="${p.id}" aria-pressed="${sel.has(p.id)}"><span class="box">✓</span><span><b>${p.name}</b><small>${p.d}</small></span></button>`).join('');
+  $('nums').innerHTML=[10,20,30,40].map(n=>`<button data-n="${n}" aria-pressed="${n===N}">${n}</button>`).join('');
+  $('start').disabled=!sel.size}
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);save();drawSetup()});
+$('nums').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;N=+b.dataset.n;save();drawSetup()});
+$('all').onclick=()=>{sel=new Set(PARTS.map(p=>p.id));save();drawSetup()};
+$('none').onclick=()=>{sel.clear();save();drawSetup()};
+
+/* ---------- déroulement ---------- */
+let Q=[],cur=0,ans=[];
+function make(parts,n){
+  const ps=PARTS.filter(p=>parts.has(p.id));const per=ps.map((p,i)=>Math.floor(n/ps.length)+(i<n%ps.length?1:0));
+  const out=[];const keys=new Set();
+  ps.forEach((p,i)=>{let got=0,tries=0;while(got<per[i]&&tries<400){tries++;let q=null;try{q=p.g()}catch(e){q=null}
+    if(!q||keys.has(q.key))continue;keys.add(q.key);out.push(q);got++}});
+  return out}
+function start(list){Q=list;cur=0;ans=[];$('setup').style.display='none';$('end').style.display='none';$('quiz').style.display='block';show();window.scrollTo({top:0,behavior:'smooth'})}
+function show(){
+  const q=Q[cur];$('qpart').textContent=NAME[q.part];$('qcount').textContent=`Question ${cur+1} / ${Q.length}`;
+  $('qbar').style.width=(cur/Q.length*100)+'%';
+  $('qbody').innerHTML=`<p class="q">${q.q}</p>`+(q.x?`<div class="qx">${q.x}</div>`:'')+(q.brou?'<p class="brou">Fais le calcul sur ta feuille de brouillon, puis choisis la bonne réponse.</p>':'');
+  const long=q.long||q.opts.some(o=>o.h.replace(/<[^>]+>/g,'').length>30);
+  $('qopts').className='opts'+(long?' long':'');
+  $('qopts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.h}</span></button>`).join('');
+  $('qfb').className='fb';$('qfb').innerHTML='';$('next').style.display='none'}
+function choose(i){
+  const q=Q[cur];if(ans[cur]!==undefined)return;ans[cur]=i;const ok=q.opts[i].ok;
+  [...$('qopts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('ko')});
+  const good=q.opts.find(o=>o.ok).h;
+  let h=ok?`<strong>Bravo, c’est juste !</strong>`:`<strong>Pas tout à fait…</strong>La bonne réponse est : ${good}`;
+  if(q.steps)h+=`<ul class="steps"><li>${q.st0}</li>${q.steps.map(s=>`<li>= <span class="m">${s}</span></li>`).join('')}</ul>`;
+  if(q.why)h+=`<div style="margin-top:6px">${q.why}</div>`;
+  $('qfb').className='fb '+(ok?'ok':'ko');$('qfb').innerHTML=h;
+  $('next').textContent=cur+1<Q.length?'Question suivante':'Voir mon bilan';$('next').style.display='inline-block';$('next').focus({preventScroll:true})}
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choose(+b.dataset.i)});
+$('next').onclick=()=>{cur++;cur<Q.length?show():end()};
+$('quit').onclick=()=>end();
+document.addEventListener('keydown',e=>{if($('quiz').style.display!=='block')return;const k='1234abcd'.indexOf(e.key.toLowerCase());
+  if(k>=0&&ans[cur]===undefined){choose(k%4);e.preventDefault()}else if(e.key==='Enter'&&ans[cur]!==undefined&&document.activeElement!==$('next')){$('next').click()}});
+function end(){
+  $('quiz').style.display='none';$('end').style.display='block';
+  const done=Q.map((q,i)=>({q,a:ans[i]})).filter(x=>x.a!==undefined);const good=done.filter(x=>x.q.opts[x.a].ok).length;const tot=done.length;
+  $('escore').innerHTML=`${good}<small> / ${tot}</small>`;
+  const r=tot?good/tot:0;
+  $('emsg').textContent=!tot?'Aucune question répondue.':r===1?'Parfait ! Tu maîtrises ces parties.':r>=.8?'Très bien ! Revois les quelques erreurs ci-dessous.':r>=.6?'C’est un bon début. Relis la théorie des parties les plus faibles et recommence.':'Courage ! Reprends la théorie et les exercices, puis refais le quiz.';
+  const by={};for(const x of done){const p=x.q.part;by[p]=by[p]||[0,0];by[p][1]++;if(x.q.opts[x.a].ok)by[p][0]++}
+  $('eparts').innerHTML=PARTS.filter(p=>by[p.id]).map(p=>{const[g,t]=by[p.id];return`<div class="prow"><span>${p.name}</span><span class="t"><i style="width:${g/t*100}%"></i></span><span class="v">${g} / ${t}</span></div>`}).join('');
+  const errs=done.filter(x=>!x.q.opts[x.a].ok);
+  $('etitle').textContent=errs.length?'À revoir':'Aucune erreur !';
+  $('eerr').innerHTML=errs.map(x=>`<div class="err"><p><b>${NAME[x.q.part]}</b> – ${x.q.q} ${x.q.x||''}</p><p class="you">Ta réponse : ${x.q.opts[x.a].h}</p><p class="good">Bonne réponse : ${x.q.opts.find(o=>o.ok).h}</p></div>`).join('');
+  $('redo').style.display=errs.length?'inline-block':'none';
+  $('redo').onclick=()=>start(errs.map(x=>({...x.q,opts:shuffle(x.q.opts)})));
+  window.scrollTo({top:0,behavior:'smooth'})}
+$('start').onclick=()=>{if(sel.size)start(make(sel,N))};
+$('again').onclick=()=>start(make(sel,N));
+$('back').onclick=()=>{$('end').style.display='none';$('setup').style.display='block';drawSetup()};
+drawSetup();
+}
+</script>
+</body>
+</html>

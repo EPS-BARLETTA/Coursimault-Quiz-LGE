@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="../assets/garde.js" data-classe="5C4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz chapitre 2 – Racines carrées et racines cubiques</title>
+<meta name="claude:search" content="Quiz de répétition de mathématiques sur les racines carrées et les racines cubiques, avec un écran de réglages où l’élève coche les thèmes et sous-thèmes à travailler et choisit le nombre de questions. Les questions à choix multiples sont générées au hasard, corrigées immédiatement avec une explication, puis un bilan par partie liste les erreurs et permet de les refaire.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Même présentation que le quiz du chapitre 4 de la 7C2 (modèle de tous les quiz). */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#0d1722);--paper:light-dark(#ffffff,#132131);--grid:light-dark(#dbe7f3,#1d3045);--ink:light-dark(#14202c,#e6eef6);--mute:light-dark(#566573,#9fb0c1);--blue:light-dark(#0070C0,#5ab4f5);--blue-soft:light-dark(#e3f0fa,#173553);--red:light-dark(#c62828,#ff7b72);--red-soft:light-dark(#fdecea,#3a1d1f);--green:light-dark(#1b7f3b,#5bd38a);--green-soft:light-dark(#e6f5ea,#173726);--line:light-dark(#c9d7e5,#2a4360)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:clamp(16px,4vw,40px) max(4vw,14px) 60px}
+.sheet{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18.9px 18.9px;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,36px);box-shadow:0 10px 30px -18px #0070c066}
+.m{white-space:nowrap;font-variant-numeric:lining-nums}
+.m .katex{font-size:1.12em}
+.qx .katex,.opt .katex{font-size:1.15em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;font-size:.95em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.fr>span{padding:0 .2em;line-height:1.25}
+.rt{display:inline-flex;align-items:stretch;vertical-align:middle}
+.rt>.ix{font-size:.55em;line-height:1;align-self:flex-start;margin-right:-.5em;margin-top:.1em}
+.rt>.rd{line-height:1;align-self:flex-end;margin-right:-1px}
+.rt>.in{border-top:1.5px solid currentColor;padding:.12em .1em 0 .12em;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+header h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0;color:var(--blue);text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+.tag{font-weight:600;font-size:14px;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:6px 14px;white-space:nowrap}
+</style>
+<header>
+  <div>
+    <h1>Quiz de répétition<br>Racines carrées et racines cubiques</h1>
+    <p>Chapitre 2 – choisis les thèmes et le nombre de questions, puis lance le quiz.</p>
+  </div>
+  <span class="tag">5C4 · 2026-2027</span>
+</header>
+
+<style>
+#setup h2,#end h2{font-size:20px;margin:0 0 10px}
+.grp+.grp{margin-top:18px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.gh h3{margin:0;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.gh h3 .sym{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-size:18px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:8px}
+.chip{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:44px}
+.chip .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:#fff;margin-top:1px}
+.chip b{display:block;font-weight:600;font-size:16px}
+.chip small{color:var(--mute);font-size:13.5px;line-height:1.35;display:block}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue-soft)}
+.chip[aria-pressed=true] .box{background:var(--blue);border-color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.quick{background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 4px;font-size:15px}
+.nums button{min-width:64px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-weight:600;font-size:18px}
+.nums button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.go{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-weight:600;font-size:18px;min-height:52px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:12px;padding:12px 22px;font-weight:600;min-height:48px}
+.hint{font-size:14.5px;color:var(--mute);margin:10px 0 0}
+.sep{height:22px}
+</style>
+<section id="setup" class="sheet">
+  <h2>1. Choisis les parties que tu souhaites tester</h2>
+  <div id="parts"></div>
+  <div class="row"><button class="quick" id="all">Tout cocher</button><button class="quick" id="none">Tout décocher</button></div>
+  <div class="sep"></div>
+  <h2>2. Choisis le nombre de questions</h2>
+  <div class="row nums" id="nums"></div>
+  <p class="hint">Les questions sont réparties entre les parties choisies et posées dans l’ordre du chapitre. Les nombres changent à chaque quiz : tu peux recommencer autant de fois que tu veux. Garde une feuille de brouillon à côté de toi pour faire les calculs.</p>
+  <div class="sep"></div>
+  <button class="go" id="start">Commencer le quiz</button>
+</section>
+
+<style>
+#quiz{display:none}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.part{font-size:14px;font-weight:600;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:5px 12px}
+.count{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--blue-soft);border-radius:999px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q{font-size:clamp(18px,3.2vw,21px);font-weight:500;line-height:1.6;margin:0 0 8px}
+.qx{font-size:clamp(22px,4.6vw,30px);text-align:center;margin:14px 0 6px;color:var(--ink)}
+.brou{font-size:14px;color:var(--mute);text-align:center;margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px;font-size:18px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;display:grid;place-items:center}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--green-soft)}
+.opt.ok .k{background:var(--green);color:#fff}
+.opt.ko{border-color:var(--red);background:var(--red-soft)}
+.opt.ko .k{background:var(--red);color:#fff}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;display:none;border-left:5px solid;line-height:1.75}
+.fb.ok{display:block;background:var(--green-soft);border-color:var(--green)}
+.fb.ko{display:block;background:var(--red-soft);border-color:var(--red)}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--green)}.fb.ko strong{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz" class="sheet" aria-live="polite">
+  <div class="top"><span class="part" id="qpart"></span><span class="count" id="qcount"></span></div>
+  <div class="bar"><i id="qbar"></i></div>
+  <div id="qbody"></div>
+  <div class="opts" id="qopts"></div>
+  <div class="fb" id="qfb"></div>
+  <div class="nav"><div class="row"><button class="quick" id="menu">← Retour au menu</button><button class="quick" id="quit">Arrêter et voir le bilan</button></div><button class="go" id="next" style="display:none">Question suivante</button></div>
+</section>
+
+<style>
+#end{display:none}
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.big{font-size:clamp(44px,10vw,68px);font-weight:700;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;color:var(--mute)}
+.msg{font-size:19px;font-weight:500;max-width:420px}
+.pb{display:grid;gap:10px;font-size:15px;margin:8px 0 22px}.prow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:4px 12px;align-items:center}
+.pb .t{height:12px;border-radius:999px;background:var(--blue-soft);overflow:hidden}
+.pb .t i{display:block;height:100%;background:var(--blue)}
+.pb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.err{border-top:1px solid var(--line);padding:12px 0;line-height:1.75}
+.err p{margin:0 0 4px}
+.err .you{color:var(--red)}.err .good{color:var(--green);font-weight:600}
+@media(max-width:560px){.prow{grid-template-columns:minmax(0,1fr) 4.2em}.prow .t{grid-column:1/-1;order:3}}
+</style>
+<section id="end" class="sheet">
+  <div class="score"><div class="big" id="escore"></div><div class="msg" id="emsg"></div></div>
+  <h2>Par partie</h2>
+  <div class="pb" id="eparts"></div>
+  <div class="row"><button class="go" data-act="again">Nouveau quiz</button><button class="ghost redo" data-act="redo">Refaire mes erreurs</button><button class="ghost" data-act="back">Retour au menu</button></div>
+  <div class="sep"></div>
+  <h2 id="etitle">À revoir</h2>
+  <div id="eerr"></div>
+  <div class="row" id="ebottom" style="margin-top:20px"><button class="go" data-act="again">Nouveau quiz</button><button class="ghost redo" data-act="redo">Refaire mes erreurs</button><button class="ghost" data-act="back">Retour au menu</button></div>
+</section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+/* ---------- utilitaires ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=id=>document.getElementById(id);
+const R=v=>Math.round(v*1e6)/1e6;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const p2=x=>x*x, p3=x=>x*x*x;
+const isqrt=n=>{let a=Math.round(Math.sqrt(n));while(a*a>n)a--;while((a+1)*(a+1)<=n)a++;return a};
+const icbrt=n=>{let a=Math.round(Math.cbrt(n));while(p3(a)>n)a--;while(p3(a+1)<=n)a++;return a};
+const isSq=n=>n>=0&&p2(isqrt(n))===n;
+const isCube=n=>p3(icbrt(Math.abs(n)))===Math.abs(n);
+/* écriture française : virgule, vrai signe moins, espace des milliers */
+function fmt(v){v=R(v);const neg=v<0;let [i,d]=String(Math.abs(v)).split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (neg?'−':'')+i+(d?','+d:'')}
+const TEX=typeof katex!=='undefined';
+/* écriture mathématique : éditeur d'équations KaTeX (repli en HTML simple si KaTeX ne charge pas) */
+function toTex(s){return String(s).replace(/<sup>(.*?)<\/sup>/g,'^{$1}').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/·/g,'\\cdot ').replace(/−/g,'-').replace(/…/g,'\\ldots ').replace(/≠/g,'\\neq ').replace(/≥/g,'\\geq ').replace(/(\d),(\d)/g,'$1{,}$2').replace(/(\d) (?=\d{3}(?!\d))/g,'$1\\,')}
+const M=s=>'<span class="m">'+(TEX?katex.renderToString(toTex(s),{throwOnError:false,output:'html'}):s)+'</span>';
+const FR=(a,b)=>TEX?`\\dfrac{${a}}{${b}}`:`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const F=(a,b)=>b===1?String(a):FR(a,b);
+const SQ=x=>TEX?`\\sqrt{${x}}`:`<span class="rt"><span class="rd">√</span><span class="in">${x}</span></span>`;
+const CB=x=>TEX?`\\sqrt[3]{${x}}`:`<span class="rt"><span class="ix">3</span><span class="rd">√</span><span class="in">${x}</span></span>`;
+const RAD=(i,x)=>i===3?CB(x):SQ(x);
+const NE='n’existe pas dans ℝ';
+/* n = c^i · r avec r le plus petit possible */
+function fact(n,i){let c=1,r=n;for(let p=2;Math.pow(p,i)<=r;p++){const q=Math.pow(p,i);while(r%q===0){r/=q;c*=p}}return[c,r]}
+/* terme c·√r (ou c·∛r) ; r = 1 donne l’entier c */
+function term(c,r,i=2){if(c===0)return'0';if(r===1)return fmt(c);const a=Math.abs(c);return(c<0?'−':'')+(a===1?'':fmt(a))+RAD(i,fmt(r))}
+/* somme de termes [c, r, i] */
+function sum(ts){ts=ts.filter(t=>t[0]!==0);if(!ts.length)return'0';return ts.map((t,k)=>k===0?term(t[0],t[1],t[2]):t[0]<0?' − '+term(-t[0],t[1],t[2]):' + '+term(t[0],t[1],t[2])).join('')}
+const lin=(A,B,r)=>sum([[A,1,2],[B,r,2]]);
+const co=k=>k===1?'':fmt(k);
+const sg=s=>s>0?' + ':' − ';
+const E=(lo,x)=>M(`${fmt(lo)} &lt; ${x} &lt; ${fmt(lo+1)}`);
+const SF2=[2,3,5,6,7,10,11,13,14,15];
+const CF3=[2,3,4,5,6,7,9,10];
+
+/* une question : énoncé, bonne réponse, 3 distracteurs distincts */
+function mkq(part,q,good,bad,o={}){
+  const seen=new Set([good]);const b=[];
+  for(const h of bad){if(h===null||h===undefined||seen.has(h))continue;seen.add(h);b.push(h);if(b.length===3)break}
+  if(b.length<3)return null;
+  const opts=shuffle([{h:good,ok:true},...b.map(h=>({h,ok:false}))]);
+  return{part,q,x:o.x||'',opts,why:o.why||'',brou:!!o.brou,long:!!o.long,key:part+(o.key||q+(o.x||''))}}
+/* distracteurs numériques : distincts, différents de la bonne réponse */
+function numOpts(good,cands,n=3){const s=new Set([R(good)]);const out=[];for(const c of cands){if(c===null||c===undefined||Number.isNaN(c))continue;const r=R(c);if(!s.has(r)){s.add(r);out.push(r)}if(out.length===n)break}
+  let k=1;while(out.length<n){for(const c of[good+k,good-k]){const r=R(c);if(!s.has(r)&&out.length<n){s.add(r);out.push(r)}}k++}return out}
+const NM=(good,cands)=>numOpts(good,cands).map(x=>M(fmt(x)));
+
+/* =========================================================
+   RACINES CARRÉES
+   ========================================================= */
+
+/* ---------- Carrés parfaits ---------- */
+function gRcCp(){const P='rc_cp',t=rnd(1,5);
+  if(t===1){const k=rnd(0,25);
+    return mkq(P,`Combien vaut ${M(SQ(k*k))} ?`,M(fmt(k)),NM(k,shuffle([k+1,k-1,2*k,R(k*k/2)])),{why:`${M(`${k}<sup>2</sup> = ${k*k}`)} et ${k} ≥ 0, donc ${M(SQ(k*k)+' = '+k)}.`,key:'a'+k})}
+  if(t===2){const k=rnd(4,25),q=k*k;
+    return mkq(P,`Quel est le carré de ${M(k)} ?`,M(fmt(q)),NM(q,shuffle([2*k,q+k,p2(k-1),p2(k+1)])),{why:`${M(`${k}<sup>2</sup> = ${k} · ${k} = ${fmt(q)}`)}.`,key:'b'+k})}
+  if(t===3){const k=rnd(4,25),q=k*k;
+    const bad=shuffle([q+1,q-1,q+k,2*q,q+2*k+2,q-k]).filter(x=>!isSq(x)).map(x=>M(fmt(x)));
+    return mkq(P,'Lequel de ces nombres est un carré parfait ?',M(fmt(q)),bad,{why:`${M(`${fmt(q)} = ${k}<sup>2</sup>`)} : c’est le carré d’un entier naturel. Les autres sont compris entre deux carrés parfaits consécutifs.`,key:'c'+k})}
+  if(t===4){let n;do{n=rnd(20,600)}while(isSq(n));const a=isqrt(n);
+    const ks=shuffle([...Array(22).keys()].map(i=>i+4)).slice(0,3);
+    return mkq(P,'Lequel de ces nombres n’est pas un carré parfait ?',M(fmt(n)),ks.map(k=>M(fmt(k*k))),{why:`${M(`${a*a} &lt; ${n} &lt; ${p2(a+1)}`)} : ${n} est compris entre deux carrés parfaits consécutifs. Les autres sont des carrés : ${ks.map(k=>M(`${k*k} = ${k}<sup>2</sup>`)).join(' ; ')}.`,key:'d'+n})}
+  const k=rnd(4,25),q=k*k;
+  return mkq(P,`Complète : ${M(SQ('…')+' = '+k)}`,M(fmt(q)),NM(q,shuffle([2*k,k,q+k,q-1])),{why:`${M(`${k}<sup>2</sup> = ${fmt(q)}`)} et ${k} ≥ 0, donc ${M(SQ(fmt(q))+' = '+k)}.`,key:'e'+k})}
+
+/* ---------- Calcul de racines carrées ---------- */
+function gRcDef(){const P='rc_def',t=rnd(1,7);
+  if(t===1){let k;do{k=rnd(2,15)}while(k%10===0);const sc=pick([10,100]);const v=R(k/sc),a=R(v*v);
+    return mkq(P,`Combien vaut ${M(SQ(fmt(a)))} ?`,M(fmt(v)),NM(v,shuffle([R(v*10),R(v/10),R(a/2),R(v+1/sc)])),{why:`${M(`${fmt(v)}<sup>2</sup> = ${fmt(a)}`)} et ${fmt(v)} ≥ 0. Autre méthode : ${M(SQ(fmt(a))+' = '+SQ(FR(k*k,fmt(sc*sc)))+' = '+FR(k,sc)+' = '+fmt(v))}.`,key:'a'+a})}
+  if(t===2){let a,b;do{a=rnd(1,20);b=rnd(2,20)}while(a===b||gcd(a,b)>1);
+    return mkq(P,`Combien vaut ${M(SQ(FR(a*a,b*b)))} ?`,M(FR(a,b)),[M(F(b,a)),M(FR(a*a,b)),M(FR(a,b*b))],{why:`${M(SQ(FR(a*a,b*b))+' = '+FR(SQ(a*a),SQ(b*b))+' = '+FR(a,b))}, car ${M(`${a}<sup>2</sup> = ${a*a}`)} et ${M(`${b}<sup>2</sup> = ${b*b}`)}.`,key:'b'+a+'/'+b})}
+  if(t===3){const k=rnd(2,12),v=rnd(1,3);const all=[M(fmt(k)),M(fmt(-k)),NE,M(fmt(k*k))];
+    if(v===1)return mkq(P,`Combien vaut ${M(SQ(`(−${k})<sup>2</sup>`))} ?`,all[0],[all[1],all[2],all[3]],{why:`Pour tout réel ${M('a')} : ${M(SQ('a<sup>2</sup>')+' = |a|')}. Donc ${M(SQ(`(−${k})<sup>2</sup>`)+` = |−${k}| = ${k}`)}. Une racine carrée n’est jamais négative.`,key:'c1'+k});
+    if(v===2)return mkq(P,`Combien vaut ${M(SQ(`−${k}<sup>2</sup>`))} ?`,all[2],[all[0],all[1],all[3]],{why:`Attention : ${M(`−${k}<sup>2</sup> = −${k*k} &lt; 0`)}. Le radicande est négatif, donc cette racine carrée n’existe pas. Ne pas confondre avec ${M(SQ(`(−${k})<sup>2</sup>`)+' = '+k)}.`,key:'c2'+k});
+    return mkq(P,`Combien vaut ${M('−'+SQ(k*k))} ?`,all[1],[all[0],all[2],all[3]],{why:`${M(SQ(k*k)+' = '+k)}, donc ${M('−'+SQ(k*k)+' = −'+k)}. Ici le signe « − » est devant le radical : l’expression existe.`,key:'c3'+k})}
+  if(t===4){let k;do{k=rnd(2,40)}while(isSq(k));
+    return mkq(P,`Combien vaut ${M('('+SQ(k)+')<sup>2</sup>')} ?`,M(fmt(k)),[M(fmt(k*k)),M(fmt(2*k)),M(SQ(2*k))],{why:`Pour tout réel positif ${M('a')} : ${M('('+SQ('a')+')<sup>2</sup> = a')}. Donc ${M('('+SQ(k)+')<sup>2</sup> = '+k)}.`,key:'d'+k})}
+  if(t===5){const v=rnd(1,3);
+    if(v===1){const k=rnd(2,20),a=k*k;return mkq(P,`Que vaut ${M('x')} si ${M(`x<sup>2</sup> = ${fmt(a)}`)} ?`,`${M('x = '+k)} ou ${M('x = −'+k)}`,[M('x = '+k),M('x = −'+k),'Il n’y a pas de solution'],{why:`Il existe deux nombres opposés dont le carré vaut ${fmt(a)} : ${M(`${k}<sup>2</sup> = ${fmt(a)}`)} et ${M(`(−${k})<sup>2</sup> = ${fmt(a)}`)}. Par contre ${M(SQ(fmt(a))+' = '+k)} seulement.`,long:true,key:'e1'+k})}
+    if(v===2){const k=rnd(2,12),a=k*k;return mkq(P,`Que vaut ${M('x')} si ${M(`x<sup>2</sup> = −${a}`)} ?`,'Il n’y a pas de solution dans ℝ',[`${M('x = '+k)} ou ${M('x = −'+k)}`,M('x = −'+k),M(`x = ${SQ('−'+a)}`)],{why:`Un carré n’est jamais négatif : aucun réel n’a pour carré ${M('−'+a)}.`,long:true,key:'e2'+k})}
+    let n;do{n=rnd(2,30)}while(isSq(n));
+    return mkq(P,`Que vaut ${M('x')} si ${M(`x<sup>2</sup> = ${n}`)} ?`,`${M('x = '+SQ(n))} ou ${M('x = −'+SQ(n))}`,[M('x = '+SQ(n)),'Il n’y a pas de solution',`${M('x = '+fmt(n/2))} ou ${M('x = −'+fmt(n/2))}`],{why:`${n} n’est pas un carré parfait, mais il existe deux nombres opposés dont le carré vaut ${n} : ${M(SQ(n))} et ${M('−'+SQ(n))}.`,long:true,key:'e3'+n})}
+  if(t===6){const m=rnd(2,8);const T=e=>M(`10<sup>${e}</sup>`);
+    return mkq(P,`Combien vaut ${M(SQ(`10<sup>${2*m}</sup>`))} ?`,T(m),[T(2*m),T(m+2),T(m-1),T(m+1)],{why:`${M(`(10<sup>${m}</sup>)<sup>2</sup> = 10<sup>${m} · 2</sup> = 10<sup>${2*m}</sup>`)}, donc ${M(SQ(`10<sup>${2*m}</sup>`)+` = 10<sup>${m}</sup>`)}.`,key:'f'+m})}
+  const k=rnd(2,12),a=k*k;
+  return mkq(P,'Laquelle de ces écritures n’existe pas dans ℝ ?',M(SQ('−'+a)),[M('−'+SQ(a)),M(SQ(`(−${k})<sup>2</sup>`)),M(CB('−'+p3(k)))],{why:`Un carré n’est jamais négatif, donc ${M(SQ('−'+a))} n’existe pas. Par contre ${M('−'+SQ(a)+' = −'+k)}, ${M(SQ(`(−${k})<sup>2</sup>`)+' = '+k)} et ${M(CB('−'+fmt(p3(k)))+' = −'+k)}.`,key:'g'+k})}
+
+/* ---------- Encadrer une racine carrée ---------- */
+function gRcEnc(){const P='rc_enc',t=rnd(1,3);
+  if(t===1){let n;do{n=rnd(2,400)}while(isSq(n));const a=isqrt(n),x=SQ(n);
+    return mkq(P,`Entre quels entiers consécutifs se trouve ${M(x)} ?`,E(a,x),shuffle([a-1,a+1,a+2,Math.floor(n/2)]).map(l=>E(l,x)),{why:`${M(`${a*a} &lt; ${n} &lt; ${p2(a+1)}`)} donc ${M(`${SQ(a*a)} &lt; ${x} &lt; ${SQ(p2(a+1))}`)}, c’est-à-dire ${E(a,x)}.`,key:'a'+n})}
+  const c=rnd(2,9),r=pick([2,3,5,6,7,10,11]),N=c*c*r,a=isqrt(N);
+  if(t===2){const x=term(c,r);
+    return mkq(P,`Entre quels entiers consécutifs se trouve ${M(x)} ?`,E(a,x),shuffle([a-1,a+1,c,c*r]).map(l=>E(l,x)),{why:`On élève au carré : ${M(`(${x})<sup>2</sup> = ${c}<sup>2</sup> · ${r} = ${N}`)}. Puis ${M(`${a*a} &lt; ${N} &lt; ${p2(a+1)}`)} donc ${E(a,x)}.`,brou:true,key:'b'+c+'r'+r})}
+  const x=term(-c,r);
+  return mkq(P,`Quel est l’encadrement correct de ${M(x)} ?`,E(-(a+1),x),[E(a,x),E(-a,x),E(-(a+2),x)],{why:`${M(`(${term(c,r)})<sup>2</sup> = ${N}`)} et ${M(`${a*a} &lt; ${N} &lt; ${p2(a+1)}`)}, donc ${E(a,term(c,r))}. En prenant les opposés, le sens des inégalités change : ${E(-(a+1),x)}.`,brou:true,key:'c'+c+'r'+r})}
+
+/* ---------- Calculs avec les propriétés ---------- */
+function gRcProp(){const P='rc_prop',t=rnd(1,5);
+  if(t===1){const r=pick([2,3,5,6,7,10]);let m,n;do{m=rnd(1,6);n=rnd(1,6)}while(m===n);const a=r*m*m,b=r*n*n,res=r*m*n;
+    return mkq(P,`Combien vaut ${M(SQ(a)+' · '+SQ(b))} ?`,M(fmt(res)),[M(SQ(a+b)),...NM(res,shuffle([a*b,2*res,a+b]))],{why:`${M(SQ('a')+' · '+SQ('b')+' = '+SQ('a · b'))} : ${M(SQ(a)+' · '+SQ(b)+' = '+SQ(`${a} · ${b}`)+' = '+SQ(fmt(a*b))+' = '+res)}.`,key:'a'+a+'.'+b})}
+  if(t===2){const b=pick([2,3,5,6,7]),k=rnd(2,9),a=b*k*k;
+    return mkq(P,`Combien vaut ${M(FR(SQ(a),SQ(b)))} ?`,M(fmt(k)),[M(SQ(a-b)),...NM(k,shuffle([k*k,k*b,k+1]))],{why:`${M(FR(SQ('a'),SQ('b'))+' = '+SQ(FR('a','b')))} : ${M(FR(SQ(a),SQ(b))+' = '+SQ(FR(a,b))+' = '+SQ(k*k)+' = '+k)}.`,key:'b'+a+'/'+b})}
+  if(t===3){const [p,q]=shuffle([2,3,4,5,6,7,8,9,10]).slice(0,2);
+    return mkq(P,`Combien vaut ${M(SQ(`${p*p} · ${q*q}`))} ?`,M(fmt(p*q)),NM(p*q,shuffle([p*p*q*q,p+q,2*p*q])),{why:`${M(SQ(`${p*p} · ${q*q}`)+' = '+SQ(p*p)+' · '+SQ(q*q)+` = ${p} · ${q} = ${p*q}`)}.`,key:'c'+p+'.'+q})}
+  if(t===4){const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[8,6,10],[9,12,15],[12,16,20],[15,8,17],[12,5,13]]);
+    if(Math.random()<.5)return mkq(P,`Combien vaut ${M(SQ(`${a*a} + ${b*b}`))} ?`,M(fmt(c)),NM(c,shuffle([a+b,c*c,a*b])),{why:`${M(SQ(`${a*a} + ${b*b}`)+' = '+SQ(c*c)+' = '+c)}. Attention : ${M(SQ(a*a)+' + '+SQ(b*b)+` = ${a} + ${b} = ${a+b}`)}. Il n’existe pas de règle pour la racine carrée d’une somme !`,key:'d'+a+'+'+b});
+    return mkq(P,`Combien vaut ${M(SQ(a*a)+' + '+SQ(b*b))} ?`,M(fmt(a+b)),[M(SQ(a*a+b*b)),...NM(a+b,shuffle([c,a*b,a*a+b*b]))],{why:`${M(SQ(a*a)+' + '+SQ(b*b)+` = ${a} + ${b} = ${a+b}`)}. Attention : ${M(SQ(`${a*a} + ${b*b}`)+' = '+SQ(c*c)+' = '+c)}, ce n’est pas la même chose !`,key:'e'+a+'+'+b})}
+  let x,y;do{x=rnd(3,20);y=rnd(2,15)}while(x<=y||isSq(x)||isSq(y));
+  const good=pick([M(SQ(x)+' · '+SQ(y)+' = '+SQ(fmt(x*y))),M(FR(SQ(x),SQ(y))+' = '+SQ(FR(x,y)))]);
+  return mkq(P,'Quelle égalité est vraie ?',good,shuffle([M(SQ(x)+' + '+SQ(y)+' = '+SQ(x+y)),M(SQ(x)+' − '+SQ(y)+' = '+SQ(x-y)),M(SQ(x)+' · '+SQ(y)+' = '+fmt(x*y)),M(SQ(`−${x}`)+' = −'+SQ(x))]),{why:`La racine carrée « passe » au produit et au quotient de nombres positifs. Il n’existe pas de règle pour la somme ni pour la différence : ${M(SQ(x)+' + '+SQ(y)+' ≠ '+SQ(x+y))}.`,long:true,key:'f'+x+'.'+y})}
+
+/* ---------- Simplification de racines carrées ---------- */
+function gRcSimp(){const P='rc_simp',t=rnd(1,4);
+  if(t===1){const c=rnd(2,12),r=pick(SF2),n=c*c*r;if(n>3000)return null;
+    const bad=[term(c*c,r),term(c+1,r),term(r,c)];const d=[2,3].find(d=>c%d===0&&c>d);if(d)bad.unshift(term(c/d,d*d*r));
+    return mkq(P,`Quelle est l’écriture irréductible de ${M(SQ(fmt(n)))} ?`,M(term(c,r)),bad.map(M),{why:`${M(SQ(fmt(n))+' = '+SQ(`${c*c} · ${r}`)+' = '+SQ(c*c)+' · '+SQ(r)+' = '+term(c,r))}${d?`. ${M(term(c/d,d*d*r))} est égal, mais pas irréductible : ${d*d*r} contient encore le carré parfait ${d*d}.`:'.'}${n>500?' Astuce : pour un grand radicande, décompose-le en produit de facteurs premiers.':''}`,brou:n>200,key:'a'+n})}
+  if(t===2){const k=rnd(2,6),c=rnd(2,6),r=pick([2,3,5,6,7]),n=c*c*r;
+    return mkq(P,`Quelle est l’écriture irréductible de ${M(k+SQ(n))} ?`,M(term(k*c,r)),[M(term(c,r)),M(term(k*c*c,r)),M(term(k+c,r)),M(term(k,c*r))],{why:`${M(k+SQ(n)+' = '+k+SQ(`${c*c} · ${r}`)+` = ${k} · ${c}`+SQ(r)+' = '+term(k*c,r))}. N’oublie pas de multiplier par le coefficient ${k} !`,key:'b'+k+'.'+n})}
+  if(t===3){const r=pick([2,3,5,6,7]),k=rnd(1,5),m=rnd(2,6);const others=shuffle([2,3,5,6,7,10,11].filter(x=>x!==r)).slice(0,3);
+    return mkq(P,`Quel terme est semblable à ${M(term(k,r))} ?`,M(SQ(m*m*r)),others.map(r2=>M(SQ(rnd(2,5)**2*r2))),{why:`${M(SQ(m*m*r)+' = '+SQ(`${m*m} · ${r}`)+' = '+term(m,r))} : même radicande ${r} après simplification, donc les termes sont semblables.`,key:'c'+k+'r'+r+'m'+m})}
+  const c=rnd(2,9),r=pick([2,3,5,6,7,10,11]);
+  const bad=shuffle([2,3,5,6,7]).slice(0,3).map(r2=>{const m=rnd(2,4);return M(term(rnd(2,9),m*m*r2))});
+  return mkq(P,'Lequel de ces termes est irréductible ?',M(term(c,r)),bad,{why:`${r} ne contient aucun carré parfait (autre que 1) : ${M(term(c,r))} est irréductible. Dans les autres, le radicande contient encore un carré parfait (4, 9 ou 16).`,key:'d'+c+'r'+r})}
+
+/* ---------- Simplification d’expressions ---------- */
+function gRcExpr(){const P='rc_expr',t=rnd(1,3);
+  if(t===1){const r=pick([2,3,5,6,7]);const ms=[0,1,2].map(()=>rnd(1,6));if(ms.filter(m=>m>1).length<2)return null;
+    const ks=[0,1,2].map(()=>pick([1,1,2,3,4,5])),ss=[1,pick([1,-1]),pick([1,-1])];
+    const disp=ks.map((k,i)=>(i===0?'':sg(ss[i]))+co(k)+SQ(ms[i]*ms[i]*r)).join('');
+    const S=f=>ks.reduce((s,k,i)=>s+f(k,i),0);const res=S((k,i)=>ss[i]*k*ms[i]);
+    const bad=[S((k,i)=>k*ms[i]),S((k,i)=>ss[i]*k*ms[i]*ms[i]),res-2*ss[2]*ks[2]*ms[2],S((k,i)=>ss[i]*k)].map(v=>M('A = '+term(v,r)));
+    const det=ks.map((k,i)=>ms[i]>1?M(co(k)+SQ(ms[i]*ms[i]*r)+' = '+term(k*ms[i],r)):'').filter(Boolean).join(' ; ');
+    return mkq(P,`Réduis ${M('A = '+disp)}.`,M('A = '+term(res,r)),bad,{why:`On simplifie chaque terme : ${det}. Puis on additionne les coefficients des termes semblables : ${M('A = '+sum(ks.map((k,i)=>[ss[i]*k*ms[i],r,2]))+' = '+term(res,r))}.`,brou:true,key:'a'+disp})}
+  if(t===2){const [r1,r2]=shuffle([2,3,5,7]).slice(0,2);const k1=rnd(1,5),k2=rnd(1,5),m=rnd(2,5),s=pick([1,-1]),k3=pick([1,1,2,3]),n=rnd(2,4);
+    const disp=term(k1,r1)+sg(s)+co(k2)+SQ(m*m*r1)+' + '+co(k3)+SQ(n*n*r2);const A=k1+s*k2*m,B=k3*n;
+    const L=x=>M('B = '+x);
+    return mkq(P,`Réduis ${M('B = '+disp)}.`,L(sum([[A,r1,2],[B,r2,2]])),[L(term(A+B,r1*r2)),L(sum([[k1+s*k2,r1,2],[k3,r2,2]])),L(sum([[k1-s*k2*m,r1,2],[B,r2,2]])),L(term(A+B,r1))],{why:`${M(co(k2)+SQ(m*m*r1)+' = '+term(k2*m,r1))} et ${M(co(k3)+SQ(n*n*r2)+' = '+term(B,r2))}. Donc ${M('B = '+sum([[k1,r1,2],[s*k2*m,r1,2],[B,r2,2]])+' = '+sum([[A,r1,2],[B,r2,2]]))}, irréductible car les radicandes ${r1} et ${r2} sont différents.`,brou:true,long:true,key:'b'+disp})}
+  const a=rnd(2,15),b=rnd(2,9),r=pick(SF2);
+  return mkq(P,`Quelle est la forme réduite de ${M(a+' + '+term(b,r))} ?`,`${M(a+' + '+term(b,r))} (déjà irréductible)`,[M(term(a+b,r)),M(term(a*b,r)),M(fmt(a+b))],{why:`${M(a+' + '+term(b,r)+' = '+a+' + '+b+' · '+SQ(r))} et la multiplication est prioritaire sur l’addition (Punkt vor Strich) : on ne peut rien regrouper. ${M(a+' + '+term(b,r)+' ≠ '+term(a+b,r))} !`,long:true,key:'c'+a+'.'+b+'.'+r})}
+
+/* ---------- Développement ---------- */
+function gRcDev(){const P='rc_dev',t=rnd(1,4);const r=pick([2,3,5,6,7,10,11]);
+  if(t===1){const a=rnd(1,9),b=rnd(1,5),s=pick([1,-1]);const ex=SQ(r)+`(${a}${sg(s)}${term(b,r)})`;
+    return mkq(P,`Développe et réduis ${M(ex)}.`,M(sum([[a,r,2],[s*b*r,1,2]])),[M(term(a+s*b,r)),M(sum([[a,r,2],[s*b,1,2]])),M(sum([[a*r,1,2],[s*b,r,2]])),M(sum([[a,r,2],[s*b*r,r,2]]))],{why:`${M(SQ(r)+' · '+a+sg(s)+SQ(r)+' · '+term(b,r)+' = '+term(a,r)+sg(s)+(b===1?'':b+' · ')+'('+SQ(r)+')<sup>2</sup> = '+term(a,r)+sg(s)+(b===1?'':b+' · ')+r+(b===1?'':' = '+sum([[a,r,2],[s*b*r,1,2]])))}.`,brou:true,key:'a'+ex})}
+  if(t===2){const a=rnd(1,6),s=pick([1,-1]);const ex=`(${a}${sg(s)}${SQ(r)})<sup>2</sup>`;
+    return mkq(P,`Développe et réduis ${M(ex)}.`,M(lin(a*a+r,s*2*a,r)),[M(fmt(a*a+r)),M(lin(a*a+r,s*a,r)),M(lin(a*a,s*2*a,r)),M(lin(a*a-r,s*2*a,r))],{why:`${M(`(a ${s>0?'+':'−'} b)<sup>2</sup> = a<sup>2</sup> ${s>0?'+':'−'} 2ab + b<sup>2</sup>`)} : ${M(`${a}<sup>2</sup>${sg(s)}2 · ${a} · ${SQ(r)} + (${SQ(r)})<sup>2</sup> = ${a*a}${sg(s)}${term(2*a,r)} + ${r} = ${lin(a*a+r,s*2*a,r)}`)}. N’oublie pas le double produit !`,brou:true,key:'b'+ex})}
+  if(t===3){let p,q;do{p=pick(SF2);q=pick(SF2)}while(p===q);const c=pick([1,1,2,3,5]);const v=q-c*c*p;
+    const ex=`(${term(c,p)} + ${SQ(q)})(${SQ(q)} − ${term(c,p)})`;
+    return mkq(P,`Développe et réduis ${M(ex)}.`,M(fmt(v)),NM(v,shuffle([q+c*c*p,-v,q-c*p,c*c*p+q-2])),{why:`C’est ${M('(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>')} avec ${M('a = '+SQ(q))} et ${M('b = '+term(c,p))} : ${M(`${q} − ${c===1?p:`${c*c} · ${p}`} = ${fmt(v)}`)}.`,brou:true,key:'c'+ex})}
+  const a=rnd(1,6),b=rnd(1,6);const ex=`(${SQ(r)} + ${a})(${SQ(r)} − ${b})`;
+  return mkq(P,`Développe et réduis ${M(ex)}.`,M(lin(r-a*b,a-b,r)),[M(lin(r-a*b,a+b,r)),M(lin(r+a*b,a-b,r)),M(lin(-a*b,a-b,r)),M(fmt(r-a*b))],{why:`Distributivité double : ${M(`(${SQ(r)})<sup>2</sup> − ${term(b,r)} + ${term(a,r)} − ${a*b} = ${r} − ${a*b}${a-b===0?'':sg(a-b)+term(Math.abs(a-b),r)} = ${lin(r-a*b,a-b,r)}`)}.`,brou:true,key:'d'+ex})}
+
+/* ---------- Rendre rationnel le dénominateur ---------- */
+function gRcDen(){const P='rc_den',t=rnd(1,4);
+  if(t===1){const k=rnd(1,12),c=pick([1,1,2,3,4,5]),r=pick([2,3,5,6,7,10,11]);const g=gcd(k,c*r),kn=k/g,dn=c*r/g;const good=F(term(kn,r),dn);
+    return mkq(P,`Rends rationnel le dénominateur de ${M(FR(k,term(c,r)))} et simplifie.`,M(good),[F(term(k,r),c),F(fmt(k),c*r),F(term(k,r),c*c*r),F(fmt(kn),dn),F(term(k,r),r)].map(M),{why:`On amplifie par ${M(SQ(r))} : ${M(FR(k,term(c,r))+' = '+FR(k+' · '+SQ(r),(c===1?'':c+' · ')+'('+SQ(r)+')<sup>2</sup>')+' = '+FR(term(k,r),c*r))}${g>1?` = ${M(good)}`:''}.`,brou:true,key:'a'+k+'/'+c+'r'+r})}
+  if(t===2){const c=pick([1,1,2,3]),r=pick([2,3,5,6,7,10]);const good=F(SQ(r),c*r);
+    return mkq(P,`Quelle est l’écriture sans radical au dénominateur de l’inverse de ${M(term(c,r))} ?`,M(good),[M('−'+term(c,r)),M(F(1,c*r)),M(term(c*r,r)),M(F(SQ(r),c))],{why:`L’inverse de ${M(term(c,r))} est ${M(FR(1,term(c,r)))}. On amplifie par ${M(SQ(r))} : ${M(FR(SQ(r),(c===1?'':c+' · ')+r)+(c===1?'':' = '+good))}. Ne pas confondre inverse et opposé (${M('−'+term(c,r))}) !`,key:'b'+c+'r'+r})}
+  if(t===3){let p,q;do{p=pick([2,3,5,7,11]);q=pick([2,3,5,7])}while(p===q);const a=rnd(1,9),b=rnd(2,9);const g=gcd(a,b*q);const good=F(term(a/g,p*q),b*q/g);
+    return mkq(P,`Rends rationnel le dénominateur de ${M(FR(term(a,p),term(b,q)))} et simplifie.`,M(good),[F(term(a,p*q),b),F(term(a,p),b*q),F(term(a,p*q),b*q*q),F(term(a/g,p+q),b*q/g)].map(M),{why:`On amplifie par ${M(SQ(q))} : ${M(FR(term(a,p)+' · '+SQ(q),b+' · ('+SQ(q)+')<sup>2</sup>')+' = '+FR(term(a,p*q),b*q))}${g>1?` = ${M(good)}`:''}.`,brou:true,key:'c'+a+p+'/'+b+q})}
+  let X,Y,d;
+  if(Math.random()<.5){const [p,q]=pick([[3,2],[5,3],[7,5],[6,5],[7,3],[5,2],[6,2],[11,7],[10,7],[7,2],[10,3]]);X=[1,p];Y=[1,q];d=p-q}
+  else{const [r,a]=pick([[5,2],[7,2],[10,3],[11,3],[6,2],[3,1],[2,1],[13,3],[11,2]]);X=[1,r];Y=[a,1];d=r-a*a}
+  const s=pick([1,-1]),k=pick([1,1,2,3,4,6]);const den=sum([[X[0],X[1],2],[s*Y[0],Y[1],2]]);
+  const g=gcd(k,d),kk=k/g,dd=d/g;const conj=(z,m)=>sum([[m*X[0],X[1],2],[-z*m*Y[0],Y[1],2]]);
+  const good=F(conj(s,kk),dd),d2=X[1]+Y[0]*Y[0]*Y[1];
+  const mid=k===1?conj(s,1):`${k}(${conj(s,1)})`;const mid2=F(mid,d);
+  return mkq(P,`Rends rationnel le dénominateur de ${M(FR(k,den))} et simplifie.`,M(good),[F(conj(-s,kk),dd),dd===1?F(conj(s,kk),d2):conj(s,kk),F(conj(s,k),d2),kk!==1?F(conj(s,1),dd):F(conj(-s,1),d2)].map(M),{why:`On amplifie par le binôme conjugué ${M(conj(s,1))} : le dénominateur devient ${M(`(${SQ(X[1])})<sup>2</sup> − ${Y[1]===1?Y[0]+'<sup>2</sup>':'('+SQ(Y[1])+')<sup>2</sup>'} = ${d}`)} (identité ${M('(a + b)(a − b) = a<sup>2</sup> − b<sup>2</sup>')}). Donc ${M(FR(k,den)+' = '+mid2)}${mid2!==good?` = ${M(good)}`:''}.`,brou:true,long:true,key:'d'+k+den})}
+
+/* =========================================================
+   RACINES CUBIQUES
+   ========================================================= */
+
+/* ---------- Cubes parfaits ---------- */
+function gCbCp(){const P='cb_cp',t=rnd(1,5);
+  if(t===1){const k=rnd(0,10),s=k===0?1:pick([1,1,-1]),v=s*k;
+    return mkq(P,`Combien vaut ${M(CB(fmt(p3(v))))} ?`,M(fmt(v)),NM(v,shuffle([-v,k*k,3*k,k+1])),{why:`${M(`${v<0?'('+fmt(v)+')':v}<sup>3</sup> = ${fmt(p3(v))}`)}, donc ${M(CB(fmt(p3(v)))+' = '+fmt(v))}.`,key:'a'+v})}
+  if(t===2){const k=rnd(2,10),q=p3(k);
+    return mkq(P,`Quel est le cube de ${M(k)} ?`,M(fmt(q)),NM(q,shuffle([3*k,k*k,p3(k+1),p3(k-1)])),{why:`${M(`${k}<sup>3</sup> = ${k} · ${k} · ${k} = ${fmt(q)}`)}. Attention : ${M(`${k}<sup>3</sup> ≠ 3 · ${k}`)} !`,key:'b'+k})}
+  if(t===3){const k=rnd(2,10),q=p3(k);const bad=shuffle([16,36,49,81,100,144,q+1,q-1,2*q,3*k*k]).filter(x=>!isCube(x)).map(x=>M(fmt(x)));
+    return mkq(P,'Lequel de ces nombres est un cube parfait ?',M(fmt(q)),bad,{why:`${M(`${fmt(q)} = ${k}<sup>3</sup>`)} : c’est le cube d’un entier naturel. Attention : 16, 36, 49, 81, 100 ou 144 sont des carrés parfaits, pas des cubes parfaits.`,key:'c'+k})}
+  if(t===4){let n;do{n=rnd(10,1000)}while(isCube(n));const a=icbrt(n);const ks=shuffle([2,3,4,5,6,7,8,9,10]).slice(0,3);
+    return mkq(P,'Lequel de ces nombres n’est pas un cube parfait ?',M(fmt(n)),ks.map(k=>M(fmt(p3(k)))),{why:`${M(`${fmt(p3(a))} &lt; ${fmt(n)} &lt; ${fmt(p3(a+1))}`)} : ${fmt(n)} est compris entre deux cubes parfaits consécutifs. Les autres sont des cubes : ${ks.map(k=>M(`${fmt(p3(k))} = ${k}<sup>3</sup>`)).join(' ; ')}.`,key:'d'+n})}
+  const k=rnd(2,10),s=pick([1,-1]),v=s*k,q=p3(v);
+  return mkq(P,`Complète : ${M(CB('…')+' = '+fmt(v))}`,M(fmt(q)),NM(q,shuffle([-q,3*v,v*k,p3(v+1)])),{why:`${M(`${v<0?'('+fmt(v)+')':v}<sup>3</sup> = ${fmt(q)}`)}, donc ${M(CB(fmt(q))+' = '+fmt(v))}.`,key:'e'+v})}
+
+/* ---------- Calcul de racines cubiques ---------- */
+function gCbDef(){const P='cb_def',t=rnd(1,6);
+  if(t===1){const k=pick([1,2,3,4,5,6,7,8,9,11,12]),s=pick([1,1,-1]),v=R(s*k/10),a=R(p3(v));
+    return mkq(P,`Combien vaut ${M(CB(fmt(a)))} ?`,M(fmt(v)),NM(v,shuffle([R(v/10),R(v*10),-v,R(v*v)])),{why:`${M(`${v<0?'('+fmt(v)+')':fmt(v)}<sup>3</sup> = ${fmt(a)}`)}, donc ${M(CB(fmt(a))+' = '+fmt(v))}. Astuce : ${M(`0,1<sup>3</sup> = 0,001`)}, le nombre de décimales est multiplié par 3.`,key:'a'+a})}
+  if(t===2){let a,b;do{a=rnd(1,10);b=rnd(2,10)}while(a===b||gcd(a,b)>1);const neg=Math.random()<.6;const out=neg&&Math.random()<.4;
+    const rad=(neg?'−':'')+FR(fmt(p3(a)),fmt(p3(b)));const ex=(out?'−':'')+CB(rad);const sgn=(neg?-1:1)*(out?-1:1);const g=(sgn<0?'−':'')+FR(a,b),o=(sgn<0?'':'−')+FR(a,b);
+    return mkq(P,`Combien vaut ${M(ex)} ?`,M(g),[M(o),M((sgn<0?'−':'')+F(b,a)),M((sgn<0?'−':'')+FR(a,b*b)),NE],{why:`${M(CB(rad)+' = '+(neg?'−':'')+FR(CB(fmt(p3(a))),CB(fmt(p3(b))))+' = '+(neg?'−':'')+FR(a,b))}${out?`, donc ${M(ex+' = −('+(neg?'−':'')+FR(a,b)+') = '+g)}`:''}.`,key:'b'+ex})}
+  if(t===3){const x=pick([2,3,4,5,6,7,9,10,11,12,13,15,17,20]),s=pick([1,-1]),v=s*x;
+    return mkq(P,`Combien vaut ${M('('+CB(fmt(v))+')<sup>3</sup>')} ?`,M(fmt(v)),[M(fmt(-v)),M(fmt(p3(v))),NE],{why:`Pour tout réel ${M('a')} : ${M('('+CB('a')+')<sup>3</sup> = a')}, même si ${M('a')} est négatif. Donc ${M('('+CB(fmt(v))+')<sup>3</sup> = '+fmt(v))}.`,key:'c'+v})}
+  if(t===4){const k=rnd(2,12);
+    return mkq(P,`Combien vaut ${M(CB(`(−${k})<sup>3</sup>`))} ?`,M('−'+k),[M(String(k)),M(fmt(-p3(k))),NE],{why:`Pour tout réel ${M('a')} : ${M(CB('a<sup>3</sup>')+' = a')}. Pas de valeur absolue avec la racine cubique, car le cube d’un nombre négatif est négatif : ${M(CB(`(−${k})<sup>3</sup>`)+' = −'+k)}. (Avec la racine carrée : ${M(SQ(`(−${k})<sup>2</sup>`)+' = '+k)}.)`,key:'d'+k})}
+  if(t===5){const k=rnd(2,10),q=fmt(p3(k)),m=rnd(2,12);
+    return mkq(P,'Laquelle de ces écritures n’existe pas dans ℝ ?',M(SQ('−'+fmt(m*m))),[M(CB('−'+q)),M('−'+CB('−'+q)),M('−'+SQ(fmt(m*m)))],{why:`Un carré n’est jamais négatif, donc ${M(SQ('−'+fmt(m*m)))} n’existe pas. La racine cubique existe pour tous les réels : ${M(CB('−'+q)+' = −'+k)} et ${M('−'+CB('−'+q)+' = '+k)}. Et ${M('−'+SQ(fmt(m*m))+' = −'+m)}.`,key:'e'+k+'.'+m})}
+  const k=rnd(2,10),q=fmt(p3(k));
+  return mkq(P,`Combien vaut ${M('−'+CB('−'+q))} ?`,M(String(k)),[M('−'+k),M(q),NE],{why:`${M(CB('−'+q)+' = −'+k)}, donc ${M('−'+CB('−'+q)+` = −(−${k}) = ${k}`)}.`,key:'f'+k})}
+
+/* ---------- Encadrer une racine cubique ---------- */
+function gCbEnc(){const P='cb_enc';
+  if(Math.random()<.55){let n;do{n=rnd(2,1500)}while(isCube(n));const neg=Math.random()<.45,a=icbrt(n);const lo=neg?-(a+1):a,x=CB(fmt(neg?-n:n));
+    return mkq(P,`Entre quels entiers consécutifs se trouve ${M(x)} ?`,E(lo,x),(neg?[a,-a,-(a+2)]:[a-1,a+1,a+2]).map(l=>E(l,x)),{why:neg?`${M(`${fmt(-p3(a+1))} &lt; ${fmt(-n)} &lt; ${fmt(-p3(a))}`)} donc ${M(`${CB(fmt(-p3(a+1)))} &lt; ${x} &lt; ${CB(fmt(-p3(a)))}`)}, c’est-à-dire ${E(lo,x)}. On encadre directement par les opposés de deux cubes parfaits consécutifs.`:`${M(`${fmt(p3(a))} &lt; ${fmt(n)} &lt; ${fmt(p3(a+1))}`)} donc ${M(`${CB(fmt(p3(a)))} &lt; ${x} &lt; ${CB(fmt(p3(a+1)))}`)}, c’est-à-dire ${E(lo,x)}.`,key:'a'+(neg?-n:n)})}
+  const c=pick([2,3,4,5,-2,-3,-4,-5]),r=pick(CF3),N=p3(c)*r;if(Math.abs(N)>1500||isCube(N))return null;const a=icbrt(Math.abs(N)),lo=N<0?-(a+1):a,x=term(c,r,3);
+  return mkq(P,`Entre quels entiers consécutifs se trouve ${M(x)} ?`,E(lo,x),(N<0?[a,-a,-(a+2)]:[a-1,a+1,c*r]).map(l=>E(l,x)),{why:`On fait entrer le coefficient sous le radical en l’élevant au cube : ${M(`${x} = ${CB(`${c<0?'('+fmt(c)+')':c}<sup>3</sup> · ${r}`)} = ${CB(fmt(N))}`)}. Puis ${M(N<0?`${fmt(-p3(a+1))} &lt; ${fmt(N)} &lt; ${fmt(-p3(a))}`:`${fmt(p3(a))} &lt; ${fmt(N)} &lt; ${fmt(p3(a+1))}`)}, donc ${E(lo,x)}.`,brou:true,key:'b'+c+'r'+r})}
+
+/* ---------- Calculs avec les propriétés (racines cubiques) ---------- */
+function gCbProp(){const P='cb_prop',t=rnd(1,4);
+  if(t===1){const k=rnd(2,10),K=p3(k);const ds=[];for(let a=2;a<K;a++)if(K%a===0&&!isCube(a)&&!isCube(K/a)&&a<=500&&K/a<=500)ds.push(a);if(!ds.length)return null;
+    const a=pick(ds),b=K/a,s=pick([1,1,-1]);const ex=CB(fmt(s*a))+' · '+CB(fmt(b));
+    return mkq(P,`Combien vaut ${M(ex)} ?`,M(fmt(s*k)),[M(CB(fmt(s*a+b))),...NM(s*k,shuffle([-s*k,s*k*k,s*(a*b)]))],{why:`${M(CB('a')+' · '+CB('b')+' = '+CB('a · b'))} : ${M(ex+' = '+CB(`${fmt(s*a)} · ${b}`)+' = '+CB(fmt(s*K))+' = '+fmt(s*k))}.`,key:'a'+ex})}
+  if(t===2){const b=pick([2,3,4,5,6]),k=rnd(2,6),a=b*p3(k);if(a>2000)return null;
+    return mkq(P,`Combien vaut ${M(FR(CB(fmt(a)),CB(b)))} ?`,M(String(k)),NM(k,shuffle([p3(k),k*b,k*k])),{why:`${M(FR(CB('a'),CB('b'))+' = '+CB(FR('a','b')))} : ${M(FR(CB(fmt(a)),CB(b))+' = '+CB(FR(fmt(a),b))+' = '+CB(p3(k))+' = '+k)}.`,key:'b'+a+'/'+b})}
+  if(t===3){let x,y;do{x=rnd(1,6);y=rnd(1,6)}while(x===y);
+    return mkq(P,`Combien vaut ${M(CB(p3(x))+' + '+CB(p3(y)))} ?`,M(String(x+y)),[M(CB(p3(x)+p3(y))),...NM(x+y,shuffle([x*y,p3(x+y),p3(x)+p3(y)]))],{why:`${M(CB(p3(x))+' + '+CB(p3(y))+` = ${x} + ${y} = ${x+y}`)}. Attention : ${M(CB(`${p3(x)} + ${p3(y)}`)+' = '+CB(p3(x)+p3(y))+' ≠ '+(x+y))}. Il n’existe pas de règle pour la racine cubique d’une somme !`,key:'c'+x+'+'+y})}
+  let x,y;do{x=rnd(3,20);y=rnd(2,15)}while(x<=y||isCube(x)||isCube(y));
+  const good=pick([M(CB('−'+x)+' = −'+CB(x)),M(CB(x)+' · '+CB(y)+' = '+CB(x*y)),M(FR(CB(x),CB(y))+' = '+CB(FR(x,y)))]);
+  return mkq(P,'Quelle égalité est vraie ?',good,shuffle([M(CB(x)+' + '+CB(y)+' = '+CB(x+y)),M(CB(x)+' − '+CB(y)+' = '+CB(x-y)),M(SQ('−'+x)+' = −'+SQ(x)),M(CB(x)+' · '+CB(y)+' = '+CB(x+y))]),{why:`La racine cubique « passe » au produit, au quotient et à l’opposé : ${M(CB('−a')+' = −'+CB('a'))}. Il n’existe pas de règle pour la somme ni pour la différence. Et ${M(SQ('−'+x))} n’existe pas !`,long:true,key:'d'+x+'.'+y})}
+
+/* ---------- Simplification de racines cubiques ---------- */
+function gCbSimp(){const P='cb_simp',t=rnd(1,4);
+  if(t===1){const c=rnd(2,6),r=pick([2,3,4,5,6,7,9,10]),s=pick([1,1,-1]),n=p3(c)*r;if(n>3500)return null;
+    const bad=[term(-s*c,r,3),term(s*c,r,2),term(s*c*c,r,3),term(s*(c+1),r,3)];
+    if(s>0){const [c2,r2]=fact(n,2);if(c2>1)bad.unshift(term(c2,r2,2))}
+    if(c===4||c===6)bad.unshift(term(s*c/2,8*r,3));
+    return mkq(P,`Quelle est l’écriture irréductible de ${M(CB(fmt(s*n)))} ?`,M(term(s*c,r,3)),bad.map(M),{why:`${s<0?'On sort d’abord le signe « − » : ':''}${M(CB(fmt(s*n))+' = '+(s<0?'−':'')+CB(`${p3(c)} · ${r}`)+' = '+(s<0?'−':'')+CB(p3(c))+' · '+CB(r)+' = '+term(s*c,r,3))}, car ${M(`${c}<sup>3</sup> = ${p3(c)}`)}. On cherche un cube parfait (8, 27, 64, 125, 216…), pas un carré parfait !${n>500?' Astuce : décompose le radicande en facteurs premiers et regroupe-les par paquets de trois.':''}`,brou:n>200,key:'a'+s*n})}
+  if(t===2){const k=rnd(2,4),c=rnd(2,5),r=pick([2,3,4,5]),s=pick([1,-1]),n=p3(c)*r;
+    return mkq(P,`Quelle est l’écriture irréductible de ${M(k+CB(fmt(s*n)))} ?`,M(term(s*k*c,r,3)),[M(term(-s*k*c,r,3)),M(term(s*c,r,3)),M(term(s*k*c*c,r,3)),M(term(s*(k+c),r,3))],{why:`${M(k+CB(fmt(s*n))+' = '+(s<0?'−':'')+k+CB(`${p3(c)} · ${r}`)+' = '+(s<0?'−':'')+`${k} · ${c}`+CB(r)+' = '+term(s*k*c,r,3))}. N’oublie ni le coefficient ${k}, ni le signe !`,key:'b'+k+'.'+s*n})}
+  if(t===3){const r=pick([2,3,4,5]),k=rnd(1,5),m=rnd(2,4);const others=shuffle([2,3,4,5,6,7].filter(x=>x!==r)).slice(0,2);
+    return mkq(P,`Quel terme est semblable à ${M(term(k,r,3))} ?`,M(CB(fmt(p3(m)*r))),[M(term(k,r,2)),...others.map(r2=>M(CB(fmt(p3(rnd(2,4))*r2))))],{why:`${M(CB(fmt(p3(m)*r))+' = '+CB(`${p3(m)} · ${r}`)+' = '+term(m,r,3))} : même radicande ${r} après simplification. Attention : ${M(term(k,r,2))} n’est pas semblable à ${M(term(k,r,3))}, ce ne sont pas les mêmes racines !`,key:'c'+k+'r'+r+'m'+m})}
+  const c=rnd(2,9),r=pick([2,3,4,5,6,7,9]);
+  const bad=shuffle([2,3,4,5]).slice(0,3).map(r2=>M(term(rnd(2,9),p3(pick([2,3]))*r2,3)));
+  return mkq(P,'Lequel de ces termes est irréductible ?',M(term(c,r,3)),bad,{why:`${r} ne contient aucun cube parfait (autre que 1) : ${M(term(c,r,3))} est irréductible. Dans les autres, le radicande contient encore le cube parfait 8 ou 27.`,key:'d'+c+'r'+r})}
+
+/* ---------- Simplification d’expressions (racines cubiques) ---------- */
+function gCbExpr(){const P='cb_expr',t=rnd(1,3);
+  if(t===1){const r=pick([2,3,4,5]);const ms=[0,1,2].map(()=>rnd(1,4));if(ms.filter(m=>m>1).length<2)return null;
+    const ks=[0,1,2].map(()=>pick([1,1,2,3])),ss=[1,pick([1,-1]),pick([1,-1])],is=[0,1,2].map(()=>pick([1,1,-1]));
+    const disp=ks.map((k,i)=>(i===0?'':sg(ss[i]))+co(k)+CB(fmt(is[i]*p3(ms[i])*r))).join('');
+    const S=f=>ks.reduce((s,k,i)=>s+f(k,i),0);const res=S((k,i)=>ss[i]*is[i]*k*ms[i]);
+    const bad=[S((k,i)=>ss[i]*k*ms[i]),S((k,i)=>ss[i]*is[i]*k*ms[i]*ms[i]),res-2*ss[2]*is[2]*ks[2]*ms[2],S((k,i)=>k*ms[i])];
+    const det=ks.map((k,i)=>M(co(k)+CB(fmt(is[i]*p3(ms[i])*r))+' = '+term(is[i]*k*ms[i],r,3))).join(' ; ');
+    return mkq(P,`Réduis ${M('A = '+disp)}.`,M('A = '+term(res,r,3)),bad.map(v=>M('A = '+term(v,r,3))),{why:`On simplifie chaque terme (et on sort les signes « − » des radicaux) : ${det}. Puis on additionne les coefficients : ${M('A = '+sum(ks.map((k,i)=>[ss[i]*is[i]*k*ms[i],r,3]))+' = '+term(res,r,3))}.`,brou:true,long:true,key:'a'+disp})}
+  const a=rnd(2,12),b=rnd(2,9),r=pick(CF3);
+  if(t===2)return mkq(P,`Quelle est la forme réduite de ${M(a+' + '+term(b,r,3))} ?`,`${M(a+' + '+term(b,r,3))} (déjà irréductible)`,[M(term(a+b,r,3)),M(term(a*b,r,3)),M(fmt(a+b))],{why:`${M(a+' + '+term(b,r,3)+' = '+a+' + '+b+' · '+CB(r))} et la multiplication est prioritaire sur l’addition (Punkt vor Strich). ${M(a+' + '+term(b,r,3)+' ≠ '+term(a+b,r,3))} !`,long:true,key:'b'+a+'.'+b+'.'+r});
+  return mkq(P,`Quelle est la forme réduite de ${M(term(a,r,3)+' + '+term(b,r,2))} ?`,'Elle est déjà réduite : ce ne sont pas des termes semblables',[M(term(a+b,r,3)),M(term(a+b,r,2)),M(term(a*b,r,3))],{why:`${M(CB(r))} et ${M(SQ(r))} ne sont pas les mêmes racines : ce ne sont pas des termes semblables, on ne peut pas additionner leurs coefficients.`,long:true,key:'c'+a+'.'+b+'.'+r})}
+
+/* ---------- parties ---------- */
+const GROUPS=[{id:'rc',name:'Racines carrées',sym:'√'},{id:'cb',name:'Racines cubiques',sym:'∛'}];
+const PARTS=[
+ {id:'rc_cp',grp:'rc',name:'Carrés parfaits',d:'les 25 premiers carrés parfaits et leurs racines',g:gRcCp},
+ {id:'rc_def',grp:'rc',name:'Calcul de racines carrées',d:'définition, décimaux, fractions, √a² = |a|, (√a)² = a, x² = a',g:gRcDef},
+ {id:'rc_enc',grp:'rc',name:'Encadrement',d:'√n et a√b entre deux entiers consécutifs',g:gRcEnc},
+ {id:'rc_prop',grp:'rc',name:'Calculs avec les propriétés',d:'racine d’un produit, d’un quotient, piège de la somme',g:gRcProp},
+ {id:'rc_simp',grp:'rc',name:'Simplification de racines',d:'écriture irréductible a√b, termes semblables',g:gRcSimp},
+ {id:'rc_expr',grp:'rc',name:'Simplification d’expressions',d:'réduire des sommes de termes semblables',g:gRcExpr},
+ {id:'rc_dev',grp:'rc',name:'Développement',d:'distributivité simple, double, identités remarquables',g:gRcDev},
+ {id:'rc_den',grp:'rc',name:'Rendre rationnel le dénominateur',d:'amplifier par √b ou par le binôme conjugué',g:gRcDen},
+ {id:'cb_cp',grp:'cb',name:'Cubes parfaits',d:'les 11 premiers cubes parfaits et leurs opposés',g:gCbCp},
+ {id:'cb_def',grp:'cb',name:'Calcul de racines cubiques',d:'nombres négatifs, décimaux, fractions, (∛a)³ et ∛(a³)',g:gCbDef},
+ {id:'cb_enc',grp:'cb',name:'Encadrement',d:'∛n et a∛b entre deux entiers consécutifs',g:gCbEnc},
+ {id:'cb_prop',grp:'cb',name:'Calculs avec les propriétés',d:'produit, quotient, opposé, piège de la somme',g:gCbProp},
+ {id:'cb_simp',grp:'cb',name:'Simplification de racines',d:'écriture irréductible a∛b, termes semblables',g:gCbSimp},
+ {id:'cb_expr',grp:'cb',name:'Simplification d’expressions',d:'réduire des sommes de termes semblables',g:gCbExpr}];
+const GNAME=Object.fromEntries(GROUPS.map(g=>[g.id,g.name]));
+const NAME=Object.fromEntries(PARTS.map(p=>[p.id,GNAME[p.grp]+' – '+p.name]));
+let sel=new Set(PARTS.map(p=>p.id)),NQ=20;
+try{const s=JSON.parse(localStorage.getItem('q5c4ch2')||'null');if(s){sel=new Set(s.sel.filter(x=>NAME[x]));NQ=s.N||20}}catch(e){}
+const save=()=>{try{localStorage.setItem('q5c4ch2',JSON.stringify({sel:[...sel],N:NQ}))}catch(e){}};
+
+function drawSetup(){
+  $('parts').innerHTML=GROUPS.map(g=>{const ps=PARTS.filter(p=>p.grp===g.id);const full=ps.every(p=>sel.has(p.id));
+    return `<div class="grp"><div class="gh"><h3><span class="sym" aria-hidden="true">${g.sym}</span>${g.name}</h3><button class="quick" data-g="${g.id}">${full?'Décocher':'Cocher'} tout ce thème</button></div><div class="parts">`+
+    ps.map(p=>`<button class="chip" data-p="${p.id}" aria-pressed="${sel.has(p.id)}"><span class="box">✓</span><span><b>${p.name}</b><small>${p.d}</small></span></button>`).join('')+'</div></div>'}).join('');
+  $('nums').innerHTML=[10,20,30,40].map(n=>`<button data-n="${n}" aria-pressed="${n===NQ}">${n}</button>`).join('');
+  $('start').disabled=!sel.size}
+$('parts').addEventListener('click',e=>{
+  const g=e.target.closest('[data-g]');
+  if(g){const ps=PARTS.filter(p=>p.grp===g.dataset.g);const full=ps.every(p=>sel.has(p.id));ps.forEach(p=>full?sel.delete(p.id):sel.add(p.id));save();drawSetup();return}
+  const b=e.target.closest('[data-p]');if(!b)return;const id=b.dataset.p;sel.has(id)?sel.delete(id):sel.add(id);save();drawSetup()});
+$('nums').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;NQ=+b.dataset.n;save();drawSetup()});
+$('all').onclick=()=>{sel=new Set(PARTS.map(p=>p.id));save();drawSetup()};
+$('none').onclick=()=>{sel.clear();save();drawSetup()};
+
+/* ---------- déroulement ---------- */
+let Q=[],cur=0,ans=[];
+function make(parts,n){
+  const ps=PARTS.filter(p=>parts.has(p.id));const extra=new Set(shuffle(ps.map((p,i)=>i)).slice(0,n%ps.length));
+  const per=ps.map((p,i)=>Math.floor(n/ps.length)+(extra.has(i)?1:0));
+  const out=[];const keys=new Set();
+  ps.forEach((p,i)=>{let got=0,tries=0;while(got<per[i]&&tries<400){tries++;let q=null;try{q=p.g()}catch(e){q=null}
+    if(!q||keys.has(q.key))continue;keys.add(q.key);out.push(q);got++}});
+  return out}
+function start(list){Q=list;cur=0;ans=[];$('setup').style.display='none';$('end').style.display='none';$('quiz').style.display='block';show();window.scrollTo({top:0,behavior:'smooth'})}
+function show(){
+  const q=Q[cur];$('qpart').textContent=NAME[q.part];$('qcount').textContent=`Question ${cur+1} / ${Q.length}`;
+  $('qbar').style.width=(cur/Q.length*100)+'%';
+  $('qbody').innerHTML=`<p class="q">${q.q}</p>`+(q.x?`<div class="qx">${q.x}</div>`:'')+(q.brou?'<p class="brou">Aide-toi de ta feuille de brouillon, puis choisis la bonne réponse.</p>':'');
+  const long=q.long||q.opts.some(o=>o.h.replace(/<span class="katex-mathml">.*?<\/span>/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,'').length>34);
+  $('qopts').className='opts'+(long?' long':'');
+  $('qopts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${o.h}</span></button>`).join('');
+  $('qfb').className='fb';$('qfb').innerHTML='';$('next').style.display='none'}
+function choose(i){
+  const q=Q[cur];if(ans[cur]!==undefined||i>=q.opts.length)return;ans[cur]=i;const ok=q.opts[i].ok;
+  [...$('qopts').children].forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===i)b.classList.add('ko')});
+  const good=q.opts.find(o=>o.ok).h;
+  let h=ok?`<strong>Bravo, c’est juste !</strong>`:`<strong>Pas tout à fait…</strong>La bonne réponse est : ${good}`;
+  if(q.why)h+=`<div style="margin-top:6px">${q.why}</div>`;
+  $('qfb').className='fb '+(ok?'ok':'ko');$('qfb').innerHTML=h;
+  $('next').textContent=cur+1<Q.length?'Question suivante':'Voir mon bilan';$('next').style.display='inline-block';$('next').focus({preventScroll:true})}
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)choose(+b.dataset.i)});
+$('next').onclick=()=>{cur++;cur<Q.length?show():end()};
+$('quit').onclick=()=>end();
+document.addEventListener('keydown',e=>{if($('quiz').style.display!=='block')return;const k='1234abcd'.indexOf(e.key.toLowerCase());
+  if(k>=0&&ans[cur]===undefined){choose(k%4);e.preventDefault()}else if(e.key==='Enter'&&ans[cur]!==undefined&&document.activeElement!==$('next')){$('next').click()}});
+function end(){
+  $('quiz').style.display='none';$('end').style.display='block';
+  const done=Q.map((q,i)=>({q,a:ans[i]})).filter(x=>x.a!==undefined);const good=done.filter(x=>x.q.opts[x.a].ok).length;const tot=done.length;
+  $('escore').innerHTML=`${good}<small> / ${tot}</small>`;
+  const r=tot?good/tot:0;
+  $('emsg').textContent=!tot?'Aucune question répondue.':r===1?'Parfait ! Tu maîtrises ces parties.':r>=.8?'Très bien ! Revois les quelques erreurs ci-dessous.':r>=.6?'C’est un bon début. Relis la théorie des parties les plus faibles et recommence.':'Courage ! Reprends la théorie et les exercices, puis refais le quiz.';
+  const by={};for(const x of done){const p=x.q.part;by[p]=by[p]||[0,0];by[p][1]++;if(x.q.opts[x.a].ok)by[p][0]++}
+  $('eparts').innerHTML=PARTS.filter(p=>by[p.id]).map(p=>{const[g,t]=by[p.id];return`<div class="prow"><span>${NAME[p.id]}</span><span class="t"><i style="width:${g/t*100}%"></i></span><span class="v">${g} / ${t}</span></div>`}).join('');
+  const errs=done.filter(x=>!x.q.opts[x.a].ok);
+  $('etitle').textContent=errs.length?'À revoir':'Aucune erreur !';
+  $('eerr').innerHTML=errs.map(x=>`<div class="err"><p><b>${NAME[x.q.part]}</b> – ${x.q.q}</p>${x.q.x?`<div>${x.q.x}</div>`:''}<p class="you">Ta réponse : ${x.q.opts[x.a].h}</p><p class="good">Bonne réponse : ${x.q.opts.find(o=>o.ok).h}</p></div>`).join('');
+  document.querySelectorAll('#end .redo').forEach(b=>b.style.display=errs.length?'inline-block':'none');
+  $('ebottom').style.display=errs.length>2?'flex':'none';
+  redoList=()=>start(errs.map(x=>({...x.q,opts:shuffle(x.q.opts)})));
+  window.scrollTo({top:0,behavior:'smooth'})}
+$('start').onclick=()=>{if(sel.size)start(make(sel,NQ))};
+let redoList=()=>{};
+const toMenu=()=>{$('quiz').style.display='none';$('end').style.display='none';$('setup').style.display='block';drawSetup();window.scrollTo({top:0,behavior:'smooth'})};
+$('end').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='again')start(make(sel,NQ));else if(a==='redo')redoList();else toMenu()});
+$('menu').onclick=toMenu;
+drawSetup();
+/* pour les tests automatiques */
+window.__gen=Object.fromEntries(PARTS.map(p=>[p.id,p.g]));
+}
+</script>
+</body>
+</html>
