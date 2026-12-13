@@ -117,7 +117,8 @@
     app.innerHTML = entete('<button class="link" id="lock">Verrouiller cet appareil</button>') +
       '<div class="ouvert ' + coul + (premiereFois ? ' arrive' : '') + '">' +
         '<div class="pg pg-g"><div class="pg-k">Sommaire</div><div class="etiq-mini">Mathématiques · <b>' + esc(cl.id) + '</b></div>' +
-          '<p class="pg-aide">Choisis un chapitre, puis le QCM que tu veux faire.</p><nav class="inters" aria-label="Chapitres">' + sommaire + '</nav></div>' +
+          '<p class="pg-aide">Choisis un chapitre, puis le QCM que tu veux faire.</p><nav class="inters' + (cl.chapitres.length > 5 ? ' compact' : '') + '" id="inters" aria-label="Chapitres">' + sommaire + '</nav>' +
+          (cl.chapitres.length > 5 ? '<p class="plus-ch">' + cl.chapitres.length + ' chapitres · fais défiler le sommaire</p>' : '') + '</div>' +
         '<div class="spirale" aria-hidden="true"><i></i><i></i><i></i></div>' +
         '<div class="pg pg-d"><div id="pd" class="pd" aria-live="polite"></div></div>' +
         '<div class="couv-o" aria-hidden="true"><span class="etiq-o"><span>Mathématiques</span><b>' + esc(cl.id) + '</b><span>Niveau ' + esc(cl.niveau) + '</span></span></div>' +
@@ -126,6 +127,11 @@
     setTimeout(function () { var o = app.querySelector('.ouvert.arrive'); if (o) o.classList.remove('arrive'); }, 2300);
     LGElogo.remplir();
     pageDroite(chActif, false);
+    // sommaire long : fondu en bas tant qu'il reste des chapitres, et chapitre actif visible
+    var nav = document.getElementById('inters');
+    var majDefile = function () { var d = nav.scrollHeight > nav.clientHeight + 2; nav.classList.toggle('defile', d); nav.classList.toggle('fin', d && nav.scrollTop + nav.clientHeight >= nav.scrollHeight - 4); var p = app.querySelector('.plus-ch'); if (p) p.hidden = !d; };
+    nav.addEventListener('scroll', majDefile); window.addEventListener('resize', majDefile); majDefile();
+    var act = nav.querySelector('.actif'); if (act && act.offsetTop > nav.clientHeight - 60) nav.scrollTop = act.offsetTop - 40;
     document.getElementById('lock').onclick = function () { premiereFois = true; LGE.fermer(); verrou(); };
     [].forEach.call(app.querySelectorAll('.inter'), function (b) {
       b.onclick = function () {
