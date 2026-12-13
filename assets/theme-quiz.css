@@ -1,0 +1,25 @@
+/* Couleurs du logo LGE appliquées aux quiz (chargé par garde.js).
+   Les sélecteurs « html:root:root » passent devant les couleurs d'origine des quiz.
+   Le vert de correction (juste) et le rouge (faux) ne changent pas. */
+html:root:root,html:root:root:not([data-theme]){
+  --blue:light-dark(#221e20,#eef0ec);--blue-soft:light-dark(#edf6e7,#23301e);
+  --accent:light-dark(#221e20,#eef0ec);--accent-soft:light-dark(#edf6e7,#23301e);--soft:light-dark(#edf6e7,#23301e);
+  --bg:light-dark(#f6f8f2,#131612);--paper:light-dark(#ffffff,#1b1f1a);--card:light-dark(#ffffff,#1b1f1a);
+  --grid:light-dark(#e6ede0,#252b23);--line:light-dark(#d9e1d3,#343c31);
+  --ink:light-dark(#221e20,#eef0ec);--mute:light-dark(#5d6560,#a7ada4);--muted:light-dark(#5d6560,#a7ada4)
+}
+/* titres : le vert du logo */
+html body header h1{color:light-dark(#221e20,#eef0ec)}
+html body .kicker,html body .tag,html body .part{color:light-dark(#3f8a26,#8fd06d)}
+/* boutons principaux en noir, texte lisible en mode sombre */
+html body .go,html body .btn,html body .nums button[aria-pressed=true]{color:light-dark(#fff,#131612)}
+html body .chip[aria-pressed=true] .box{color:light-dark(#fff,#131612)}
+/* pastilles de numéro et barre de progression : vert du logo */
+html body .num,html body .opt .k{background:light-dark(#e3f1da,#23301e);color:light-dark(#2f6d1b,#8fd06d)}
+html body .bar>span,html body .bar i{background:#68bb44}
+html body .sheet{box-shadow:0 10px 30px -18px #221e2040}
+/* courbes du chapitre fonctions : vert foncé pour rester distinctes des axes */
+html body .plot .crv:not(.dash){stroke:light-dark(#3f8a26,#8fd06d)}
+html body .plot .pp{fill:light-dark(#3f8a26,#8fd06d)}
+html body .plot .pv{stroke:light-dark(#3f8a26,#8fd06d)}
+html body .tv td.ar{color:light-dark(#3f8a26,#8fd06d)}

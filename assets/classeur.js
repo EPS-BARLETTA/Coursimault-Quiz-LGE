@@ -14,7 +14,8 @@
   var retour = params.get('retour');
 
   var entete = function (droite) {
-    return '<header class="top"><div><div class="kicker">Mathématiques · ' + esc(C.ecole) + ' · ' + esc(C.annee) + '</div>' +
+    return '<a class="marque" href="../index.html"><img src="../assets/logo-lge.svg" alt="Logo LGE">Quiz maths · Madame Coursimault</a>' +
+      '<header class="top"><div><div class="kicker">Mathématiques · ' + esc(C.ecole) + ' · ' + esc(C.annee) + '</div>' +
       '<h1>Classeur <em>' + esc(cl.id) + '</em></h1>' +
       '<p class="sub">Les quiz de répétition de ta classe, rangés par chapitre. Réponds, lis la correction, recommence autant que tu veux.</p></div>' +
       (droite || '') + '</header>';
@@ -101,7 +102,7 @@
     if (!vue) {
       vue = document.createElement('div');
       vue.className = 'lecteur';
-      vue.innerHTML = '<nav class="lecteur-barre" aria-label="Navigation du classeur"><button type="button" id="ret">← Classeur ' + esc(cl.id) + '</button><span id="lt"></span></nav>';
+      vue.innerHTML = '<nav class="lecteur-barre" aria-label="Navigation du classeur"><div class="gauche"><img src="../assets/logo-lge.svg" alt="LGE"><button type="button" id="ret">← Classeur ' + esc(cl.id) + '</button></div><span id="lt"></span></nav>';
       document.body.appendChild(vue);
       vue.querySelector('#ret').onclick = function () {
         fermerQuiz();
