@@ -19,7 +19,7 @@
       '<p class="sub">Les quiz de répétition de ta classe, rangés par chapitre. Réponds, lis la correction, recommence autant que tu veux.</p></div>' +
       (droite || '') + '</header>';
   };
-  var pied = '<footer>' + esc(C.prof) + ' · ' + esc(C.ecole) + ' · ' + esc(C.annee) + ' · <a href="../index.html">Toutes les classes</a></footer>';
+  var pied = '<footer>' + esc(C.prof) + ' · ' + esc(C.ecole) + ' · ' + esc(C.annee) + ' · <a href="../classes.html">Toutes les classes</a></footer>';
 
   /* ---------- verrou ---------- */
   function verrou() {

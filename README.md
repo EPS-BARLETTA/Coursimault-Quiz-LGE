@@ -2,7 +2,8 @@
 
 Classeurs de quiz de répétition, un par classe, à partager avec les élèves.
 
-- Accueil : `index.html` (choix de la classe)
+- Page de garde : `index.html` (logo animé, bouton « Démarrer »)
+- Choix de la classe : `classes.html`
 - Un classeur par classe : `7C2/`, `5C4/`, `4C4/`
 - Les quiz sont rangés dans le dossier de leur classe.
 
