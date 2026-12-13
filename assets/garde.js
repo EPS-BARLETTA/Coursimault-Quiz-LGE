@@ -19,6 +19,9 @@
   }
   try { localStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   try { sessionStorage.setItem(CLE, EMPREINTE); } catch (e) {}
+  var dansCadre = false;
+  try { dansCadre = window.parent !== window && new URLSearchParams(location.search).get('cadre') === '1'; } catch (e) {}
+  if (dansCadre) return; // le classeur affiche déjà sa propre barre
   document.addEventListener('DOMContentLoaded', function () {
     var css = document.createElement('style');
     css.textContent =
