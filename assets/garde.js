@@ -19,7 +19,7 @@
   }
   try { localStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   // couleurs du logo LGE sur le quiz
-  var th = document.createElement('link'); th.rel = 'stylesheet'; th.href = '../assets/theme-quiz.css?v=5';
+  var th = document.createElement('link'); th.rel = 'stylesheet'; th.href = '../assets/theme-quiz.css?v=6';
   document.head.appendChild(th);
   try { sessionStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   var dansCadre = false;
@@ -31,7 +31,7 @@
       '.lge-barre{position:relative;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;' +
       'padding:8px max(4vw,14px);background:light-dark(#fff,#1b1f1a);color:light-dark(#221e20,#eef0ec);border-bottom:1px solid light-dark(#d9e1d3,#343c31);' +
       'font:600 15px/1.3 Lexend,"Segoe UI",system-ui,sans-serif}' +
-      '.lge-barre .g{display:flex;align-items:center;gap:12px}.lge-barre img{height:38px;width:auto;display:block}' +
+      '.lge-barre .g{display:flex;align-items:center;gap:12px}.lge-barre img{height:42px;width:auto;display:block}' +
       '.lge-barre a{color:light-dark(#fff,#131612);background:light-dark(#221e20,#eef0ec);text-decoration:none;display:inline-flex;align-items:center;' +
       'gap:8px;min-height:40px;padding:8px 14px;border-radius:10px}' +
       '.lge-barre a:hover{background:light-dark(#000,#fff)}.lge-barre a:focus-visible{outline:3px solid #68bb44;outline-offset:2px}' +
@@ -41,7 +41,7 @@
     var b = document.createElement('nav');
     b.className = 'lge-barre';
     b.setAttribute('aria-label', 'Navigation du classeur');
-    b.innerHTML = '<div class="g"><img src="../assets/logo-lge.svg" alt="LGE"><a href="./index.html?acces=' + EMPREINTE + '">← Classeur ' + classe + '</a></div><span>Quiz maths · Madame Coursimault</span>';
+    b.innerHTML = '<div class="g"><img src="../assets/logo-lge-anime.svg" alt="LGE"><a href="./index.html?acces=' + EMPREINTE + '">← Classeur ' + classe + '</a></div><span>Quiz maths · Madame Coursimault</span>';
     document.body.insertBefore(b, document.body.firstChild);
   });
 })();
