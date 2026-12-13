@@ -73,26 +73,69 @@
     }
   }
 
-  /* ---------- liste des quiz ---------- */
+  /* ---------- classeur ouvert : sommaire à gauche, fiches de QCM à droite ---------- */
+  var COUL = ['vert', 'noir', 'foret'];
+  var coul = COUL[C.classes.indexOf(cl) % 3];
+  var chActif = 0, premiereFois = true;
+  try { var m = (location.hash || '').match(/^#ch(\d+)$/); if (m) cl.chapitres.forEach(function (ch, i) { if (String(ch.num) === m[1]) chActif = i; }); } catch (e) {}
+
+  function fichesHTML(ch) {
+    if (!ch.quiz.length) return '<p class="empty">Bientôt disponible.</p>';
+    return ch.quiz.map(function (q, k) {
+      return '<button type="button" class="fiche" style="--k:' + k + '" data-f="' + esc(q.fichier) + '">' +
+        '<span class="trous" aria-hidden="true"><i></i><i></i></span>' +
+        '<span class="f-txt"><span class="f-t">' + esc(q.titre) + '</span><span class="f-d">' + esc(q.desc) + '</span>' +
+        '<span class="f-b"><span class="pill">' + esc(q.info) + '</span><span class="f-go">Faire ce QCM <b aria-hidden="true">→</b></span></span></span></button>';
+    }).join('');
+  }
+  function pageDroite(i, tourne) {
+    var ch = cl.chapitres[i], pd = document.getElementById('pd');
+    var html = '<div class="pd-h"><span class="pd-n">' + ch.num + '</span><div><div class="pd-k">Chapitre ' + ch.num + '</div><h2>' + esc(ch.titre) + '</h2></div></div>' +
+      '<div class="fiches">' + fichesHTML(ch) + '</div>';
+    if (!tourne) { pd.innerHTML = html; brancher(pd); return; }
+    pd.classList.remove('tourne-in'); pd.classList.add('tourne-out');
+    setTimeout(function () { pd.innerHTML = html; brancher(pd); pd.classList.remove('tourne-out'); void pd.offsetWidth; pd.classList.add('tourne-in'); }, 260);
+  }
+  function brancher(zone) {
+    [].forEach.call(zone.querySelectorAll('[data-f]'), function (b) {
+      b.onclick = function () {
+        if (b.classList.contains('choisie')) return;
+        b.classList.add('choisie');
+        var t = tous.filter(function (t) { return t.q.fichier === b.getAttribute('data-f'); })[0];
+        setTimeout(function () { b.classList.remove('choisie'); ouvrirQuiz(t); }, 420);
+      };
+    });
+  }
   function classeur() {
     document.title = 'Classeur ' + cl.id + ' – Mathématiques';
     if (/[?&](acces|retour)=/.test(location.search)) history.replaceState(null, '', location.pathname);
-    var toc = cl.chapitres.length > 1 ? '<nav class="toc" aria-label="Chapitres">' + cl.chapitres.map(function (ch) {
-      return '<a href="#ch' + ch.num + '">Chapitre ' + ch.num + '</a>'; }).join('') + '</nav>' : '';
-    var corps = cl.chapitres.map(function (ch) {
-      return '<section class="chap" id="ch' + ch.num + '"><h2><span class="n">' + ch.num + '</span>Chapitre ' + ch.num + ' – ' + esc(ch.titre) + '</h2>' +
-        (ch.quiz.length ? ch.quiz.map(function (q) {
-          return '<article class="quiz"><h3>' + esc(q.titre) + '</h3><p>' + esc(q.desc) + '</p>' +
-            '<div class="meta"><span class="pill">' + esc(q.info) + '</span></div>' +
-            '<button class="btn" type="button" data-f="' + esc(q.fichier) + '">Commencer →</button></article>';
-        }).join('') : '<p class="empty">Bientôt disponible.</p>') + '</section>';
+    var sommaire = cl.chapitres.map(function (ch, i) {
+      var nq = ch.quiz.length;
+      return '<button type="button" class="inter' + (i === chActif ? ' actif' : '') + '" style="--j:' + i + '" data-ch="' + i + '" aria-pressed="' + (i === chActif) + '">' +
+        '<span class="in-n">' + ch.num + '</span><span class="in-t"><b>' + esc(ch.titre) + '</b><small>' + nq + ' QCM</small></span><span class="in-o" aria-hidden="true">›</span></button>';
     }).join('');
     app.innerHTML = entete('<button class="link" id="lock">Verrouiller cet appareil</button>') +
-      '<div class="sheet">' + toc + corps + '</div>' + pied;
+      '<div class="ouvert ' + coul + (premiereFois ? ' arrive' : '') + '">' +
+        '<div class="pg pg-g"><div class="pg-k">Sommaire</div><div class="etiq-mini">Mathématiques · <b>' + esc(cl.id) + '</b></div>' +
+          '<p class="pg-aide">Choisis un chapitre, puis le QCM que tu veux faire.</p><nav class="inters" aria-label="Chapitres">' + sommaire + '</nav></div>' +
+        '<div class="spirale" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<div class="pg pg-d"><div id="pd" class="pd" aria-live="polite"></div></div>' +
+        '<div class="couv-o" aria-hidden="true"><span class="etiq-o"><span>Mathématiques</span><b>' + esc(cl.id) + '</b><span>Niveau ' + esc(cl.niveau) + '</span></span></div>' +
+      '</div>' + pied;
+    premiereFois = false;
+    setTimeout(function () { var o = app.querySelector('.ouvert.arrive'); if (o) o.classList.remove('arrive'); }, 2300);
     LGElogo.remplir();
-    document.getElementById('lock').onclick = function () { LGE.fermer(); verrou(); };
-    [].forEach.call(app.querySelectorAll('[data-f]'), function (b) {
-      b.onclick = function () { ouvrirQuiz(tous.filter(function (t) { return t.q.fichier === b.getAttribute('data-f'); })[0]); };
+    pageDroite(chActif, false);
+    document.getElementById('lock').onclick = function () { premiereFois = true; LGE.fermer(); verrou(); };
+    [].forEach.call(app.querySelectorAll('.inter'), function (b) {
+      b.onclick = function () {
+        var i = +b.getAttribute('data-ch'); if (i === chActif) { if (window.innerWidth < 760) document.getElementById('pd').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        chActif = i;
+        [].forEach.call(app.querySelectorAll('.inter'), function (x) { var on = +x.getAttribute('data-ch') === i; x.classList.toggle('actif', on); x.setAttribute('aria-pressed', on); });
+        pageDroite(i, true);
+        try { history.replaceState(null, '', location.pathname + '#ch' + cl.chapitres[i].num); } catch (e) {}
+        if (window.innerWidth < 760) setTimeout(function () { document.getElementById('pd').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+      };
     });
   }
 

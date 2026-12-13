@@ -19,7 +19,7 @@
   }
   try { localStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   // couleurs du logo LGE sur le quiz
-  var th = document.createElement('link'); th.rel = 'stylesheet'; th.href = '../assets/theme-quiz.css?v=7';
+  var th = document.createElement('link'); th.rel = 'stylesheet'; th.href = '../assets/theme-quiz.css?v=9';
   document.head.appendChild(th);
   try { sessionStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   var dansCadre = false;
@@ -43,7 +43,7 @@
     b.setAttribute('aria-label', 'Navigation du classeur');
     b.innerHTML = '<div class="g"><span class="logo-anime" data-h="42"></span><a href="./index.html?acces=' + EMPREINTE + '">← Classeur ' + classe + '</a></div><span>Quiz maths · Madame Coursimault</span>';
     document.body.insertBefore(b, document.body.firstChild);
-    var sc = document.createElement('script'); sc.src = '../assets/logo.js?v=7';
+    var sc = document.createElement('script'); sc.src = '../assets/logo.js?v=9';
     sc.onload = function () { LGElogo.remplir(b); };
     document.head.appendChild(sc);
   });
