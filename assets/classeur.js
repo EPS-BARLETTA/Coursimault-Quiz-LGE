@@ -52,7 +52,7 @@
       if (code.length < 4) { err.textContent = 'Le code a 4 chiffres.'; return; }
       LGE.essayer(code).then(function (ok) {
         if (ok) {
-          if (retour && /^[\w.-]+\.html$/.test(retour)) location.replace('./' + retour);
+          if (retour && /^[\w.-]+\.html$/.test(retour)) location.replace('./' + retour + '?acces=' + LGE.jeton());
           else classeur();
         } else {
           box.classList.remove('err'); void box.offsetWidth; box.classList.add('err');
@@ -72,7 +72,7 @@
         (ch.quiz.length ? ch.quiz.map(function (q) {
           return '<article class="quiz"><h3>' + esc(q.titre) + '</h3><p>' + esc(q.desc) + '</p>' +
             '<div class="meta"><span class="pill">' + esc(q.info) + '</span></div>' +
-            '<a class="btn" href="./' + encodeURI(q.fichier) + '">Commencer →</a></article>';
+            '<a class="btn" href="./' + encodeURI(q.fichier) + '?acces=' + LGE.jeton() + '">Commencer →</a></article>';
         }).join('') : '<p class="empty">Bientôt disponible.</p>') + '</section>';
     }).join('');
     app.innerHTML = entete('<button class="link" id="lock">Verrouiller cet appareil</button>') +

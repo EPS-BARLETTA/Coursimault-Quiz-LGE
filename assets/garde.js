@@ -7,13 +7,18 @@
   var classe = (me && me.getAttribute('data-classe')) || '';
   var CLE = 'lge-maths-acces';
   var EMPREINTE = '056cc3e4b91ffa46435bb981d0d98c329222ca41cf12825a533797330a9cc56e';
-  var ok = false;
-  try { ok = localStorage.getItem(CLE) === EMPREINTE; } catch (e) { ok = false; }
-  if (!ok) {
+  var v = null;
+  try { v = localStorage.getItem(CLE); } catch (e) {}
+  if (v !== EMPREINTE) { try { v = sessionStorage.getItem(CLE); } catch (e) {} }
+  if (v !== EMPREINTE) { var m = document.cookie.match(/(?:^|;\s*)lge-maths-acces=([0-9a-f]+)/); v = m ? m[1] : null; }
+  if (v !== EMPREINTE) v = new URLSearchParams(location.search).get('acces');
+  if (v !== EMPREINTE) {
     document.documentElement.style.visibility = 'hidden';
     location.replace('./index.html?retour=' + encodeURIComponent(location.pathname.split('/').pop()));
     return;
   }
+  try { localStorage.setItem(CLE, EMPREINTE); } catch (e) {}
+  try { sessionStorage.setItem(CLE, EMPREINTE); } catch (e) {}
   document.addEventListener('DOMContentLoaded', function () {
     var css = document.createElement('style');
     css.textContent =
@@ -26,7 +31,7 @@
     var b = document.createElement('nav');
     b.className = 'lge-barre';
     b.setAttribute('aria-label', 'Navigation du classeur');
-    b.innerHTML = '<a href="./index.html">← Classeur ' + classe + '</a><span>Mathématiques · LGE</span>';
+    b.innerHTML = '<a href="./index.html?acces=' + EMPREINTE + '">← Classeur ' + classe + '</a><span>Mathématiques · LGE</span>';
     document.body.insertBefore(b, document.body.firstChild);
   });
 })();
