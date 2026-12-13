@@ -14,7 +14,7 @@
   var retour = params.get('retour');
 
   var entete = function (droite) {
-    return '<a class="marque" href="../index.html"><img src="../assets/logo-lge-anime.svg" alt="Logo LGE">Quiz maths · Madame Coursimault</a>' +
+    return '<a class="marque" href="../index.html"><span class="logo-anime" data-h="58"></span>Quiz maths · Madame Coursimault</a>' +
       '<header class="top"><div><div class="kicker">Mathématiques · ' + esc(C.ecole) + ' · ' + esc(C.annee) + '</div>' +
       '<h1>Classeur <em>' + esc(cl.id) + '</em></h1>' +
       '<p class="sub">Les quiz de répétition de ta classe, rangés par chapitre. Réponds, lis la correction, recommence autant que tu veux.</p></div>' +
@@ -34,6 +34,7 @@
       [0, 1, 2, 3].map(function (i) { return '<input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Chiffre ' + (i + 1) + '">'; }).join('') +
       '</div><div class="msg-err" id="err" aria-live="assertive"></div>' +
       '<button class="btn" type="submit">Ouvrir le classeur</button></form></section>' + pied;
+    LGElogo.remplir();
     var ins = [].slice.call(document.querySelectorAll('#code input'));
     var box = document.getElementById('code'), err = document.getElementById('err');
     ins[0].focus();
@@ -88,6 +89,7 @@
     }).join('');
     app.innerHTML = entete('<button class="link" id="lock">Verrouiller cet appareil</button>') +
       '<div class="sheet">' + toc + corps + '</div>' + pied;
+    LGElogo.remplir();
     document.getElementById('lock').onclick = function () { LGE.fermer(); verrou(); };
     [].forEach.call(app.querySelectorAll('[data-f]'), function (b) {
       b.onclick = function () { ouvrirQuiz(tous.filter(function (t) { return t.q.fichier === b.getAttribute('data-f'); })[0]); };
@@ -102,8 +104,9 @@
     if (!vue) {
       vue = document.createElement('div');
       vue.className = 'lecteur';
-      vue.innerHTML = '<nav class="lecteur-barre" aria-label="Navigation du classeur"><div class="gauche"><img src="../assets/logo-lge-anime.svg" alt="LGE"><button type="button" id="ret">← Classeur ' + esc(cl.id) + '</button></div><span id="lt"></span></nav>';
+      vue.innerHTML = '<nav class="lecteur-barre" aria-label="Navigation du classeur"><div class="gauche"><span class="logo-anime" data-h="42"></span><button type="button" id="ret">← Classeur ' + esc(cl.id) + '</button></div><span id="lt"></span></nav>';
       document.body.appendChild(vue);
+      LGElogo.remplir(vue);
       vue.querySelector('#ret').onclick = function () {
         fermerQuiz();
         try { if (history.state && history.state.quiz) history.replaceState(null, '', location.pathname); } catch (e) {}

@@ -77,8 +77,7 @@ html.quiz-ouvert,html.quiz-ouvert body{overflow:hidden;height:100%}
 
 /* petit logo du lycée en haut des pages */
 .marque{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;margin-bottom:18px}
-.marque img{height:58px;width:auto;display:block}
+.marque .logo-anime{display:block}
 .marque:hover{color:var(--ink)}
 .lecteur-barre .gauche{display:flex;align-items:center;gap:12px;min-width:0}
-.lecteur-barre .gauche img{height:42px;width:auto;flex:none}
-@media (prefers-color-scheme:dark){.marque img,.lecteur-barre .gauche img{filter:invert(1) hue-rotate(180deg)}}
+.lecteur-barre .gauche .logo-anime{display:block;flex:none}
